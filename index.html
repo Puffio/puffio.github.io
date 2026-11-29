@@ -118,6 +118,19 @@
   .theme-btn:hover{color:var(--text);border-color:var(--line-strong);transform:translateY(-1px)}
   .theme-btn svg{width:15px;height:15px}
 
+  /* top navigation */
+  .topnav-row{padding-top:14px}
+  .topnav{display:flex;flex-wrap:wrap;gap:6px}
+  .topnav a{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--muted);text-decoration:none;
+    font-size:13px;font-weight:700;letter-spacing:-.01em;
+    transition:color .16s,border-color .16s,background .16s,transform .16s;
+  }
+  .topnav a:hover{color:var(--text);border-color:var(--line-strong);transform:translateY(-1px)}
+  .topnav a[aria-current="page"]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+
   /* hero */
   .hero{padding:44px 0 8px}
   .eyebrow{
@@ -355,6 +368,12 @@
       </svg>
       <span id="themeLabel">라이트</span>
     </button>
+  </div>
+  <div class="wrap topnav-row">
+    <nav class="topnav" aria-label="사이트 섹션">
+      <a href="/" aria-current="page">🎮 게임 닉네임 선점</a>
+      <a href="/certs/">📜 IT 자격증 일정</a>
+    </nav>
   </div>
 </header>
 
