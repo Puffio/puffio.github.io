@@ -1565,6 +1565,8 @@
     var mode = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     themeLabel.textContent = mode === "dark" ? "다크" : "라이트";
     themeBtn.setAttribute("aria-label", mode === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", mode === "dark" ? "#131218" : "#fbfaf7");
   }
   syncTheme();
   themeBtn.addEventListener("click", function () {
