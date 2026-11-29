@@ -651,7 +651,7 @@
       resultLabel: "합격자 발표 4.9(금)",
       fee: "50,000원",
       notes: [
-        "한국데이터산업진흥원 &lsquo;2027년 데이터 자격검정 시행계획&rsquo;(2026.11.27) 기준",
+        "한국데이터산업진흥원 ‘2027년 데이터 자격검정 시행계획’(2026.11.27) 기준",
         "접수 후 2시간 내 결제하지 않으면 자동 취소 · 시험 연기 제도 없음",
         "2027년 SQLD 4회 — 2회 접수 4.26~30, 3회 7.26~30, 4회 10.12~18"
       ],
@@ -1215,7 +1215,7 @@
 
   function metaRows(item) {
     if (item.kind === "cloud") {
-      return item.meta.map(function (row) {
+      return item.meta.filter(function (row) { return row[0] !== "응시료"; }).map(function (row) {
         return '<div class="meta-row"><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + "</dd></div>";
       }).join("");
     }
@@ -1235,7 +1235,7 @@
         "</div>";
     }
     return '<div class="price-line"><span class="now">' + esc(item.fee) + "</span>" +
-      '<span class="note">한 회 응시 기준 · 세금 별도</span></div>';
+      '<span class="note">한 회 응시 기준</span></div>';
   }
 
   function card(item) {
