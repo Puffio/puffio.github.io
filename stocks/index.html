@@ -228,7 +228,7 @@
   .market-table tbody tr:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
   .rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:8px;background:var(--surface-2);color:var(--muted);font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
   tr.top3 .rank{background:var(--accent-soft);color:var(--accent)}
-  .stock{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .stock{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.35}
   .stock .sname{font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stock .smeta{display:flex;align-items:baseline;min-width:0;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden}
   .stock .smeta code{font-family:inherit;font-variant-numeric:tabular-nums;letter-spacing:.01em}
@@ -309,11 +309,15 @@
     .amtbar{height:3px}
     .table-foot{font-size:11px}
   }
-  @media (max-width:380px){
-    .market-table col.c-rank{width:38px}
-    .market-table col.c-rate{width:68px}
-    .market-table col.c-amt{width:88px}
+  @media (max-width:365px){
     .stock .smeta .u{display:none}
+  }
+  @media (max-width:340px){
+    .market-table col.c-rank{width:36px}
+    .market-table col.c-rate{width:64px}
+    .market-table col.c-amt{width:84px}
+    .stock .sname{font-size:12.5px}
+    .stock .smeta .px{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
