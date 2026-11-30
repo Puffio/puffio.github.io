@@ -211,8 +211,12 @@
 
   /* table */
   .table-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  table.market-table{width:100%;border-collapse:collapse;min-width:840px;font-size:13.5px}
+  .table-wrap{overflow:hidden}
+  table.market-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
+  .market-table col.c-rank{width:62px}
+  .market-table col.c-rate{width:112px}
+  .market-table col.c-amt{width:150px}
+  .market-table th .th-unit{font-weight:600;color:var(--muted);font-size:10.5px;letter-spacing:0}
   .market-table thead th{
     text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;
     padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap;
@@ -224,15 +228,13 @@
   .market-table tbody tr:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
   .rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:8px;background:var(--surface-2);color:var(--muted);font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
   tr.top3 .rank{background:var(--accent-soft);color:var(--accent)}
-  .stock{display:flex;flex-direction:column;gap:1px;min-width:0}
-  .stock a{font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-  .stock a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-  .stock code{font-family:inherit;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.01em}
-  .mkt{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:7px;white-space:nowrap}
-  .mkt.kospi{background:var(--accent-soft);color:var(--accent)}
-  .mkt.kosdaq{background:var(--surface-2);color:var(--muted)}
+  .stock{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .stock .sname{font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stock .smeta{display:flex;align-items:baseline;min-width:0;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden}
+  .stock .smeta code{font-family:inherit;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .stock .smeta .px{font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+  .stock .smeta .px::before{content:"·";margin:0 5px;opacity:.75}
   .num.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .price{font-weight:700}
   .rate{font-weight:800}
   .rate .arr{font-size:10px;margin-right:1px}
   .up{color:var(--up)}
@@ -240,17 +242,8 @@
   .flat{color:var(--muted)}
   .amtcell{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
   .amtcell b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .amtbar{display:block;width:84px;height:4px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+  .amtbar{display:block;width:100%;max-width:86px;height:4px;border-radius:99px;background:var(--surface-2);overflow:hidden}
   .amtbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#6fe0bb)}
-  .qty{color:var(--muted);font-size:12.5px}
-  .go-mini{
-    display:inline-flex;align-items:center;gap:4px;text-decoration:none;
-    font-size:11.5px;font-weight:700;color:var(--muted);
-    border:1px solid var(--line);border-radius:8px;padding:5px 8px;white-space:nowrap;
-    transition:color .16s,border-color .16s,background .16s;
-  }
-  .go-mini:hover{color:var(--text);border-color:var(--line-strong);background:var(--surface-2)}
-  .go-mini svg{width:11px;height:11px}
   .table-foot{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;
     padding:11px 14px;border-top:1px solid var(--line);background:var(--surface-2);
@@ -288,6 +281,7 @@
   .updated{font-size:11.5px;color:var(--muted);white-space:nowrap}
 
   @media (max-width:720px){
+    .wrap{padding:0 16px}
     .hero{padding-top:34px}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .control-inner{padding:9px;gap:8px}
@@ -297,7 +291,29 @@
     .seg button{padding:8px 10px;font-size:12.5px}
     .section-head{align-items:flex-start;flex-direction:column;gap:2px}
     .section-head p{text-align:left}
-    .market-table{min-width:760px;font-size:13px}
+    .market-table{font-size:13px}
+    .market-table col.c-rank{width:42px}
+    .market-table col.c-rate{width:74px}
+    .market-table col.c-amt{width:94px}
+    .market-table thead th{padding:9px 6px;font-size:11px}
+    .market-table thead th:first-child{padding-left:12px}
+    .market-table thead th:last-child{padding-right:12px}
+    .market-table tbody td{padding:10px 6px}
+    .market-table tbody td:first-child{padding-left:12px}
+    .market-table tbody td:last-child{padding-right:12px}
+    .market-table th .th-unit{display:block;font-size:9.5px;margin-top:-1px}
+    .rank{min-width:22px;height:22px;font-size:11px;border-radius:7px}
+    .stock .sname{font-size:13px}
+    .stock .smeta{font-size:10.5px}
+    .amtcell{gap:3px}
+    .amtbar{height:3px}
+    .table-foot{font-size:11px}
+  }
+  @media (max-width:380px){
+    .market-table col.c-rank{width:38px}
+    .market-table col.c-rate{width:68px}
+    .market-table col.c-amt{width:88px}
+    .stock .smeta .u{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -346,7 +362,7 @@
   <section class="hero">
     <span class="eyebrow">FOREIGN NET BUYING</span>
     <h1>외국인이 오늘 담은 종목,<br><span class="soft">코스피·코스닥 순위로.</span></h1>
-    <p class="lead">2026년 11월 30일 장 마감 기준, 한국거래소 집계로 외국인이 가장 많이 순매수한 <strong>코스피·코스닥 종목 각 20개</strong>를 모았어요. 종가와 등락률, 순매수 금액까지 같은 표에서 볼 수 있습니다.</p>
+    <p class="lead">2026년 11월 30일 장 마감 기준, 한국거래소 집계로 외국인이 가장 많이 순매수한 <strong>코스피·코스닥 종목 각 20개</strong>를 모았어요. 종목명 아래 종가와 등락률, 순매수 금액을 같은 표에서 볼 수 있습니다.</p>
     <div class="hero-meta">
       <span>데이터 기준 <strong>2026.11.30 (월) 장 마감</strong></span>
       <span class="dot" aria-hidden="true"></span>
@@ -366,7 +382,7 @@
     <div class="snap">
       <span class="tag">정적 스냅샷</span>
       <b>2026.11.30 장 마감 기준으로 고정된 페이지예요.</b>
-      <span class="mut">이후 시세·수급은 표의 종목 링크(네이버 증권)나 출처에서 확인하세요.</span>
+      <span class="mut">이후 시세·수급은 페이지 하단 출처에서 확인하세요.</span>
     </div>
   </section>
 
@@ -390,22 +406,19 @@
     <section class="section" id="kospiSection">
       <div class="section-head">
         <h2><span class="mark" aria-hidden="true"></span>코스피 · 외국인 순매수 상위 20</h2>
-        <p>순매수 대금 큰 순 · 단위 억원 / 주</p>
+        <p>순매수 대금 큰 순 · 단위 억원</p>
       </div>
       <div class="table-card">
         <div class="table-wrap">
           <table class="market-table" id="kospiTable">
             <caption class="visually-hidden">2026년 11월 30일 코스피 외국인 순매수 상위 20종목 (KRX 집계, 15:30 기준)</caption>
+            <colgroup><col class="c-rank"><col class="c-stock"><col class="c-rate"><col class="c-amt"></colgroup>
             <thead>
               <tr>
                 <th scope="col">순위</th>
                 <th scope="col">종목</th>
-                <th scope="col">시장</th>
-                <th scope="col" class="num">종가(원)</th>
                 <th scope="col" class="num">등락률</th>
-                <th scope="col" class="num">외국인 순매수(억원)</th>
-                <th scope="col" class="num">순매수 수량(주)</th>
-                <th scope="col">상세</th>
+                <th scope="col" class="num">순매수 <span class="th-unit">(억원)</span></th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -421,22 +434,19 @@
     <section class="section" id="kosdaqSection">
       <div class="section-head">
         <h2><span class="mark" aria-hidden="true" style="background:#3bb59a"></span>코스닥 · 외국인 순매수 상위 20</h2>
-        <p>순매수 대금 큰 순 · 단위 억원(원표 만원 환산) / 주</p>
+        <p>순매수 대금 큰 순 · 단위 억원(원표 만원 환산)</p>
       </div>
       <div class="table-card">
         <div class="table-wrap">
           <table class="market-table" id="kosdaqTable">
             <caption class="visually-hidden">2026년 11월 30일 코스닥 외국인 순매수 상위 20종목 (KRX 집계, 15:30 기준)</caption>
+            <colgroup><col class="c-rank"><col class="c-stock"><col class="c-rate"><col class="c-amt"></colgroup>
             <thead>
               <tr>
                 <th scope="col">순위</th>
                 <th scope="col">종목</th>
-                <th scope="col">시장</th>
-                <th scope="col" class="num">종가(원)</th>
                 <th scope="col" class="num">등락률</th>
-                <th scope="col" class="num">외국인 순매수(억원)</th>
-                <th scope="col" class="num">순매수 수량(주)</th>
-                <th scope="col">상세</th>
+                <th scope="col" class="num">순매수 <span class="th-unit">(억원)</span></th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -464,7 +474,7 @@
         </li>
         <li>
           <b><span>2</span>단위를 통일했어요</b>
-          <p>원표는 코스피가 <b>억원·만주</b>, 코스닥이 <b>만원·주</b> 단위예요. 표에서는 두 시장 모두 <b>억원·주</b>로 맞춰 보여줍니다(코스닥 대금 ÷10,000, 코스피 수량 ×10,000).</p>
+          <p>원표는 코스피가 <b>억원·만주</b>, 코스닥이 <b>만원·주</b> 단위예요. 표에서는 두 시장의 순매수 대금을 모두 <b>억원</b>으로 맞춰 보여줍니다(코스닥 대금 ÷10,000). 종목명 아래 작은 숫자는 11.30 종가(원)입니다.</p>
         </li>
         <li>
           <b><span>3</span>가격은 정규장 종가</b>
@@ -488,7 +498,7 @@
           Puffio
         </div>
         <p class="foot-note">
-          순매수 순위·대금·수량은 <strong>연합뉴스가 한국거래소 자료로 보도한 [표]</strong>(2026.11.30 오후 3시30분 기준)를 그대로 옮겼고, 종가·등락률은 같은 날 정규장 종가입니다. 원표의 단위(코스피 억원·만주, 코스닥 만원·주)는 표에서 억원·주로 통일했으며, 20위까지만 담았습니다. <strong>투자 판단의 참고용</strong>으로만 봐 주세요. 시세는 지연·정정될 수 있습니다.
+          순매수 순위·대금은 <strong>연합뉴스가 한국거래소 자료로 보도한 [표]</strong>(2026.11.30 오후 3시30분 기준)를 그대로 옮겼고, 종가·등락률은 같은 날 정규장 종가입니다. 코스닥 대금은 원표 단위(만원)를 억원으로 환산했으며, 20위까지만 담았습니다. <strong>투자 판단의 참고용</strong>으로만 봐 주세요. 시세는 지연·정정될 수 있습니다.
         </p>
       </div>
       <div class="updated">마지막 업데이트 <strong>2026-11-30</strong></div>
@@ -570,17 +580,13 @@
   function row(r, maxAmt) {
     var cls = r.rank <= 3 ? "top3" : "";
     var bar = Math.max(2, Math.round((r.amt / maxAmt) * 100));
-    var url = "https://finance.naver.com/item/main.naver?code=" + encodeURIComponent(r.code);
     return '<tr class="' + cls + '" data-market="' + r.market + '" data-key="' + esc((r.name + " " + r.code).toLowerCase()) + '">' +
       '<td><span class="rank">' + r.rank + "</span></td>" +
-      '<td><div class="stock"><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(r.name) + "</a><code>" + esc(r.code) + "</code></div></td>" +
-      '<td><span class="mkt ' + (r.market === "KOSPI" ? "kospi" : "kosdaq") + '">' + r.market + "</span></td>" +
-      '<td class="num mono price">' + won(r.price) + "</td>" +
+      '<td><div class="stock"><span class="sname">' + esc(r.name) + '</span>' +
+        '<span class="smeta"><code>' + esc(r.code) + '</code>' +
+          '<span class="px" title="종가 ' + won(r.price) + '원 (2026.11.30 정규장)">' + won(r.price) + '<span class="u">원</span></span></span></div></td>' +
       '<td class="num mono rate ' + rateClass(r.rate) + '"><span class="arr">' + arrow(r.rate) + "</span>" + rateTxt(r.rate) + "</td>" +
       '<td class="num"><div class="amtcell" title="원표 표기: ' + esc(r.rawAmt) + '"><b>' + amtTxt(r.amt) + '</b><span class="amtbar"><i style="width:' + bar + '%"></i></span></div></td>' +
-      '<td class="num mono qty" title="원표 표기: ' + esc(r.rawQty) + '">' + won(r.qty) + "</td>" +
-      '<td><a class="go-mini" href="' + url + '" target="_blank" rel="noopener noreferrer">네이버 증권' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></td>' +
       "</tr>";
   }
 
