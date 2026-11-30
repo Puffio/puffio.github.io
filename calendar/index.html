@@ -540,7 +540,7 @@
       note:"상단 기준 공모 규모 2,436억원. 같은 날 피지티도 청약을 시작합니다. 확정 공모가와 수요예측 결과는 DART 공시로 확인하세요.",
       src:["DART 전자공시", "https://dart.fss.or.kr"] },
 
-    { d:"2026-12-18", t:"마감 12/19 06:00", title:"미국 분기 선물·옵션 동시만기 (네 마녀의 날)", cat:"expiry", mkt:"US", imp:"상",
+    { d:"2026-12-18", t:"정규장 마감 12/19 06:00 KST", title:"미국 분기 선물·옵션 동시만기 (네 마녀의 날)", cat:"expiry", mkt:"US", imp:"상",
       note:"3·6·9·12월 셋째 금요일. 지수 선물과 지수·개별주식 옵션이 함께 만기되고, S&P 지수 정기 리밸런싱도 이날 장 마감 뒤 반영됩니다. 정규장 마감은 한국시간 12/19 06:00입니다.",
       src:["NYSE 휴장·거래시간", "https://www.nyse.com/trade/hours-calendars/"] },
 
@@ -556,7 +556,7 @@
       note:"기준금리 결정 없이 금융 시스템을 점검하는 회의입니다. 12월 통화정책방향 회의는 11/26에 있었고, 다음 금리 결정은 2027년 1월 14일입니다.",
       src:["한국은행 금통위 일정", "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755&mtgSe=A&syear=2026"] },
 
-    { d:"2026-12-24", t:"13:00 ET → 12/25 03:00 KST", title:"미국 증시 크리스마스 이브 조기 폐장", cat:"holiday", mkt:"US", imp:"중",
+    { d:"2026-12-24", t:"13:00 ET · 12/25 03:00 KST 마감", title:"미국 증시 크리스마스 이브 조기 폐장", cat:"holiday", mkt:"US", imp:"중",
       note:"NYSE·나스닥 모두 13:00 ET에 마감합니다. 한국시간으로는 12/25 새벽 03:00. 국내 증시는 12/24 정상 거래합니다.",
       src:["NYSE 휴장·거래시간", "https://www.nyse.com/trade/hours-calendars/"] },
 
@@ -568,7 +568,7 @@
       note:"배당기준일이 12/31인 종목의 배당을 받으려면 이날까지 매수해야 합니다. T+2 결제로 12/28 매수분이 12/30에 결제돼 기준일 명부에 오릅니다.",
       src:["유가증권시장 업무규정(결제)", "https://regulation.krx.co.kr/contents/RGL/03/03010100/RGL03010100T1.jsp"] },
 
-    { d:"2026-12-29", t:"—", title:"배당락일", cat:"dividend", mkt:"KR", imp:"상",
+    { d:"2026-12-29", t:"09:00 장 시작", title:"배당락일", cat:"dividend", mkt:"KR", imp:"상",
       note:"이날 매수분부터 결산배당 권리가 없습니다. 12/31이 연말 휴장이라 기준일을 12/30으로 보고 배당락이 하루 당겨졌습니다. 12/28까지 산 주식은 이날 팔아도 배당은 받습니다.",
       src:["유가증권시장 시행세칙 제132조", "https://regulation.krx.co.kr/contents/RGL/03/03010100/RGL03010100T1.jsp"] },
 
@@ -681,6 +681,12 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  function kstSuffix(t){
+    var timed = /^\d{1,2}:\d{2}/.test(t);
+    if (!timed || t.indexOf("KST") !== -1) return "";
+    return ' <small>KST</small>';
+  }
+
   function cardHTML(it){
     var e = it.e, p = parts(e.d);
     var st = it.diff < 0 ? "past" : (it.diff === 0 ? "today" : "upcoming");
@@ -698,7 +704,7 @@
       +       (it.inWeek && it.diff >= 0 ? '<span class="chip dday week">이번 주</span>' : '')
       +     '</div>'
       +     '<h3 class="ev-title">' + esc(e.title) + '</h3>'
-      +     '<p class="ev-when">' + esc(e.t) + ' <small>KST</small></p>'
+      +     '<p class="ev-when">' + esc(e.t) + kstSuffix(e.t) + '</p>'
       +     '<p class="ev-note">' + e.note + '</p>'
       +     '<a class="ev-src" href="' + e.src[1] + '" target="_blank" rel="noopener">출처 · ' + esc(e.src[0])
       +       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
