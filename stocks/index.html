@@ -234,7 +234,7 @@
   .num.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
   .price{font-weight:700}
   .rate{font-weight:800}
-  .rate .arr{font-size:10px;margin-right:1px}
+  .rate .arr{font-size:10px;margin-right:3px}
   .up{color:var(--up)}
   .down{color:var(--down)}
   .flat{color:var(--muted)}
@@ -551,10 +551,11 @@
 
   var nf = new Intl.NumberFormat("ko-KR");
   function won(n) { return nf.format(n); }
-  function amtTxt(n) { return n.toFixed(1); }
+  function amtTxt(n) {
+    return n.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
   function rateTxt(r) {
-    var sign = r > 0 ? "+" : (r < 0 ? "−" : "");
-    return sign + Math.abs(r).toFixed(2) + "%";
+    return Math.abs(r).toFixed(2) + "%";
   }
   function rateClass(r) { return r > 0 ? "up" : (r < 0 ? "down" : "flat"); }
   function arrow(r) { return r > 0 ? "▲" : (r < 0 ? "▼" : "–"); }
