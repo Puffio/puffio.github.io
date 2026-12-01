@@ -571,6 +571,7 @@
     return n.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   }
   function rateTxt(r) {
+    if (r === 0) return "0.00%";
     return Math.abs(r).toFixed(2) + "%";
   }
   function rateClass(r) { return r > 0 ? "up" : (r < 0 ? "down" : "flat"); }
