@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puffio · 남양주 청년 일정</title>
+<meta name="description" content="남양주에 사는 만 30세 청년이 지금 신청할 수 있는 지원사업·모집·행사 22건을 마감일 D-day와 함께 한 페이지에 정리했습니다. 남양주시·경기도·정부 공고 기준.">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="Puffio · 남양주 청년 일정">
+<meta property="og:description" content="남양주 청년이 지금 신청할 수 있는 지원사업·모집·행사 22건, 마감 D-day까지 한 페이지에.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.5 24a5.5 5.5 0 0 1-.6-10.97A7.2 7.2 0 0 1 22.4 12.4 5.8 5.8 0 0 1 22 24H9.5Z' fill='%238b7cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>
+  (function () {
+    try {
+      var t = window.localStorage.getItem("puffio-theme");
+      if (!t) {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root{
+    --bg:#fbfaf7;
+    --surface:#ffffff;
+    --surface-2:#f4f2ec;
+    --text:#1b1a17;
+    --muted:#6e6a62;
+    --line:#e9e5dc;
+    --line-strong:#dcd7cc;
+    --accent:#6d5af6;
+    --accent-soft:#efeaff;
+    --up:#d33a3a;
+    --up-bg:#fdeceb;
+    --warn:#b06e0c;
+    --warn-bg:#fdf0dd;
+    --ok:#1c8a6d;
+    --ok-bg:#e4f6ef;
+    --shadow:0 1px 2px rgba(27,26,23,.05), 0 18px 40px -28px rgba(27,26,23,.35);
+    --shadow-hover:0 2px 4px rgba(27,26,23,.06), 0 26px 50px -30px rgba(27,26,23,.45);
+    --radius:22px;
+    --c-money-bg:#e4f6ef; --c-money-fg:#1c8a6d;
+    --c-job-bg:#eaf1fd; --c-job-fg:#2563c9;
+    --c-edu-bg:#fdf0dd; --c-edu-fg:#a5680a;
+    --c-culture-bg:#efeaff; --c-culture-fg:#5f4bdd;
+    --c-care-bg:#fdeaf3; --c-care-fg:#bd4278;
+  }
+  html[data-theme="dark"]{
+    --bg:#131218;
+    --surface:#1b1a22;
+    --surface-2:#23212b;
+    --text:#f2f0ea;
+    --muted:#a49fb0;
+    --line:#2d2b37;
+    --line-strong:#3a3745;
+    --accent:#a79bff;
+    --accent-soft:#272242;
+    --up:#ff7b7b;
+    --up-bg:#3a1f22;
+    --warn:#e4b062;
+    --warn-bg:#33260f;
+    --ok:#78d5b8;
+    --ok-bg:#173029;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -28px rgba(0,0,0,.9);
+    --shadow-hover:0 2px 6px rgba(0,0,0,.35), 0 26px 50px -28px rgba(0,0,0,1);
+    --c-money-bg:#173029; --c-money-fg:#78d5b8;
+    --c-job-bg:#17233c; --c-job-fg:#8db3ff;
+    --c-edu-bg:#33260f; --c-edu-fg:#e4b062;
+    --c-culture-bg:#2a2547; --c-culture-fg:#b7acff;
+    --c-care-bg:#3a1f2c; --c-care-fg:#f2a0c4;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.55;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-20% -10% auto -10%;
+    height:80vh;
+    background:
+      radial-gradient(38% 55% at 18% 12%, rgba(139,124,255,.20), transparent 70%),
+      radial-gradient(34% 48% at 78% 6%, rgba(99,224,192,.18), transparent 72%),
+      radial-gradient(30% 44% at 55% 0%, rgba(255,190,150,.14), transparent 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+  html[data-theme="dark"] body::before{
+    background:
+      radial-gradient(38% 55% at 18% 12%, rgba(139,124,255,.16), transparent 70%),
+      radial-gradient(34% 48% at 78% 6%, rgba(60,200,170,.10), transparent 72%),
+      radial-gradient(30% 44% at 55% 0%, rgba(255,150,110,.07), transparent 70%);
+  }
+  a{color:inherit}
+  .wrap{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-9999px;top:0}
+  .skip:focus{left:12px;top:12px;z-index:50;background:var(--surface);padding:10px 14px;border-radius:10px;border:1px solid var(--line)}
+
+  /* header */
+  .site-header{padding:18px 0 0}
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand svg{width:34px;height:34px;display:block;filter:drop-shadow(0 4px 10px rgba(109,90,246,.28))}
+  .brand-name{display:block;font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+  .brand-sub{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:-2px}
+  .theme-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;padding:8px 13px 8px 11px;font:inherit;font-size:12.5px;font-weight:600;
+    cursor:pointer;box-shadow:var(--shadow);transition:color .18s,border-color .18s,transform .18s;
+    flex:0 0 auto;
+  }
+  .theme-btn:hover{color:var(--text);border-color:var(--line-strong);transform:translateY(-1px)}
+  .theme-btn svg{width:15px;height:15px}
+
+  /* top navigation */
+  .topnav-row{padding-top:14px}
+  .topnav{display:flex;flex-wrap:wrap;gap:6px}
+  .topnav a{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--muted);text-decoration:none;
+    font-size:13px;font-weight:700;letter-spacing:-.01em;
+    transition:color .16s,border-color .16s,background .16s,transform .16s;
+  }
+  .topnav a:hover{color:var(--text);border-color:var(--line-strong);transform:translateY(-1px)}
+  .topnav a[aria-current="page"]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+
+  /* hero */
+  .hero{padding:40px 0 8px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:6px 12px;
+  }
+  .hero h1{
+    margin:16px 0 0;
+    font-size:clamp(29px,5vw,46px);
+    line-height:1.14;
+    letter-spacing:-.045em;
+    font-weight:800;
+  }
+  .hero h1 .soft{color:var(--muted)}
+  .hero p.lead{margin:14px 0 0;max-width:720px;font-size:15.5px;color:var(--muted)}
+  .hero p.lead strong{color:var(--text);font-weight:700}
+  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;font-size:12.5px;color:var(--muted)}
+  .hero-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--line-strong)}
+  .hero-meta strong{color:var(--text);font-weight:700}
+
+  /* stats */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    margin:24px 0 0;box-shadow:var(--shadow);
+  }
+  .stat{background:var(--surface);padding:14px 16px;min-width:0}
+  .stat dt{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+  .stat dd{margin:2px 0 0;font-size:23px;font-weight:800;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat dd .unit{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .stat dd small{display:block;margin-top:2px;font-size:11.5px;font-weight:700;letter-spacing:0;color:var(--muted)}
+  .stat-note{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+
+  /* banner */
+  .snap{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+    margin:20px 0 0;padding:13px 16px;border-radius:16px;
+    background:var(--accent-soft);border:1px solid transparent;
+    font-size:12.5px;color:var(--text);
+  }
+  .snap .tag{
+    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--surface);color:var(--accent);border-radius:999px;padding:3px 9px;
+  }
+  .snap b{font-weight:800;letter-spacing:-.02em}
+  .snap span.mut{color:var(--muted)}
+
+  /* controls */
+  .controls{position:sticky;top:0;z-index:10;padding:16px 0 12px;margin-top:14px;background:var(--bg);box-shadow:0 10px 14px -14px rgba(0,0,0,.45)}
+  .control-inner{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:10px;box-shadow:var(--shadow);
+    max-width:100%;
+  }
+  .search{position:relative;flex:1 1 200px;min-width:0}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+  .search input{
+    width:100%;border:0;background:var(--surface-2);color:var(--text);
+    border-radius:12px;padding:11px 12px 11px 36px;font:inherit;font-size:14px;
+    outline:none;border:1px solid transparent;transition:border-color .18s,background .18s;
+  }
+  .search input::placeholder{color:var(--muted)}
+  .search input:focus{border-color:var(--accent);background:var(--surface)}
+  .seg{display:inline-flex;flex-wrap:wrap;background:var(--surface-2);border-radius:12px;padding:3px;gap:2px;min-width:0;max-width:100%}
+  .seg button{
+    border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;
+    padding:8px 11px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:background .16s,color .16s,box-shadow .16s;
+  }
+  .seg button:hover{color:var(--text)}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(27,26,23,.10)}
+  .seg.cat button{font-size:12.5px;padding:8px 10px}
+  .seg.cat button[aria-pressed="true"]{color:var(--accent)}
+  .result-count{font-size:12.5px;color:var(--muted);margin-left:auto;padding-right:6px;white-space:nowrap}
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* sections */
+  main{padding-bottom:10px}
+  .section{padding-top:28px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .section-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+  .section-head h2 .mark{width:8px;height:8px;border-radius:3px;background:var(--accent);flex:0 0 auto}
+  .section-head p{margin:0;font-size:12.5px;color:var(--muted);text-align:right}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+  .card{
+    display:flex;flex-direction:column;gap:8px;min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:15px 16px 13px;box-shadow:var(--shadow);
+    transition:box-shadow .18s,transform .18s,border-color .18s;
+  }
+  .card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px);border-color:var(--line-strong)}
+  .card.closed{opacity:.82}
+  .card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+  .badge{
+    display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+    border-radius:999px;padding:3px 9px;white-space:nowrap;
+  }
+  .badge.money{background:var(--c-money-bg);color:var(--c-money-fg)}
+  .badge.job{background:var(--c-job-bg);color:var(--c-job-fg)}
+  .badge.edu{background:var(--c-edu-bg);color:var(--c-edu-fg)}
+  .badge.culture{background:var(--c-culture-bg);color:var(--c-culture-fg)}
+  .badge.care{background:var(--c-care-bg);color:var(--c-care-fg)}
+  .card-top .host{font-size:12px;font-weight:700;color:var(--text);letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  .dday{
+    margin-left:auto;font-size:11px;font-weight:800;letter-spacing:-.01em;
+    border-radius:999px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .dday.hot{background:var(--up-bg);color:var(--up)}
+  .dday.soon{background:var(--warn-bg);color:var(--warn)}
+  .dday.open{background:var(--accent-soft);color:var(--accent)}
+  .dday.always{background:var(--surface-2);color:var(--muted)}
+  .dday.upcoming{background:var(--c-job-bg);color:var(--c-job-fg)}
+  .dday.closed{background:var(--surface-2);color:var(--muted)}
+  .card-title{
+    margin:0;font-size:15px;font-weight:800;letter-spacing:-.025em;line-height:1.4;
+    word-break:keep-all;
+  }
+  .facts{margin:0;display:grid;gap:3px;min-width:0}
+  .fact{display:flex;gap:7px;font-size:11.5px;line-height:1.5;color:var(--muted);min-width:0;word-break:keep-all}
+  .fact .k{
+    flex:0 0 30px;font-weight:800;color:var(--text);opacity:.75;letter-spacing:-.02em;
+  }
+  .fact .v{min-width:0}
+  .fact b{color:var(--text);font-weight:700}
+  .card-sum{
+    margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.62;word-break:keep-all;
+  }
+  .card-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:6px}
+  .card-links a{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:700;text-decoration:none;color:var(--text);
+    background:var(--surface-2);border-radius:999px;padding:5px 10px;
+    transition:background .16s,color .16s;
+  }
+  .card-links a.primary{background:var(--accent-soft);color:var(--accent)}
+  .card-links a:hover{background:var(--line)}
+  .card-links a.primary:hover{background:var(--accent);color:#fff}
+
+  .empty{
+    display:none;text-align:center;padding:54px 20px;border:1px dashed var(--line-strong);border-radius:var(--radius);
+    color:var(--muted);font-size:14px;background:var(--surface);
+  }
+  .empty.show{display:block}
+  .empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:6px;letter-spacing:-.02em}
+
+  /* hubs */
+  .hubs{margin-top:40px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .hubs h2{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.03em}
+  .hubs p.sub{margin:0 0 16px;font-size:12.5px;color:var(--muted)}
+  .hub-group{margin-top:14px}
+  .hub-group:first-of-type{margin-top:0}
+  .hub-group > h3{
+    margin:0 0 8px;font-size:12px;font-weight:800;color:var(--muted);
+    letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:7px;
+  }
+  .hub-group > h3 .dot{width:6px;height:6px;border-radius:2px;background:var(--accent)}
+  .hub-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+  .hub{
+    display:flex;flex-direction:column;gap:1px;min-width:0;text-decoration:none;
+    background:var(--surface-2);border:1px solid transparent;border-radius:13px;padding:10px 12px;
+    transition:border-color .16s,background .16s,transform .16s;
+  }
+  .hub:hover{border-color:var(--line-strong);background:var(--surface);transform:translateY(-1px)}
+  .hub b{font-size:13px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:5px}
+  .hub b .out{font-size:10px;color:var(--muted);font-weight:700}
+  .hub span{font-size:11.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .hub-note{margin:14px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7}
+
+  /* tips */
+  .tips{margin-top:16px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .tips h2{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.03em}
+  .tips p.sub{margin:0 0 16px;font-size:12.5px;color:var(--muted)}
+  .tips ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .tips li{background:var(--surface-2);border-radius:14px;padding:14px 15px}
+  .tips li > b{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:-.01em;margin-bottom:4px}
+  .tips li > b span{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:10.5px;font-weight:800;flex:0 0 auto}
+  .tips li p{margin:0;font-size:12.5px;color:var(--muted)}
+  .tips li p b{color:var(--text);font-weight:700}
+  .tips li a{color:var(--text);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  .tips li a:hover{border-color:var(--text)}
+
+  /* footer */
+  .site-footer{margin-top:40px;padding:26px 0 44px;border-top:1px solid var(--line)}
+  .site-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
+  .foot-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.03em}
+  .foot-brand svg{width:22px;height:22px}
+  .foot-note{max-width:620px;font-size:11.5px;color:var(--muted);line-height:1.7}
+  .foot-note strong{color:var(--text);font-weight:700}
+  .updated{font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+  @media (max-width:720px){
+    .wrap{padding:0 16px}
+    .hero{padding-top:34px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .controls{position:static;box-shadow:none;padding:14px 0 4px}
+    .control-inner{padding:9px;gap:8px}
+    .search{flex-basis:100%}
+    .result-count{margin-left:0;padding:2px 4px}
+    .seg{width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .seg::-webkit-scrollbar{display:none}
+    .seg button{padding:8px 10px;font-size:12px;flex:0 0 auto}
+    .seg.cat button{font-size:12px;padding:8px 10px}
+    .section-head{align-items:flex-start;flex-direction:column;gap:2px}
+    .section-head p{text-align:left}
+    .cards{grid-template-columns:1fr;gap:10px}
+    .card{padding:14px 14px 12px;border-radius:16px}
+    .card-title{font-size:14.5px}
+    .hubs,.tips{padding:18px 16px}
+    .hub-list{grid-template-columns:1fr}
+  }
+  @media (max-width:380px){
+    .stat dd{font-size:21px}
+    .card-top .host{font-size:11.5px}
+    .fact{font-size:11px}
+    .fact .k{flex-basis:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#list">청년 일정 목록으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="puffGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8b7cff"/><stop offset="1" stop-color="#63e0c0"/>
+          </linearGradient>
+        </defs>
+        <path d="M9.6 24.4a5.7 5.7 0 0 1-.7-11.36A7.4 7.4 0 0 1 22.5 12.4a6 6 0 0 1-.4 12H9.6Z" fill="url(#puffGrad)"/>
+        <circle cx="13.1" cy="18.1" r="1.25" fill="#fff" opacity=".95"/>
+        <circle cx="19" cy="18.1" r="1.25" fill="#fff" opacity=".95"/>
+      </svg>
+      <span>
+        <span class="brand-name">Puffio</span>
+        <span class="brand-sub">Youth Calendar</span>
+      </span>
+    </a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>
+      </svg>
+      <span id="themeLabel">라이트</span>
+    </button>
+  </div>
+  <div class="wrap topnav-row">
+    <nav class="topnav" aria-label="사이트 섹션">
+      <a href="/">🎮 게임 닉네임 선점</a>
+      <a href="/certs/">📜 IT 자격증 일정</a>
+      <a href="/lunch/">🍚 광화문 혼밥</a>
+      <a href="/stocks/">📈 외국인 순매수</a>
+      <a href="/calendar/">🗓️ 증시 일정</a>
+      <a href="/reports/">📄 증권사 리포트</a>
+      <a href="/youth/" aria-current="page">🌿 남양주 청년</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow">NAMYANGJU YOUTH</span>
+    <h1>남양주에서, 30살이<br><span class="soft">지금 신청할 수 있는 것들.</span></h1>
+    <p class="lead">남양주에 살고 있는 <strong>만 30세(1996년생)</strong> 기준으로, 지금 열려 있거나 곧 열리는 지원사업·모집·행사를 모았어요. 남양주시·경기도·정부 공고에서 <strong>확인된 일정과 금액만</strong> 옮겼고, 마감일은 접속한 날짜(KST) 기준으로 <strong>D-day가 자동 계산</strong>됩니다.</p>
+    <div class="hero-meta">
+      <span>기준 <strong id="todayLabel">2026.12.01 (화)</strong></span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>대상 <strong>남양주 거주 · 1996년생 · 만 30세</strong></span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>총 <strong id="totalCount">0</strong>건</span>
+    </div>
+
+    <dl class="stats" aria-label="일정 요약">
+      <div class="stat"><dt>지금 신청 가능</dt><dd id="statOpen">0<span class="unit">건</span><small id="statOpenSub">마감일 남은 모집</small></dd></div>
+      <div class="stat"><dt>이번 주 마감</dt><dd id="statWeek">0<span class="unit">건</span><small>7일 안에 닫히는 것</small></dd></div>
+      <div class="stat"><dt>상시·연중</dt><dd id="statAlways">0<span class="unit">건</span><small>예산 소진 시까지</small></dd></div>
+      <div class="stat"><dt>예정·마감</dt><dd id="statLater">0<span class="unit">건</span><small>공고 예정 / 지난 모집</small></dd></div>
+    </dl>
+    <p class="stat-note">D-day는 페이지를 연 날짜로 다시 계산됩니다. '상시'는 마감일 없이 예산 소진 시까지 받는 사업, '예정'은 다음 모집 일정이 아직 공지되지 않은 사업이에요.</p>
+
+    <div class="snap">
+      <span class="tag">기준일 고정</span>
+      <b>2026.12.01(화) 공개된 공고까지 반영했어요.</b>
+      <span class="mut">그 뒤에 새로 뜬 공고는 하단 '공식 채널'에서 확인하세요. 금액·자격은 신청 전 원문 공고가 최종입니다.</span>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="control-inner">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <label class="visually-hidden" for="q">사업명·기관·키워드 검색</label>
+        <input id="q" type="search" placeholder="사업명·기관·키워드로 찾기 (예: 응시료, 창업, 와인)" autocomplete="off">
+      </div>
+      <div class="seg" role="group" aria-label="상태 필터" id="statusFilter">
+        <button type="button" data-value="all" aria-pressed="true">전체</button>
+        <button type="button" data-value="open" aria-pressed="false">모집중</button>
+        <button type="button" data-value="upcoming" aria-pressed="false">예정</button>
+        <button type="button" data-value="always" aria-pressed="false">상시</button>
+        <button type="button" data-value="closed" aria-pressed="false">마감</button>
+      </div>
+      <div class="seg cat" role="group" aria-label="분야 필터" id="catFilter">
+        <button type="button" data-value="all" aria-pressed="true">분야 전체</button>
+        <button type="button" data-value="money" aria-pressed="false">지원금·금융</button>
+        <button type="button" data-value="job" aria-pressed="false">일자리·창업</button>
+        <button type="button" data-value="edu" aria-pressed="false">교육·자격증</button>
+        <button type="button" data-value="culture" aria-pressed="false">문화·참여</button>
+        <button type="button" data-value="care" aria-pressed="false">건강·돌봄</button>
+      </div>
+      <span class="result-count" id="resultCount" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <main id="list">
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="mark" aria-hidden="true"></span>청년 일정 모음</h2>
+        <p>마감 임박 → 상시 → 예정 → 마감 순</p>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="empty">
+        <strong>조건에 맞는 일정이 없어요</strong>
+        사업명·기관·키워드를 다시 확인하거나 필터를 '전체'로 바꿔 보세요.
+      </div>
+    </section>
+
+    <section class="hubs" id="hubs">
+      <h2>공식 채널 바로가기</h2>
+      <p class="sub">새 공고와 원문 접수 페이지는 여기서 확인하세요. 링크는 2026.12.01 모두 접속을 확인했습니다.</p>
+
+      <div class="hub-group">
+        <h3><span class="dot" aria-hidden="true"></span>남양주시 청년</h3>
+        <div class="hub-list">
+          <a class="hub" href="https://www.nyj.go.kr/www/contents.do?key=4561" target="_blank" rel="noopener noreferrer">
+            <b>한눈에 보는 청년 쏙쏙정보 <span class="out">↗</span></b>
+            <span>남양주 청년 지원사업 전체 목록과 담당 부서 연락처</span>
+          </a>
+          <a class="hub" href="https://blog.naver.com/nyjyouth7" target="_blank" rel="noopener noreferrer">
+            <b>남양주시 청년 블로그 <span class="out">↗</span></b>
+            <span>청년 프로그램 모집 안내가 가장 먼저 올라오는 곳</span>
+          </a>
+          <a class="hub" href="https://www.nyj.go.kr/www/selectBbsNttList.do?bbsNo=62&key=2481" target="_blank" rel="noopener noreferrer">
+            <b>남양주시 공지사항 <span class="out">↗</span></b>
+            <span>청년담당관·일자리지원과 모집 공고 원문</span>
+          </a>
+          <a class="hub" href="https://www.instagram.com/nyj_youth" target="_blank" rel="noopener noreferrer">
+            <b>남양주시 청년 인스타그램 <span class="out">↗</span></b>
+            <span>@nyj_youth · 단기 모집·행사 공지</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hub-group">
+        <h3><span class="dot" aria-hidden="true"></span>경기도 · 전국</h3>
+        <div class="hub-list">
+          <a class="hub" href="https://youth.gg.go.kr" target="_blank" rel="noopener noreferrer">
+            <b>경기청년포털 <span class="out">↗</span></b>
+            <span>도내 31개 시군 청년 프로그램 통합 목록과 공지</span>
+          </a>
+          <a class="hub" href="https://apply.jobaba.net" target="_blank" rel="noopener noreferrer">
+            <b>잡아바 어플라이 <span class="out">↗</span></b>
+            <span>경기청년 사업 온라인 접수 창구 (응시료·월세 등)</span>
+          </a>
+          <a class="hub" href="https://www.youthcenter.go.kr" target="_blank" rel="noopener noreferrer">
+            <b>온통청년 <span class="out">↗</span></b>
+            <span>중앙부처·지자체 청년정책 통합검색 (지역·나이 필터)</span>
+          </a>
+          <a class="hub" href="https://www.work24.go.kr" target="_blank" rel="noopener noreferrer">
+            <b>고용24 <span class="out">↗</span></b>
+            <span>국민취업지원제도·청년도전지원사업 신청</span>
+          </a>
+          <a class="hub" href="https://www.hrd.go.kr" target="_blank" rel="noopener noreferrer">
+            <b>HRD-Net <span class="out">↗</span></b>
+            <span>국민내일배움카드 발급과 훈련과정 검색</span>
+          </a>
+          <a class="hub" href="https://nyj.go.kr/reserve/selectTnStdntEmpmnListU.do?cpn=1&key=4226" target="_blank" rel="noopener noreferrer">
+            <b>남양주시 통합예약포털 <span class="out">↗</span></b>
+            <span>청년 행정체험 연수 접수·추첨 결과</span>
+          </a>
+        </div>
+      </div>
+      <p class="hub-note">온통청년 상담실(1670-1839)이나 남양주시 청년담당관(031-590-8226)에 전화하면 내 조건에 맞는 사업을 같이 찾아 줍니다. 신청 창구는 위 공식 사이트뿐이고, 대행 수수료를 받는 곳은 없어요.</p>
+    </section>
+
+    <section class="tips" id="tips">
+      <h2>이 페이지 읽는 법</h2>
+      <p class="sub">신청 전에 확인할 네 가지.</p>
+      <ul>
+        <li>
+          <b><span>1</span>나이는 '연나이'가 아니라 출생연도</b>
+          <p>대부분 공고가 <b>1986~2007년생</b>처럼 출생연도로 자격을 적습니다. 1996년생인 시안님은 19~39세 청년 사업 대부분에 해당하지만, <b>만 24세 전용(경기도 청년기본소득)</b>과 <b>만 34세 이하</b> 사업은 나이 계산이 다르니 카드의 '대상' 줄을 먼저 보세요.</p>
+        </li>
+        <li>
+          <b><span>2</span>'예산 소진 시 마감'은 마감일보다 빠를 수 있어요</b>
+          <p>응시료 지원·면접정장 대여처럼 선착순으로 처리하는 사업은 공고된 마감일 전에 닫힙니다. D-day가 남아 있어도 <b>오늘 신청</b>하는 쪽이 안전합니다.</p>
+        </li>
+        <li>
+          <b><span>3</span>D-day는 접속한 날 기준</b>
+          <p>마감일 <b>당일 18:00</b>에 닫히는 사업이 많습니다. 페이지의 D-day는 KST 날짜 차이로 계산하고, 날짜가 지나면 자동으로 '마감'으로 바뀝니다.</p>
+        </li>
+        <li>
+          <b><span>4</span>금액·자격은 원문이 최종</b>
+          <p>카드의 금액과 조건은 공고문 요약입니다. 소득·재산·중복수혜 조건은 공고문 PDF에 세부 기준이 있으니 <b>공식 공고</b> 링크에서 확인하세요.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" style="padding:0">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M9.6 24.4a5.7 5.7 0 0 1-.7-11.36A7.4 7.4 0 0 1 22.5 12.4a6 6 0 0 1-.4 12H9.6Z" fill="url(#puffGrad)"/>
+          </svg>
+          Puffio
+        </div>
+        <p class="foot-note">
+          일정·금액·자격은 2026년 12월 1일 기준 <strong>남양주시청 공고·경기청년포털·고용24·주택도시기금</strong>에 공개된 내용을 옮겼습니다. 모집이 조기 마감되거나 일정이 바뀔 수 있으니 신청 전 <strong>원문 공고</strong>를 확인해 주세요. 이 페이지는 <strong>정보 정리이며 신청 대행이 아닙니다</strong>.
+        </p>
+      </div>
+      <div class="updated">마지막 업데이트 <strong>2026-12-01</strong></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var ITEMS = [
+    {
+      cat: "edu", host: "남양주시 · 경기도", status: "open", end: "2026-12-04",
+      title: "경기청년 역량강화 기회지원 — 어학·자격시험 응시료 최대 30만원",
+      period: "2026.05.11(월) ~ 12.04(금) 18:00 · 예산 소진 시 조기 마감",
+      target: "남양주 주민등록 미취업 청년 (1986~2007년생) — 해당",
+      sum: "어학·국가기술자격 등 1,005종 응시료를 실비로 지원. 2025년 12월 이후 응시분이 대상이고 같은 시험은 3회까지. 선착순 접수라 공고 마감일보다 먼저 닫힐 수 있어요.",
+      link: "https://www.nyj.go.kr/www/selectEminwonWebView.do?key=2492&pk=86572",
+      apply: "https://apply.jobaba.net/special/GGtestfees/main.do",
+      linkLabel: "남양주시 공고", applyLabel: "잡아바 신청"
+    },
+    {
+      cat: "culture", host: "경기도", status: "open", end: "2026-12-04",
+      title: "경기도 청년참여기구 제6기 청년위원 모집 (250명)",
+      period: "2026.11.19(목) ~ 12.04(금) 18:00 · 최종 발표 12.30",
+      target: "2027.1.1 기준 19~39세(1987~2008년생) · 경기도 거주 또는 도내 직장·대학 — 해당",
+      sum: "청년정책 제안과 모니터링, 정책토론회 참여. 위촉장과 대면 참여수당(4만원 이내), 우수 활동 포상. 서류심사 뒤 시군 청년인구 비율로 무작위 추첨하고, 3·4·5기 연속 활동자는 신청할 수 없습니다.",
+      link: "https://youth.gg.go.kr/gg/intro/notice.do?article.offset=0&articleLimit=10&articleNo=10589&mode=view",
+      linkLabel: "경기청년포털 공고"
+    },
+    {
+      cat: "culture", host: "남양주시", status: "open", end: "2026-12-08",
+      title: "청년 스트레스 해방 프로젝트 「2026 오늘은 로그아웃」 — 와인 테이스팅",
+      period: "모집 2026.11.27(금) ~ 12.08(화) 18:00 · 행사 12.11(금)·12.15(화) 19~21시",
+      target: "남양주 청년 1986~2007년생 · 회차당 20명(총 40명) — 해당",
+      sum: "청년창업센터 3층에서 소믈리에 김동환과 와인 이야기·테이스팅. 회차 중 하나를 골라 신청하고 참가비는 5,000원(노쇼 방지용, 미반환). 현장에서 신분증으로 연령을 확인할 수 있어요.",
+      link: "https://www.nyj.go.kr/culture/viewTnResrceU.do?key=288&resrceNo=1293",
+      linkLabel: "남양주시 안내"
+    },
+    {
+      cat: "job", host: "경기도 · 한국잡월드", status: "open", end: "2026-12-28",
+      title: "2027년 Y.Class 신규 청년작가 모집 — 작업 공간과 수업 수익금",
+      period: "2026.11.27(금) ~ 12.28(월) · 이메일 접수",
+      target: "만 19~34세, 해당 분야 전문성 보유 · 누적 참여 2회 이하",
+      sum: "약 40㎡ 작업·수업 공간과 장비·기자재 사용을 지원하고, 예약판매 시스템과 수업 수익금(수수료 15% 공제)을 줍니다. 소모품과 체험재료는 본인 부담. 공방·클래스를 운영할 수 있는 사람에게 맞는 사업이에요.",
+      link: "https://youth.gg.go.kr/gg/info/job-start-up.do?mode=view&arcNo=12634&pager.offset=0&pagerLimit=8",
+      linkLabel: "경기청년포털 공고"
+    },
+    {
+      cat: "edu", host: "경기도", status: "open", end: "2026-12-20",
+      title: "국가유산 수리 전문가 진로설명회 — 수리기능자·수리기술자",
+      period: "2026.11.27(금) ~ 12.20(일) · 선착순 마감",
+      target: "전통문화·국가유산에 관심 있는 누구나 — 해당",
+      sum: "국가유산 보존 분야의 직업과 진로, 수리기능자·수리기술자의 역할을 소개하는 설명회. 1차는 서울(노무현재단), 2·3차는 동탄에서 열리고 각 회차 13~15시. 구글폼으로 신청합니다.",
+      link: "https://youth.gg.go.kr/gg/info/education-and-self-development.do?mode=view&arcNo=12640&pager.offset=0&pagerLimit=8",
+      linkLabel: "경기청년포털 공고"
+    },
+    {
+      cat: "job", host: "남양주시", status: "always",
+      title: "남양주시 청년창업 컨설팅 — 1:1 맞춤 창업 코칭",
+      period: "2026.02.25 ~ 12.31 (예산 소진 시까지)",
+      target: "남양주 거주 19~39세(1986~2007년생) 창업 컨설팅이 필요한 청년 — 해당",
+      sum: "사업화·마케팅·세무회계·정부창업지원사업·창업법률을 영역별·수준별로 1:1 코칭. 신청서를 이메일로 내면 적격 검토 후 전문가를 매칭하고, 일정·장소는 조율해서 진행합니다.",
+      link: "https://www.nyj.go.kr/www/selectEminwonWebView.do?key=2492&pk=85374",
+      linkLabel: "남양주시 공고"
+    },
+    {
+      cat: "job", host: "남양주시", status: "always",
+      title: "취업 꿈날개 옷장 — 면접정장 무료 대여 + 면접사진 촬영",
+      period: "연중 · 연 최대 3회, 1회 3박 4일 (예산 소진 시 조기 마감)",
+      target: "남양주 주민등록 구직자 누구나 — 해당",
+      sum: "정장과 셔츠·블라우스, 넥타이·벨트·구두까지 세트로 무료 대여. 최초 1회는 업체 방문 측정, 이후엔 택배 수령·반납. 같은 일자리카페에서 면접사진 촬영(연 1회)과 공간 대여도 됩니다.",
+      link: "https://www.nyj.go.kr/www/contents.do?key=2920",
+      apply: "https://apply.jobaba.net",
+      linkLabel: "남양주시 안내", applyLabel: "잡아바 예약"
+    },
+    {
+      cat: "job", host: "남양주시 · 남양주도시공사", status: "always",
+      title: "청년창업센터 공유공간 무료 대관 (9개실)",
+      period: "화~일 09:00~21:00 · 매주 월요일 휴무",
+      target: "시민 누구나 (청년 이용자 우대)",
+      sum: "평내호평역 앞 청년창업센터의 소모임실·공유작업실 2곳·영상촬영편집실·교육실·공유오피스 3곳을 무료로 씁니다. 네이버 예약으로 신청하고 승인되면 이용. 스터디나 모임 장소가 필요할 때 쓰기 좋아요.",
+      link: "https://www.nyj.go.kr/www/contents.do?key=2917",
+      linkLabel: "남양주시 안내"
+    },
+    {
+      cat: "money", host: "남양주시 · 국토교통부", status: "always",
+      title: "전세보증금반환보증 보증료 지원 — 최대 40만원",
+      period: "연중 (예산 소진 시까지)",
+      target: "임차보증금 3억 이하 · 연소득 5천만원 이하 무주택 청년(19~39세) 임차인",
+      sum: "이미 낸 전세보증금반환보증(HUG·HF·SGI) 보증료를 최대 40만원까지 돌려받는 사업. 청년은 낸 보증료 전액, 그 외는 90%까지. 정부24나 주소지 행정복지센터에서 신청합니다.",
+      link: "https://www.nyj.go.kr/www/selectBbsNttView.do?bbsNo=62&key=2481&nttNo=527312",
+      linkLabel: "남양주시 안내"
+    },
+    {
+      cat: "money", host: "국토교통부 · 주택도시기금", status: "always",
+      title: "청년 주택드림 청약통장 — 소득 기준 7천만원으로 완화 (11.30 시행)",
+      period: "2026.11.30부터 완화 적용 · 가입기한 2028.12.31",
+      target: "만 19~34세 무주택 · 연소득 7천만원 이하 (병역 최대 6년 차감) — 소득 요건 충족 시 해당",
+      sum: "최대 연 4.5% 금리, 월 최대 100만원 납입, 납입액 40% 소득공제(연 300만원 한도), 이자소득 500만원 비과세. 기존 주택청약종합저축은 가입기간과 납입 회차를 그대로 인정해 전환할 수 있습니다.",
+      link: "https://www.korea.kr/multi/visualNewsView.do?newsId=148976849&pWise=sub&pWiseSub=C1",
+      linkLabel: "정책브리핑 안내"
+    },
+    {
+      cat: "edu", host: "고용노동부", status: "always",
+      title: "국민내일배움카드 — 5년 동안 300~500만원 훈련비",
+      period: "상시 · 카드 유효기간 5년",
+      target: "직업훈련이 필요한 사람 (만 75세 미만, 공무원·사립교직원 등 제외) — 해당",
+      sum: "실업자·재직자 구분 없이 발급. K-디지털 트레이닝, 과정평가형 자격, 국가기간·전략산업직종 훈련을 들을 수 있어요. HRD-Net에서 신청하고 적격 심사는 약 7일 걸립니다.",
+      link: "https://www.hrd.go.kr",
+      linkLabel: "HRD-Net"
+    },
+    {
+      cat: "job", host: "고용노동부", status: "always",
+      title: "국민취업지원제도 — 구직촉진수당 또는 취업활동비",
+      period: "상시 · 고용24에서 신청",
+      target: "만 15~69세 구직자 (Ⅰ유형은 중위소득 60% 이하 등 요건 심사) — 요건 심사",
+      sum: "Ⅰ유형은 구직촉진수당 월 50만원을 6개월, Ⅱ유형은 취업활동비를 받고 취업지원 프로그램·일경험과 연결됩니다. 소득·재산·취업경험 요건을 심사하니 상담 후 신청하세요.",
+      link: "https://www.work24.go.kr",
+      linkLabel: "고용24"
+    },
+    {
+      cat: "care", host: "남양주시", status: "always",
+      title: "남양주시청년마음건강센터 — 무료 심리상담·인지치료",
+      period: "평일 09:00~18:00 · 상시",
+      target: "19~34세 남양주 거주 청년 — 해당",
+      sum: "정신·신체건강 상담과 인지치료, 원예·미술 같은 프로그램을 무료로 이용. 금곡로 26 3층(금곡동)에 있고, 전화(031-592-5893)로 상담 예약을 잡습니다. 야간 상담은 1577-0199.",
+      link: "https://ncmhcyouth.or.kr",
+      linkLabel: "센터 홈페이지"
+    },
+    {
+      cat: "job", host: "남양주시", status: "upcoming",
+      title: "2027년 동계 청년 행정체험 연수 — 80명 (12월 공고 예정)",
+      period: "2026년 12월 공고 예정 · 지난해 접수 12.01~12.08, 근무 1.07~2.03",
+      target: "공고일 기준 남양주 주민등록 19~39세 · 최근 2년 참여 이력 없어야 함 — 해당",
+      sum: "20일 동안 시책업무를 체험하고 1일 85,920원(식대·주휴수당 별도)을 받는 단기 근로형 사업. 우선선발 12명, 일반선발 68명을 무작위 전산추첨으로 뽑습니다. 접수는 통합예약포털에서만 열려요.",
+      link: "https://www.nyj.go.kr/www/contents.do?key=2944",
+      apply: "https://nyj.go.kr/reserve/selectTnStdntEmpmnListU.do?cpn=1&key=4226",
+      linkLabel: "남양주시 안내", applyLabel: "접수 페이지"
+    },
+    {
+      cat: "culture", host: "남양주시", status: "upcoming",
+      title: "「고립을 말하는 청년들」 토크쇼 + 마음돌봄 클래스",
+      period: "2026.12.10(목) · 모집 기간·인원 미공지",
+      target: "사회적 고립을 경험하는 청년 (세부 대상 미공지)",
+      sum: "청년 작가 3명이 고립 경험과 창작 활동을 이야기하고, 이어서 테라리움을 만드는 마음돌봄 클래스가 열립니다. 참여 방법과 세부 프로그램은 남양주시 청년 블로그에 올라옵니다.",
+      link: "https://blog.naver.com/nyjyouth7",
+      linkLabel: "청년 블로그"
+    },
+    {
+      cat: "money", host: "남양주시", status: "upcoming",
+      title: "2027년 남양주시 청년 월세 지원 — 1월 접수 예정",
+      period: "2026년은 01.19~01.28 접수 · 2027년 일정 미공지",
+      target: "남양주 19~39세 무주택 청년 세대주 · 중위소득 120% 이하 · 보증금 8천만·월세 60만원 이하",
+      sum: "월 최대 20만원을 12개월(생애 1회, 최대 240만원) 지원. 2026년에는 200세대를 뽑았고 잡아바 어플라이에서만 접수했습니다. 임대차계약서상 임차인이 본인이어야 하고, 국토부 청년월세와 중복 수혜는 안 됩니다.",
+      link: "https://www.nyj.go.kr/www/contents.do?key=4561",
+      linkLabel: "남양주시 안내"
+    },
+    {
+      cat: "culture", host: "남양주문화재단", status: "upcoming",
+      title: "2027 남양주시 예술활동 지원사업 — 청년예술활동 (최대 500만원)",
+      period: "2026년 공모 02.06~02.26 · 2027년 일정 미공지",
+      target: "남양주 주소 19~39세 청년예술인 · 최근 4년 실적 1회 이상 — 해당(실적 요건 충족 시)",
+      sum: "공연·시각·문학·영상 창작에 필요한 직접경비를 개인·단체 최대 5,000천원까지 차등 지원하고, 최대 3회까지 받을 수 있어요. 1차 서류, 2차 인터뷰 심사로 뽑습니다.",
+      link: "https://www.nyjcf.or.kr/www/23?action=read&action-value=404b40d3d3054d9d284705e5c81bd33e",
+      linkLabel: "문화재단 공고"
+    },
+    {
+      cat: "culture", host: "남양주시", status: "closed", end: "2026-11-30",
+      title: "남양주시 청년정책협의체 제5기 위원 모집",
+      period: "모집 2026.11.16 ~ 11.30 24:00 · 임기 2026.12.15~2028.10.31",
+      target: "2026.12.15 기준 19~39세(1986.12.16~2007.12.15생) · 남양주 거주·재학·재직·활동",
+      sum: "청년정책 의견수렴과 모니터링, 의제 발굴, 파일럿 프로젝트 기획. 활동비와 역량강화, 청년 프로그램 참여 우선권을 줍니다. 임기가 2년이라 다음 모집은 2028년입니다.",
+      link: "https://www.nyj.go.kr/main/selectEminwonWebView.do?key=2492&pk=90118",
+      linkLabel: "남양주시 공고"
+    },
+    {
+      cat: "culture", host: "남양주시", status: "closed", end: "2026-11-24",
+      title: "2026 솔로 체크인 시즌2 — 30대 미혼청년 네트워킹",
+      period: "신청 2026.11.17 ~ 11.24 · 행사 12.05(토) 15~18시 호평동 엘리제과자점",
+      target: "남양주 거주 미혼 청년 1988~1997년생 32명 (남녀 각 16명)",
+      sum: "아이스브레이킹과 그룹 로테이션 대화로 진행된 30대 미혼청년 네트워킹. 시즌1은 20대, 시즌2는 30대 대상이었고 다음 시즌 일정은 아직 공지되지 않았습니다.",
+      link: "https://ggzine.com/16673",
+      linkLabel: "일정 정리"
+    },
+    {
+      cat: "culture", host: "남양주시 청년정책협의체", status: "closed", end: "2026-11-30",
+      title: "청년 독서문화 프로그램 「북적북적(BOOK適 BOOK適)」",
+      period: "모집 ~2026.11.30 · 운영 12.05, 회차별 10명 총 30명",
+      target: "남양주 청년 · 별내 독립서점 도이책방에서 3회 운영",
+      sum: "청년정책협의체 문화TF가 직접 기획한 정책제안 시범사업. 책을 매개로 독서 취향을 발견하고 관심사를 나누는 자리로, 회차당 10명씩 모집했습니다.",
+      link: "https://blog.naver.com/nyjyouth7",
+      linkLabel: "청년 블로그"
+    },
+    {
+      cat: "job", host: "고용노동부 · 남양주시", status: "closed", end: "2026-10-31",
+      title: "청년도전지원사업 — 2026년 과정 종료 (2027년 재공고 예정)",
+      period: "2026년 3월~10월 운영 · 상시 선착순 모집이었음",
+      target: "6개월 이상 취·창업·교육·직업훈련 이력이 없는 만 18~34세 (남양주 거주자는 39세까지)",
+      sum: "1:1 상담과 자신감 회복, 진로 탐색, 취업역량 강화 프로그램. 단기 50만원, 중기 최대 220만원, 장기 최대 350만원을 받았습니다. 다음 모집은 고용24에서 '청년도전지원사업'으로 검색하세요.",
+      link: "https://www.work24.go.kr",
+      linkLabel: "고용24"
+    },
+    {
+      cat: "money", host: "금융위원회 · 서민금융진흥원", status: "closed", end: "2026-10-16",
+      title: "청년미래적금 2차 — 가입 신청 종료 (다음 모집 미정)",
+      period: "신청 2026.10.07 ~ 10.16 · 계좌개설 11.16~11.27",
+      target: "만 19~34세 · 가구 중위소득 200% 이하와 개인소득 요건 충족자",
+      sum: "월 50만원까지 자유 납입하고 3년 만기로 받는 적금. 2차에 68만8천명이 신청했고 11월 계좌개설까지 끝났습니다. 다음 차수 일정은 공지되지 않았어요.",
+      link: "https://www.fsc.go.kr/po010101/87933",
+      linkLabel: "금융위 안내"
+    }
+  ];
+
+  var CAT = {
+    money: { label: "지원금·금융", cls: "money" },
+    job: { label: "일자리·창업", cls: "job" },
+    edu: { label: "교육·자격증", cls: "edu" },
+    culture: { label: "문화·참여", cls: "culture" },
+    care: { label: "건강·돌봄", cls: "care" }
+  };
+  var STATE_LABEL = { open: "모집중", always: "상시", upcoming: "예정", closed: "마감" };
+  var RANK = { open: 0, always: 1, upcoming: 2, closed: 3 };
+
+  var state = { q: "", status: "all", cat: "all" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function norm(s) { return String(s || "").toLowerCase().replace(/\s+/g, ""); }
+
+  /* KST 오늘 (연/월/일) */
+  var now = new Date();
+  var kst = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (9 * 3600000));
+  var TODAY = new Date(kst.getFullYear(), kst.getMonth(), kst.getDate());
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  document.getElementById("todayLabel").textContent =
+    TODAY.getFullYear() + "." + pad(TODAY.getMonth() + 1) + "." + pad(TODAY.getDate()) +
+    " (" + WEEK[TODAY.getDay()] + ")";
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function parseDate(s) {
+    var p = String(s).split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function daysLeft(s) {
+    if (!s) return null;
+    return Math.round((parseDate(s) - TODAY) / 86400000);
+  }
+  function dot(s) {
+    if (!s) return "";
+    var p = String(s).split("-");
+    return p[0].slice(2) + "." + p[1] + "." + p[2];
+  }
+  function ddayText(d) { return d === 0 ? "오늘 마감" : "D-" + d; }
+
+  /* 상태를 마감일로 다시 계산 */
+  function resolve(item) {
+    var d = daysLeft(item.end);
+    var eff = item.status;
+    if (item.status !== "always") {
+      if (d === null) eff = item.status === "closed" ? "closed" : "upcoming";
+      else if (d < 0) eff = "closed";
+      else eff = "open";
+    }
+    return { eff: eff, d: d };
+  }
+
+  ITEMS.forEach(function (it) {
+    var r = resolve(it);
+    it.eff = r.eff;
+    it.d = r.d;
+    it.key = norm([it.title, it.host, it.target, it.sum, it.period, CAT[it.cat].label].join(" "));
+  });
+
+  ITEMS.sort(function (a, b) {
+    if (RANK[a.eff] !== RANK[b.eff]) return RANK[a.eff] - RANK[b.eff];
+    if (a.eff === "open" && b.eff === "open") return a.d - b.d;
+    if (a.eff === "closed" && b.eff === "closed") return (b.d || 0) - (a.d || 0);
+    return 0;
+  });
+
+  function ddayClass(it) {
+    if (it.eff === "open") {
+      if (it.d <= 3) return "hot";
+      if (it.d <= 7) return "soon";
+      return "open";
+    }
+    return it.eff;
+  }
+  function ddayLabel(it) {
+    if (it.eff === "open") return ddayText(it.d);
+    if (it.eff === "always") return "상시";
+    if (it.eff === "upcoming") return "예정";
+    return it.d !== null ? dot(it.end) + " 마감" : "마감";
+  }
+
+  function card(it) {
+    var c = CAT[it.cat];
+    var links = '<a class="primary" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(it.linkLabel || "공식 공고") + ' <span aria-hidden="true">↗</span></a>';
+    if (it.apply) {
+      links += '<a href="' + esc(it.apply) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(it.applyLabel || "신청하기") + ' <span aria-hidden="true">↗</span></a>';
+    }
+    return '<article class="card' + (it.eff === "closed" ? " closed" : "") + '" data-cat="' + c.cls + '" data-status="' + it.eff + '">' +
+      '<div class="card-top">' +
+        '<span class="badge ' + c.cls + '">' + c.label + '</span>' +
+        '<span class="host">' + esc(it.host) + '</span>' +
+        '<span class="dday ' + ddayClass(it) + '">' + esc(ddayLabel(it)) + '</span>' +
+      '</div>' +
+      '<h3 class="card-title">' + esc(it.title) + '</h3>' +
+      '<p class="facts">' +
+        '<span class="fact"><span class="k">대상</span><span class="v">' + esc(it.target) + '</span></span>' +
+        '<span class="fact"><span class="k">일정</span><span class="v">' + esc(it.period) + '</span></span>' +
+      '</p>' +
+      '<p class="card-sum">' + esc(it.sum) + '</p>' +
+      '<div class="card-links">' + links + '</div>' +
+    '</article>';
+  }
+
+  var cardBox = document.getElementById("cards");
+  var emptyBox = document.getElementById("empty");
+  var resultCount = document.getElementById("resultCount");
+
+  function matches(it) {
+    if (state.status !== "all" && it.eff !== state.status) return false;
+    if (state.cat !== "all" && it.cat !== state.cat) return false;
+    if (!state.q) return true;
+    return it.key.indexOf(state.q) !== -1;
+  }
+
+  function render() {
+    var list = ITEMS.filter(matches);
+    cardBox.innerHTML = list.map(card).join("");
+    emptyBox.classList.toggle("show", list.length === 0);
+    resultCount.textContent = list.length === ITEMS.length
+      ? ITEMS.length + "건 전체"
+      : list.length + " / " + ITEMS.length + "건";
+  }
+
+  function bindSeg(id, key) {
+    var el = document.getElementById(id);
+    el.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-value]");
+      if (!btn) return;
+      state[key] = btn.getAttribute("data-value");
+      Array.prototype.forEach.call(el.querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      render();
+    });
+  }
+  bindSeg("statusFilter", "status");
+  bindSeg("catFilter", "cat");
+
+  document.getElementById("q").addEventListener("input", function (ev) {
+    state.q = norm(ev.target.value);
+    render();
+  });
+
+  /* stats */
+  var open = 0, week = 0, always = 0, later = 0;
+  ITEMS.forEach(function (it) {
+    if (it.eff === "open") {
+      open++;
+      if (it.d <= 7) week++;
+    } else if (it.eff === "always") always++;
+    else later++;
+  });
+  document.getElementById("totalCount").textContent = ITEMS.length;
+  document.getElementById("statOpen").innerHTML = open + '<span class="unit">건</span><small>마감일 남은 모집</small>';
+  document.getElementById("statWeek").innerHTML = week + '<span class="unit">건</span><small>7일 안에 닫히는 것</small>';
+  document.getElementById("statAlways").innerHTML = always + '<span class="unit">건</span><small>예산 소진 시까지</small>';
+  document.getElementById("statLater").innerHTML = later + '<span class="unit">건</span><small>공고 예정 / 지난 모집</small>';
+
+  /* theme */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  var themeLabel = document.getElementById("themeLabel");
+
+  function applyTheme(mode) {
+    root.setAttribute("data-theme", mode);
+    themeLabel.textContent = mode === "dark" ? "다크" : "라이트";
+    themeBtn.setAttribute("aria-label", mode === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", mode === "dark" ? "#131218" : "#fbfaf7");
+  }
+
+  var saved = null;
+  try { saved = window.localStorage.getItem("puffio-theme"); } catch (e) { saved = null; }
+  if (!saved) {
+    saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  applyTheme(saved);
+
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { window.localStorage.setItem("puffio-theme", next); } catch (e) {}
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
