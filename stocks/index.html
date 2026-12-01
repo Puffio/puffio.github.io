@@ -575,7 +575,7 @@
     return Math.abs(r).toFixed(2) + "%";
   }
   function rateClass(r) { return r > 0 ? "up" : (r < 0 ? "down" : "flat"); }
-  function arrow(r) { return r > 0 ? "▲" : (r < 0 ? "▼" : "–"); }
+  function arrow(r) { return r > 0 ? "▲" : (r < 0 ? "▼" : ""); }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
