@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puffio · 국장 외국인 순매수</title>
-<meta name="description" content="2026년 12월 2일 정규장 마감(오후 3시 30분) 기준 코스피·코스닥 외국인 순매수 상위 종목과 종가·등락률을 한 페이지에. 한국거래소 집계 자료를 정리했습니다.">
+<title>Puffio · 국장 외국인 순매수 · 거래원 동향</title>
+<meta name="description" content="2026년 12월 2일 정규장 마감(오후 3시 30분) 기준 코스피·코스닥 외국인 순매수 상위 종목과, 삼성전자·SK하이닉스의 거래원(창구) 동향·외국계 추정합을 한 페이지에 정리했습니다.">
 <meta name="theme-color" content="#fbfaf7">
-<meta property="og:title" content="Puffio · 국장 외국인 순매수">
-<meta property="og:description" content="코스피·코스닥 외국인 순매수 상위 20종목, 2026.12.02 15:30 정규장 마감 기준.">
+<meta property="og:title" content="Puffio · 국장 외국인 순매수 · 거래원 동향">
+<meta property="og:description" content="코스피·코스닥 외국인 순매수 상위 20종목과 삼성전자·SK하이닉스 거래원 동향, 2026.12.02 15:30 정규장 마감 기준.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.5 24a5.5 5.5 0 0 1-.6-10.97A7.2 7.2 0 0 1 22.4 12.4 5.8 5.8 0 0 1 22 24H9.5Z' fill='%238b7cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -258,6 +258,54 @@
   .empty.show{display:block}
   .empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:6px;letter-spacing:-.02em}
 
+  /* trader trend (거래원 동향) */
+  .snap-jump{
+    margin-left:auto;display:inline-flex;align-items:center;gap:5px;
+    font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--accent);
+    background:var(--surface);border:1px solid transparent;border-radius:999px;padding:5px 11px;
+    text-decoration:none;white-space:nowrap;transition:border-color .16s;
+  }
+  .snap-jump:hover{border-color:var(--accent)}
+  .h2-sub{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .trader-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  .trader-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;
+  }
+  .tc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
+  .tc-id{display:flex;align-items:baseline;gap:7px;min-width:0;flex-wrap:wrap}
+  .tc-name{font-size:17px;font-weight:800;letter-spacing:-.03em}
+  .tc-code{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tc-px{font-size:13px;font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tc-px .ch{display:block;font-size:11px;font-weight:700;margin-top:1px}
+  .tc-badge{align-self:flex-start;font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+  .fx-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
+  .fx-sum > div{background:var(--surface-2);padding:8px 10px;min-width:0}
+  .fx-sum dt{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fx-sum dd{margin:2px 0 0;font-size:13px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .broker-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .broker-side{min-width:0}
+  .broker-side h4{margin:0 0 6px;font-size:11.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .broker-side h4::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--line-strong)}
+  .broker-side.sell h4::before{background:var(--down)}
+  .broker-side.buy h4::before{background:var(--up)}
+  .broker-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+  .broker-list li{position:relative;display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;border-radius:8px;overflow:hidden;background:var(--surface-2)}
+  .broker-list li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:var(--accent);opacity:.10;pointer-events:none}
+  .broker-list.sell li::before{background:var(--down)}
+  .broker-list.buy li::before{background:var(--up)}
+  .broker-list .r{flex:0 0 12px;font-size:10px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;position:relative}
+  .broker-list .nm{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+  .broker-list .v{flex:0 0 auto;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;position:relative}
+  .fx-tag{flex:0 0 auto;font-size:8.5px;font-weight:800;letter-spacing:.01em;color:#fff;background:var(--accent);border-radius:4px;padding:1.5px 4px;line-height:1.35;position:relative}
+  html[data-theme="dark"] .fx-tag{color:#191722}
+  .broker-list li.is-fx{outline:1px solid color-mix(in srgb,var(--accent) 38%,transparent);outline-offset:-1px}
+  .fx-list{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .fx-list .lbl{font-size:10.5px;font-weight:800;color:var(--muted)}
+  .fx-chip{display:inline-flex;align-items:baseline;gap:5px;font-size:11px;font-weight:700;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fx-chip b{font-weight:800}
+  .tc-note{margin:0;font-size:10.5px;color:var(--muted);line-height:1.55}
+
   /* tips */
   .tips{margin-top:40px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
   .tips h2{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.03em}
@@ -308,6 +356,18 @@
     .amtcell{gap:3px}
     .amtbar{height:3px}
     .table-foot{font-size:11px}
+    .snap-jump{margin-left:0}
+    .trader-card{padding:14px;gap:11px}
+    .tc-name{font-size:16px}
+    .h2-sub{font-size:11.5px;display:block;margin-top:2px}
+    .fx-sum dd{font-size:12.5px}
+    .fx-sum > div{padding:7px 8px}
+  }
+  @media (min-width:640px){
+    .broker-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (min-width:1000px){
+    .trader-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:365px){
     .stock .smeta code{display:none}
@@ -390,6 +450,7 @@
       <span class="tag">정적 스냅샷</span>
       <b>2026.12.02 15:30 정규장 마감 기준으로 고정된 페이지예요.</b>
       <span class="mut">이후 시세·수급은 페이지 하단 출처에서 확인하세요.</span>
+      <a class="snap-jump" href="#traderSection">🏦 삼성·하이닉스 거래원 동향 ↓</a>
     </div>
   </section>
 
@@ -471,6 +532,110 @@
       종목명이나 종목코드를 다시 확인해 보세요.
     </div>
 
+    <section class="section" id="traderSection">
+      <div class="section-head">
+        <h2><span class="mark" aria-hidden="true" style="background:#c79a3a"></span>🏦 주요 종목 거래원 동향 <span class="h2-sub">삼성전자 · SK하이닉스</span></h2>
+        <p>2026.12.02 정규장 마감 · 네이버 증권 거래원 · 단위 주</p>
+      </div>
+      <div class="trader-grid">
+
+        <article class="trader-card" aria-labelledby="tcSam">
+          <div class="tc-head">
+            <div class="tc-id">
+              <span class="tc-name" id="tcSam">삼성전자</span>
+              <code class="tc-code">005930</code>
+            </div>
+            <div class="tc-px">195,500원<span class="ch up">▲ 1.19%</span></div>
+          </div>
+          <span class="tc-badge">2026.12.02 정규장 마감 기준</span>
+          <dl class="fx-sum" aria-label="삼성전자 외국계 거래원 추정합">
+            <div><dt>외국계 매수</dt><dd>1,430,863</dd></div>
+            <div><dt>외국계 매도</dt><dd>1,244,017</dd></div>
+            <div><dt>외국계 순매수</dt><dd class="up">+186,846</dd></div>
+          </dl>
+          <div class="broker-cols">
+            <div class="broker-side sell">
+              <h4>매도 상위 5</h4>
+              <ol class="broker-list sell">
+                <li style="--w:100%"><span class="r">1</span><span class="nm">DB금투</span><span class="v">2,027,882</span></li>
+                <li style="--w:65.9%"><span class="r">2</span><span class="nm">KB증권</span><span class="v">1,337,075</span></li>
+                <li style="--w:59.8%"><span class="r">3</span><span class="nm">한국증권</span><span class="v">1,211,784</span></li>
+                <li style="--w:58.4%"><span class="r">4</span><span class="nm">삼성증권</span><span class="v">1,183,991</span></li>
+                <li style="--w:57.9%"><span class="r">5</span><span class="nm">미래에셋증권</span><span class="v">1,173,947</span></li>
+              </ol>
+            </div>
+            <div class="broker-side buy">
+              <h4>매수 상위 5</h4>
+              <ol class="broker-list buy">
+                <li style="--w:100%"><span class="r">1</span><span class="nm">DB금투</span><span class="v">2,059,176</span></li>
+                <li style="--w:59.3%"><span class="r">2</span><span class="nm">한국증권</span><span class="v">1,220,840</span></li>
+                <li style="--w:55.9%"><span class="r">3</span><span class="nm">삼성증권</span><span class="v">1,150,302</span></li>
+                <li style="--w:51.3%"><span class="r">4</span><span class="nm">한화투자</span><span class="v">1,055,872</span></li>
+                <li class="is-fx" style="--w:48%"><span class="r">5</span><span class="nm">JP모간</span><span class="fx-tag">외국계</span><span class="v">989,212</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fx-list">
+            <span class="lbl">외국계 창구별 순매수</span>
+            <span class="fx-chip">메릴린치 <b class="up">+392,286</b></span>
+            <span class="fx-chip">씨엘(CLSA) <b class="up">+49,365</b></span>
+            <span class="fx-chip">JP모간 <b class="down">-125,764</b></span>
+            <span class="fx-chip">UBS <b class="down">-129,041</b></span>
+          </div>
+          <p class="tc-note">외국계 창구 거래량은 국내 기관 주문이 포함될 수 있는 창구 기준 추정치입니다. (2026.12.02 마감 기준)</p>
+        </article>
+
+        <article class="trader-card" aria-labelledby="tcSkh">
+          <div class="tc-head">
+            <div class="tc-id">
+              <span class="tc-name" id="tcSkh">SK하이닉스</span>
+              <code class="tc-code">000660</code>
+            </div>
+            <div class="tc-px">1,291,000원<span class="ch up">▲ 2.46%</span></div>
+          </div>
+          <span class="tc-badge">2026.12.02 정규장 마감 기준</span>
+          <dl class="fx-sum" aria-label="SK하이닉스 외국계 거래원 추정합">
+            <div><dt>외국계 매수</dt><dd>965,631</dd></div>
+            <div><dt>외국계 매도</dt><dd>469,946</dd></div>
+            <div><dt>외국계 순매수</dt><dd class="up">+495,685</dd></div>
+          </dl>
+          <div class="broker-cols">
+            <div class="broker-side sell">
+              <h4>매도 상위 5</h4>
+              <ol class="broker-list sell">
+                <li style="--w:100%"><span class="r">1</span><span class="nm">DB금투</span><span class="v">444,152</span></li>
+                <li style="--w:79.3%"><span class="r">2</span><span class="nm">삼성증권</span><span class="v">352,355</span></li>
+                <li style="--w:56.1%"><span class="r">3</span><span class="nm">한국증권</span><span class="v">249,366</span></li>
+                <li class="is-fx" style="--w:53.5%"><span class="r">4</span><span class="nm">골드만</span><span class="fx-tag">외국계</span><span class="v">237,739</span></li>
+                <li class="is-fx" style="--w:52.3%"><span class="r">5</span><span class="nm">JP모간</span><span class="fx-tag">외국계</span><span class="v">232,207</span></li>
+              </ol>
+            </div>
+            <div class="broker-side buy">
+              <h4>매수 상위 5</h4>
+              <ol class="broker-list buy">
+                <li style="--w:100%"><span class="r">1</span><span class="nm">NH투자증권</span><span class="v">795,345</span></li>
+                <li class="is-fx" style="--w:59.3%"><span class="r">2</span><span class="nm">맥쿼리</span><span class="fx-tag">외국계</span><span class="v">471,629</span></li>
+                <li style="--w:55.3%"><span class="r">3</span><span class="nm">DB금투</span><span class="v">439,951</span></li>
+                <li style="--w:26.2%"><span class="r">4</span><span class="nm">한국증권</span><span class="v">208,737</span></li>
+                <li class="is-fx" style="--w:25.3%"><span class="r">5</span><span class="nm">JP모간</span><span class="fx-tag">외국계</span><span class="v">200,909</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fx-list">
+            <span class="lbl">외국계 창구별 순매수</span>
+            <span class="fx-chip">맥쿼리 <b class="up">+471,629</b></span>
+            <span class="fx-chip">UBS <b class="up">+108,302</b></span>
+            <span class="fx-chip">메릴린치 <b class="up">+44,863</b></span>
+            <span class="fx-chip">씨티그룹 <b class="up">+10,006</b></span>
+            <span class="fx-chip">JP모간 <b class="down">-31,298</b></span>
+            <span class="fx-chip">골드만 <b class="down">-107,817</b></span>
+          </div>
+          <p class="tc-note">외국계 창구 거래량은 국내 기관 주문이 포함될 수 있는 창구 기준 추정치입니다. (2026.12.02 마감 기준)</p>
+        </article>
+
+      </div>
+    </section>
+
     <section class="tips">
       <h2>표 읽는 법</h2>
       <p class="sub">숫자가 어디서 왔는지 먼저 확인해 주세요.</p>
@@ -491,6 +656,10 @@
           <b><span>4</span>이후 데이터는 직접 확인</b>
           <p>이 페이지는 그날 하루의 스냅샷이에요. 실시간 순매수는 <a href="https://finance.naver.com/sise/sise_deal_rank.naver?sosok=0&amp;investor_gubun=9000" target="_blank" rel="noopener noreferrer">네이버 증권</a>이나 <a href="https://data.krx.co.kr/" target="_blank" rel="noopener noreferrer">KRX 정보데이터시스템</a>에서 볼 수 있어요.</p>
         </li>
+        <li>
+          <b><span>5</span>거래원 = 주문이 들어온 창구</b>
+          <p>거래원 동향은 <b>증권사 창구별 매수·매도 체결량</b>이에요. 외국계 창구(골드만·JP모간·UBS·메릴린치·맥쿼리 등)의 합계는 국내 기관·개인 주문이 섬일 수 있는 <b>추정치</b>라서 외국인 순매수 금액과는 숫자가 달라요.</p>
+        </li>
       </ul>
     </section>
   </main>
@@ -505,7 +674,7 @@
           Puffio
         </div>
         <p class="foot-note">
-          순매수 순위·대금은 <strong>연합뉴스 [표] 거래소·코스닥 외국인 순매수도 상위종목(자료=KRX·연합인포맥스, 2026.12.02 오후 3시 30분 기준)</strong>을 옮겼고, 원표 단위를 억원으로 환산해 20위까지만 담았습니다. 종가·등락률은 네이버 증권 기준이고, 시장 전체 외국인 순매수는 네이버 증권(KRX 집계, 외국인+기타외국인) 15:30 마감 기준 값입니다. <strong>투자 판단의 참고용</strong>으로만 봐 주세요. 시세는 지연·정정될 수 있습니다.
+          순매수 순위·대금은 <strong>연합뉴스 [표] 거래소·코스닥 외국인 순매수도 상위종목(자료=KRX·연합인포맥스, 2026.12.02 오후 3시 30분 기준)</strong>을 옮겼고, 원표 단위를 억원으로 환산해 20위까지만 담았습니다. 종가·등락률은 네이버 증권 기준이고, 시장 전체 외국인 순매수는 네이버 증권(KRX 집계, 외국인+기타외국인) 15:30 마감 기준 값입니다. 거래원 동향은 <strong>네이버 증권(Npay) 2026.12.02 정규장 마감 기준 창구별 체결량</strong>이며, 외국계 수치는 창구 주소지 기준 추정합입니다. <strong>투자 판단의 참고용</strong>으로만 봐 주세요. 시세는 지연·정정될 수 있습니다.
         </p>
       </div>
       <div class="updated">마지막 업데이트 <strong>2026-12-02</strong></div>
