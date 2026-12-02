@@ -414,7 +414,7 @@
     <dl class="stats" aria-label="뉴스 요약">
       <div class="stat"><dt>수집 기사</dt><dd id="statTotal">0<span class="unit">건</span><small>실제 기사·공식 공지</small></dd></div>
       <div class="stat"><dt>이번 주 일정</dt><dd id="statWeek">0<span class="unit">건</span><small>오늘부터 7일 안</small></dd></div>
-      <div class="stat"><dt>앞으로 예정</dt><dd id="statUpcoming">0<span class="unit">건</span><small>사전 생성·서버 오픈</small></dd></div>
+      <div class="stat"><dt>앞으로 예정</dt><dd id="statUpcoming">0<span class="unit">건</span><small>사전 생성·오픈·마감</small></dd></div>
       <div class="stat"><dt>확인한 출처</dt><dd id="statSource">0<span class="unit">곳</span><small>언론사·공식 채널</small></dd></div>
     </dl>
     <p class="stat-note">날짜는 모두 한국 시간(KST) 기준이에요. 해외 공지가 UTC+8로 적힌 경우 한국 시간으로 바꿔 표기했습니다.</p>
@@ -756,7 +756,7 @@
   document.getElementById("topicCount").textContent = ITEMS.length;
   document.getElementById("statTotal").innerHTML = ITEMS.length + '<span class="unit">건</span><small>실제 기사·공식 공지</small>';
   document.getElementById("statWeek").innerHTML = week + '<span class="unit">건</span><small>오늘부터 7일 안</small>';
-  document.getElementById("statUpcoming").innerHTML = upcoming + '<span class="unit">건</span><small>사전 생성·서버 오픈</small>';
+  document.getElementById("statUpcoming").innerHTML = upcoming + '<span class="unit">건</span><small>사전 생성·오픈·마감</small>';
   document.getElementById("statSource").innerHTML = srcCount + '<span class="unit">곳</span><small>언론사·공식 채널</small>';
 
   /* theme */
