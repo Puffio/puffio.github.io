@@ -152,7 +152,7 @@
   .hero h1 .soft{color:var(--muted)}
   .hero p.lead{margin:14px 0 0;max-width:720px;font-size:15.5px;color:var(--muted);word-break:keep-all}
   .hero p.lead strong{color:var(--text);font-weight:700}
-  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;font-size:12.5px;color:var(--muted)}
+  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;font-size:12.5px;color:var(--muted);word-break:keep-all}
   .hero-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--line-strong)}
   .hero-meta strong{color:var(--text);font-weight:700}
 
@@ -292,6 +292,8 @@
     .summary{padding:16px 15px}
   }
   @media (max-width:560px){
+    .stats.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats.three .stat:last-child{grid-column:1 / -1}
     table.tbl{font-size:11px}
     table.tbl th{padding:5px 3px;font-size:10px}
     table.tbl td{padding:6px 3px}
@@ -412,7 +414,7 @@
         <h2><span class="mark" aria-hidden="true"></span>국내 신용 &amp; 미수</h2>
         <p>금융투자협회 FreeSIS · 결제일 기준 일별</p>
       </div>
-      <div class="stats" id="statsFunds" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0"></div>
+      <div class="stats three" id="statsFunds" style="margin-top:0"></div>
       <div class="panel" style="margin-top:12px">
         <h3>최근 5영업일 추이 <span class="hint" id="fundsAsOf"></span></h3>
         <div class="tbl-wrap">
@@ -439,7 +441,7 @@
         <h2><span class="mark" aria-hidden="true"></span>미국 신용 &amp; 미수</h2>
         <p>FINRA Margin Statistics · 월 1회 공표</p>
       </div>
-      <div class="stats" id="statsUS" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0"></div>
+      <div class="stats three" id="statsUS" style="margin-top:0"></div>
       <div class="panel" style="margin-top:12px">
         <h3>최근 6개월 <span class="hint" id="usAsOf"></span></h3>
         <div class="tbl-wrap">
