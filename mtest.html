@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>mtest</title>
+<style>
+  body{font:13px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:12px;background:#111;color:#eee}
+  table{border-collapse:collapse;margin-bottom:14px}
+  td,th{border:1px solid #444;padding:4px 8px;text-align:left;vertical-align:top;font-size:12px}
+  iframe{border:1px solid #555;background:#fff}
+  .box{display:flex;gap:10px;flex-wrap:wrap}
+  .ok{color:#7f7}.bad{color:#f88}
+</style>
+</head>
+<body>
+<h1 style="font-size:15px">overflow test</h1>
+<div id="out">measuring…</div>
+<div class="box" id="frames"></div>
+<script>
+(function () {
+  var WIDTHS = [360, 390, 412];
+  var results = [];
+  var pending = WIDTHS.length;
+  var out = document.getElementById("out");
+  var frames = document.getElementById("frames");
+
+  function measure(w, doc) {
+    var de = doc.documentElement;
+    var body = doc.body;
+    var limit = de.clientWidth;
+    var offenders = [];
+    var all = doc.querySelectorAll("body *");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (r.right > limit + 0.5 || r.left < -0.5) {
+        var cs = doc.defaultView.getComputedStyle(el);
+        if (cs.position === "fixed") continue;
+        offenders.push(el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : "") + " [" + Math.round(r.left) + "," + Math.round(r.right) + "]");
+      }
+    }
+    return {
+      w: w,
+      clientWidth: limit,
+      scrollWidth: de.scrollWidth,
+      bodyScrollWidth: body.scrollWidth,
+      overflow: de.scrollWidth - limit,
+      offenders: offenders.slice(0, 8)
+    };
+  }
+
+  WIDTHS.forEach(function (w) {
+    var f = document.createElement("iframe");
+    f.width = w;
+    f.height = 800;
+    f.src = "/?mtest=" + w + "&t=" + Date.now();
+    frames.appendChild(f);
+    f.addEventListener("load", function () {
+      setTimeout(function () {
+        try {
+          results.push(measure(w, f.contentDocument));
+        } catch (e) {
+          results.push({ w: w, error: String(e) });
+        }
+        if (--pending === 0) render();
+      }, 1200);
+    });
+  });
+
+  function render() {
+    results.sort(function (a, b) { return a.w - b.w; });
+    var rows = results.map(function (r) {
+      if (r.error) return "<tr><td>" + r.w + "</td><td colspan=4>ERR " + r.error + "</td></tr>";
+      var cls = r.overflow > 0 ? "bad" : "ok";
+      return "<tr><td>" + r.w + "</td><td class=\"" + cls + "\">" + r.clientWidth + "</td><td class=\"" + cls + "\">" +
+        r.scrollWidth + "</td><td class=\"" + cls + "\">" + r.overflow + "</td><td>" +
+        (r.offenders.length ? r.offenders.join("<br>") : "없음") + "</td></tr>";
+    }).join("");
+    var theme = document.documentElement.getAttribute("data-theme") || "light";
+    out.innerHTML = "<table><tr><th>iframe px</th><th>clientWidth</th><th>scrollWidth</th><th>overflow</th><th>넘친 요소</th></tr>" +
+      rows + "</table><p id=\"done\">DONE theme=" + theme + "</p>";
+  }
+})();
+</script>
+</body>
+</html>
