@@ -811,22 +811,25 @@ window.PUFFIO_MACRO = {"generated_at":"2026-12-04T08:16:10+09:00","items":{"kosp
     ["kospi", "kosdaq", "sp500", "nasdaq", "usdkrw", "vix", "wti", "brent", "us10y", "kr10y"].forEach(function (id) {
       var it = ITEMS[id];
       if (!it) return;
-      rows.push([it.name, it.source + " · " + (it.symbol || ""), stampLocal(it.as_of, it.tz)]);
+      rows.push({ k: it.name, s: it.source + (it.symbol ? " · " + it.symbol : ""), u: it.source_url, t: stampLocal(it.as_of, it.tz) });
     });
     var k = D.kr_credit_kofia || {};
     if (k.rows && k.rows.length) {
-      rows.push(["국내 신용·미수", "금융투자협회 FreeSIS", k.rows[0].date + " (결제일 기준)"]);
+      rows.push({ k: "국내 신용·미수", s: "금융투자협회 FreeSIS", u: k.source_url, t: k.rows[0].date + " (결제일 기준)" });
     }
     var m = D.us_margin || {};
     if (m.rows && m.rows.length) {
-      rows.push(["미국 신용잔고", "FINRA Margin Statistics", krMonth(m.rows[0].month) + " 기준월"]);
+      rows.push({ k: "미국 신용잔고", s: "FINRA Margin Statistics", u: m.source_url, t: krMonth(m.rows[0].month) + " 기준월" });
     }
-    var s = D.short_us || {};
-    if (s.rows && s.rows.length) {
-      rows.push(["미국 공매도 비중", "FINRA Daily Short Sale Volume", s.rows[0].date]);
+    var sh = D.short_us || {};
+    if (sh.rows && sh.rows.length) {
+      rows.push({ k: "미국 공매도 비중", s: "FINRA Daily Short Sale Volume", u: sh.source_url, t: sh.rows[0].date });
     }
     $("tblSources").querySelector("tbody").innerHTML = rows.map(function (r) {
-      return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
+      var src = r.u
+        ? '<a href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.s) + ' ↗</a>'
+        : esc(r.s);
+      return "<tr><td>" + esc(r.k) + "</td><td>" + src + "</td><td>" + esc(r.t) + "</td></tr>";
     }).join("");
   }
 
