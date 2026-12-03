@@ -291,6 +291,13 @@
     table.tbl td{padding:6px 4px}
     .summary{padding:16px 15px}
   }
+  @media (max-width:560px){
+    table.tbl{font-size:11px}
+    table.tbl th{padding:5px 3px;font-size:10px}
+    table.tbl td{padding:6px 3px}
+    table.tbl .hide-sm{display:none}
+    .sources table.tbl td, .sources table.tbl th{padding:5px 3px;font-size:10.5px}
+  }
   @media (max-width:420px){
     .quotes{grid-template-columns:1fr}
     .q-val b{font-size:23px}
@@ -417,7 +424,7 @@
                 <th scope="col">예탁금</th>
                 <th scope="col">신용융자</th>
                 <th scope="col">위탁매매 미수금</th>
-                <th scope="col">반대매매</th>
+                <th scope="col" class="hide-sm">반대매매</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -443,8 +450,8 @@
                 <th scope="col">기준월</th>
                 <th scope="col">신용잔고</th>
                 <th scope="col">전월 대비</th>
-                <th scope="col">현금계좌 Free Credit</th>
-                <th scope="col">증권계좌 Free Credit</th>
+                <th scope="col" class="hide-sm">현금계좌 Free Credit</th>
+                <th scope="col" class="hide-sm">증권계좌 Free Credit</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -468,7 +475,7 @@
           <div class="tbl-wrap">
             <table class="tbl" id="tblShortUS">
               <caption>그날 CNMS 파일의 종목별 ShortVolume 합 ÷ TotalVolume 합</caption>
-              <thead><tr><th scope="col">날짜</th><th scope="col">공매도 비중</th><th scope="col">공매도 체결량</th><th scope="col">전체 거래량</th></tr></thead>
+              <thead><tr><th scope="col">날짜</th><th scope="col">공매도 비중</th><th scope="col" class="hide-sm">공매도 체결량</th><th scope="col">전체 거래량</th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -718,7 +725,7 @@ window.PUFFIO_MACRO = {"generated_at":"2026-12-04T08:16:10+09:00","items":{"kosp
         "<td>" + d + "</td>" +
         "<td>" + l + "</td>" +
         "<td>" + u + "</td>" +
-        "<td>" + Math.round(r.forced_sale / 1e2).toLocaleString("ko-KR") + " <span class=\"mut\">(" + r.forced_pct + "%)</span></td>" +
+        "<td class=\"hide-sm\">" + Math.round(r.forced_sale / 1e2).toLocaleString("ko-KR") + " <span class=\"mut\">(" + r.forced_pct + "%)</span></td>" +
         "</tr>";
     }).join("");
     $("tblFunds").querySelector("tbody").innerHTML = body;
@@ -730,7 +737,7 @@ window.PUFFIO_MACRO = {"generated_at":"2026-12-04T08:16:10+09:00","items":{"kosp
         var n = (D.kr_funds_naver || {}).rows || [];
         return n.length ? (n[0].credit_loan / 1e4).toFixed(2) + "조" : "-";
       })() + ")와는 집계 기준이 달라 값이 다릅니다. " +
-      "위탁매매 미수금은 2023년 11월부터 정의가 바뀐 계열입니다.";
+      "위탁매매 미수금은 2023년 11월부터 정의가 바뀐 계열입니다. 좁은 화면에서는 반대매매 열이 접힙니다.";
   }
 
   /* --- US margin ------------------------------------------------------- */
@@ -752,14 +759,14 @@ window.PUFFIO_MACRO = {"generated_at":"2026-12-04T08:16:10+09:00","items":{"kosp
         "<td>" + krMonth(r.month) + "</td>" +
         "<td>" + (r.debit / 1e3).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "</td>" +
         "<td class=\"" + cls(r.mom) + "\">" + (r.mom == null ? "-" : sign(r.mom / 1e3, 0)) + "</td>" +
-        "<td>" + (r.free_cash / 1e3).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "</td>" +
-        "<td>" + (r.free_margin / 1e3).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "</td>" +
+        "<td class=\"hide-sm\">" + (r.free_cash / 1e3).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "</td>" +
+        "<td class=\"hide-sm\">" + (r.free_margin / 1e3).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "</td>" +
         "</tr>";
     }).join("");
     $("tblUS").querySelector("tbody").innerHTML = body;
     $("usAsOf").textContent = krMonth(r0.month) + " 기준";
     $("usNote").innerHTML = "출처 <b>FINRA Margin Statistics</b>(Rule 4521). " + esc(m.note || "") +
-      " 공표 주기 때문에 한국 신용잔고보다 <b>한 달 이상 늦습니다</b>.";
+      " 공표 주기 때문에 한국 신용잔고보다 <b>한 달 이상 늦습니다</b>. 좁은 화면에서는 Free Credit 열이 접힙니다.";
   }
 
   /* --- short selling --------------------------------------------------- */
@@ -777,11 +784,12 @@ window.PUFFIO_MACRO = {"generated_at":"2026-12-04T08:16:10+09:00","items":{"kosp
         return "<tr" + (i === 0 ? ' class="now"' : "") + ">" +
           "<td>" + r.date.slice(5).replace("-", ".") + "</td>" +
           "<td>" + num(r.ratio, 2) + "%</td>" +
-          "<td>" + (r.short_vol / 1e6).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "M</td>" +
+          "<td class=\"hide-sm\">" + (r.short_vol / 1e6).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "M</td>" +
           "<td>" + (r.total_vol / 1e6).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "M</td>" +
           "</tr>";
       }).join("");
-      $("shortUSNote").innerHTML = "출처 <b>FINRA Daily Short Sale Volume</b>(CNMS). " + esc(s.note || "");
+      $("shortUSNote").innerHTML = "출처 <b>FINRA Daily Short Sale Volume</b>(CNMS). " + esc(s.note || "") +
+        " 좁은 화면에서는 체결량 열이 접힙니다.";
     }
     var k = D.short_kr || {};
     $("shortKRText").innerHTML = esc(k.reason || "확인하지 못했습니다.") +
