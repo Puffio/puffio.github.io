@@ -392,7 +392,7 @@
     <h1>닉네임 선점,<br><span class="soft">한눈에 모아봤어요.</span></h1>
     <p class="lead">지금 잡을 수 있는 이름, 곧 열릴 선점 일정, 최근에 끝난 선점까지. 미리 이름을 잡아두는 <strong>사전 선점</strong>과, 별도 사전 선점 없이 정식 출시하자마자 달려가야 하는 <strong>오픈 선점</strong>을 배지로 구분했어요.</p>
     <div class="hero-meta">
-      <span>데이터 기준 <strong>2026.11.29 (일)</strong></span>
+      <span>데이터 기준 <strong>2026.12.04 (금)</strong></span>
       <span class="dot" aria-hidden="true"></span>
       <span>총 <strong id="totalCount">0</strong>건</span>
       <span class="dot" aria-hidden="true"></span>
@@ -503,7 +503,7 @@
 (function () {
   "use strict";
 
-  /* D-day와 진행 상태는 방문한 날짜(한국 시간) 기준으로 계산합니다. 데이터 기준일: 2026-11-29 */
+  /* D-day와 진행 상태는 방문한 날짜(한국 시간) 기준으로 계산합니다. 데이터 기준일: 2026-12-04 */
   var TODAY = new Date();
 
   var DATA = [
@@ -563,18 +563,66 @@
       tentative: true,
       start: "2026-12-04T00:00:00+09:00",
       end: "2026-12-09T23:59:00+09:00",
-      schedule: "예상 12.4(금) ~ 12.9(수) · 닉네임 선점 인증 이벤트 기준",
+      schedule: "12.4(금) ~ 12.9(수) · 라운지 '새로운 시대' 닉네임 선점 인증 (예상)",
       openLabel: "출시일 공식 미정 (앱스토어 12.10 표기)",
       notes: [
-        "공식 닉네임 선점 기간은 아직 공지되지 않았어요",
-        "공식 라운지 이벤트 '새로운 시대'가 12.4~12.9 닉네임 선점 인증으로 진행",
-        "사전예약 55만 명 돌파 · 슬레이어/뱀파이어 종족별 서버"
+        "공식 라운지 '새로운 시대' 이벤트가 오늘(12.4) 시작 — 닉네임 선점 인증하면 경품 응모 완료",
+        "공식 닉네임 선점 기간과 정식 출시일은 아직 공지되지 않았어요",
+        "사전예약 71만 명 돌파 · 슬레이어/뱀파이어 종족별 서버"
       ],
       link: "https://www.darkedenr.co.kr/",
       linkLabel: "공식 사전예약 페이지",
       sources: [
         { t: "다크에덴R 공식", u: "https://www.darkedenr.co.kr/" },
         { t: "디스이즈게임", u: "https://www.thisisgame.com/articles/432374" }
+      ]
+    },
+    {
+      id: "architect-hyperboost",
+      kind: "pre",
+      game: "아키텍트: 랜드 오브 엑자일",
+      maker: "드림에이지 · 아쿠아트리 · MMORPG",
+      platform: "cross",
+      status: "ongoing",
+      start: "2026-12-02T17:00:00+09:00",
+      end: "2026-12-08T23:00:00+09:00",
+      schedule: "12.2(수) 17:00 ~ 12.8(화) 23:00 · 캐릭터 사전 생성",
+      openLabel: "12.9(수) 19:00 하이퍼 부스트 서버 오픈",
+      notes: [
+        "성장 가속 서버 '하이퍼 부스트' — 12.9부터 2027.2.24까지 11주 한시 운영",
+        "사전 생성에서 닉네임·외형을 미리 정하고 서버가 열리면 바로 플레이",
+        "운영이 끝나면 기존 서버로 이전 · 50레벨 이하는 자동 이전에서 빠져 삭제",
+        "참여 인원에 따라 사전 생성이 조기 마감될 수 있어요"
+      ],
+      link: "https://architectgb.drimage.com/en/news/notice/7244",
+      linkLabel: "공식 사전 생성 공지",
+      sources: [
+        { t: "드림에이지 공식 공지", u: "https://architectgb.drimage.com/en/news/notice/7244" },
+        { t: "전자신문", u: "https://www.etnews.com/20261202000226" }
+      ]
+    },
+    {
+      id: "lostark-pickthename",
+      kind: "pre",
+      game: "로스트아크 · 신들의 전쟁",
+      maker: "스마일게이트 · PC MMORPG · 캐릭터명 응모",
+      platform: "pc",
+      status: "ongoing",
+      start: "2026-12-02T10:00:00+09:00",
+      end: "2026-12-16T10:00:00+09:00",
+      schedule: "12.2(수) ~ 12.16(수) 정기점검 전 · 'Pick The Name' 응모",
+      openLabel: "12.23(수) 점검 후 당첨 이름으로 변경",
+      notes: [
+        "11.25 장기 미접속 캐릭터명 초기화로 풀린 이름이 대상 — 선착순이 아니라 응모·추첨",
+        "응모권은 사전등록 참여·아이템 레벨 1750·1780에서 각 1장 (계정당 최대 3장)",
+        "당첨 발표는 12.16 정기점검 후, 이름 변경권은 12.23 점검 후 지급돼 2027.3.17까지 사용",
+        "당첨되지 않았거나 응모하지 않은 이름은 12.23부터 누구나 사용 가능"
+      ],
+      link: "https://lostark.game.onstove.com/",
+      linkLabel: "로스트아크 공식 홈페이지",
+      sources: [
+        { t: "로스트아크 공지", u: "https://gamebit.co.kr/posts/patch-6c23d54e63c9bba1d163de3d6b9383f2" },
+        { t: "인벤", u: "https://www.inven.co.kr/webzine/news/?news=324132" }
       ]
     },
     {
