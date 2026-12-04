@@ -586,7 +586,7 @@
 
   function card(item) {
     var b = badgeCat(item);
-    var isToday = item.date === "2026-12-03";
+    var isToday = item.date === "2026-12-04";
     var subject = "";
     if (item.subject) {
       subject = '<span class="name">' + esc(item.subject) + "</span>" +
@@ -662,7 +662,7 @@
   var today = 0, targets = 0;
   DATA.forEach(function (it) {
     brokers[it.broker] = 1;
-    if (it.date === "2026-12-03") today++;
+    if (it.date === "2026-12-04") today++;
     if (it.target) targets++;
   });
   document.getElementById("totalCount").textContent = DATA.length;
