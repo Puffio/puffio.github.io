@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puffio · 광화문 혼밥 지도</title>
-<meta name="description" content="서울 종로구 새문안로5길 55 기준, 도보 10분 안쪽에서 혼자 먹기 좋은 광화문 점심 식당 15곳. 도보 시간·영업시간·대표 메뉴·혼밥 포인트를 지도 링크와 함께 정리했습니다.">
+<title>Puffio · 광화문 혼밥 좌석 지도</title>
+<meta name="description" content="서울 종로구 새문안로5길 55에서 도보 12분 안쪽 혼밥 식당 24곳 + 조금 더 걷는 4곳. 바·카운터석, 1인 인덕션, 칸막이, 일반석까지 좌석 유형으로 걸러 보고 지도 링크로 바로 이동하세요.">
 <meta name="theme-color" content="#fbfaf7">
-<meta property="og:title" content="Puffio · 광화문 혼밥 지도">
-<meta property="og:description" content="도보 10분 안에서 끝내는 광화문 혼밥 점심 15곳.">
+<meta property="og:title" content="Puffio · 광화문 혼밥 좌석 지도">
+<meta property="og:description" content="혼밥 좌석으로 고르는 광화문 점심 28곳.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.5 24a5.5 5.5 0 0 1-.6-10.97A7.2 7.2 0 0 1 22.4 12.4 5.8 5.8 0 0 1 22 24H9.5Z' fill='%238b7cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -440,6 +440,16 @@
     .dice{width:100%;justify-content:center}
     .result-count{margin-left:0}
   }
+
+  .pill.seat-bar{background:var(--open-bg);color:var(--open);border-color:transparent}
+  .pill.seat-bar i{display:none}
+  .pill.seat-pot{background:var(--upcoming-bg);color:var(--upcoming);border-color:transparent}
+  .pill.seat-pot i{display:none}
+  .pill.seat-table{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+  .pill.seat-table i{display:none}
+  .seat-note{margin:10px 0 0;font-size:12px;color:var(--muted)}
+  .section + .section{margin-top:34px}
+  .section-head .badge-note{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--upcoming);background:var(--upcoming-bg);border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -484,27 +494,26 @@
     </nav>
   </div>
 </header>
-
 <div class="wrap">
   <section class="hero">
-    <span class="eyebrow">LUNCH MAP · GWANGHWAMUN</span>
-    <h1>광화문 혼밥,<br><span class="soft">도보 10분 안에서.</span></h1>
-    <p class="lead">회사(<strong>서울 종로구 새문안로5길 55</strong>)에서 걸어서 10분 안쪽, 혼자 앉아 한 끼 마치기 좋은 점심집 <strong>15곳</strong>을 모았어요. 순대국·국밥부터 라멘, 칼국수, 샐러드까지 — 도보 시간과 영업시간, 확인된 가격만 적었습니다.</p>
+    <span class="eyebrow">SOLO SEAT MAP · GWANGHWAMUN</span>
+    <h1>광화문 혼밥,<br><span class="soft">앉을 자리부터.</span></h1>
+    <p class="lead">회사(<strong>서울 종로구 새문안로5길 55</strong>)에서 걸어서 12분 안쪽, 혼자 앉아 한 끼 마치기 좋은 점심집 <strong>24곳</strong>. 바·카운터석과 1인 인덕션, 칸막이 다찌부터 편한 일반석까지 — 좌석 형태를 리뷰로 확인해 카드에 그대로 적었어요. 도보 15~20분이지만 좌석이 확실한 <strong>4곳</strong>은 따로 모았습니다.</p>
     <div class="hero-meta">
-      <span>데이터 기준 <strong>2026.11.30 (월)</strong></span>
+      <span>데이터 기준 <strong>2026.12.04 (금)</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>총 <strong id="totalCount">0</strong>곳</span>
+      <span>총 <strong>28곳</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>도보 5분 이내 <strong id="nearCount">0</strong>곳</span>
+      <span>도보 5분 이내 <strong>4곳</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>가장 먼 곳 <strong>도보 10분</strong></span>
+      <span>가장 먼 곳 <strong>도보 20분</strong></span>
     </div>
 
     <dl class="stats" aria-label="요약">
-      <div class="stat s-soon"><dt>전체</dt><dd><span id="statAll">0</span><span class="unit">곳</span></dd></div>
-      <div class="stat s-ongoing"><dt>도보 5분 이내</dt><dd><span id="statNear">0</span><span class="unit">곳</span></dd></div>
-      <div class="stat s-upcoming"><dt>1만 원 이하 메뉴</dt><dd><span id="statCheap">0</span><span class="unit">곳</span></dd></div>
-      <div class="stat s-closed"><dt>주말·일요일 휴무</dt><dd><span id="statWeekend">0</span><span class="unit">곳</span></dd></div>
+      <div class="stat s-soon"><dt>전체</dt><dd><span id="statAll">28</span><span class="unit">곳</span></dd></div>
+      <div class="stat s-ongoing"><dt>바·카운터석</dt><dd><span id="statBar">14</span><span class="unit">곳</span></dd></div>
+      <div class="stat s-upcoming"><dt>1인 인덕션·냄비</dt><dd><span id="statPot">2</span><span class="unit">곳</span></dd></div>
+      <div class="stat s-closed"><dt>1만 원 이하 메뉴</dt><dd><span id="statCheap">13</span><span class="unit">곳</span></dd></div>
     </dl>
   </section>
 
@@ -512,7 +521,13 @@
     <div class="control-inner">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="식당·메뉴로 찾기 (예: 순대국, 라멘, 8,000원)" autocomplete="off" aria-label="식당이나 메뉴 검색">
+        <input id="q" type="search" placeholder="식당·메뉴·좌석으로 찾기 (예: 마제소바, 칸막이, 9,000원)" autocomplete="off" aria-label="식당이나 메뉴, 좌석으로 검색">
+      </div>
+      <div class="seg" role="group" aria-label="좌석 유형 필터" id="seatSeg">
+        <button type="button" data-seat="all" aria-pressed="true">좌석 전체</button>
+        <button type="button" data-seat="bar" aria-pressed="false">바·카운터</button>
+        <button type="button" data-seat="pot" aria-pressed="false">1인 인덕션</button>
+        <button type="button" data-seat="table" aria-pressed="false">일반석</button>
       </div>
       <div class="seg" role="group" aria-label="카테고리 필터" id="catSeg">
         <button type="button" data-cat="all" aria-pressed="true">전체</button>
@@ -522,12 +537,12 @@
         <button type="button" data-cat="salad" aria-pressed="false">샐러드·간편</button>
       </div>
       <div class="seg" role="group" aria-label="도보 시간 필터" id="walkSeg">
-        <button type="button" data-walk="all" aria-pressed="true">전체</button>
+        <button type="button" data-walk="all" aria-pressed="true">도보 전체</button>
         <button type="button" data-walk="5" aria-pressed="false">5분 이내</button>
         <button type="button" data-walk="10" aria-pressed="false">10분 이내</button>
       </div>
       <button class="dice" id="diceBtn" type="button">오늘 점심 추천 🎲</button>
-      <span class="result-count" id="resultCount">15곳</span>
+      <span class="result-count" id="resultCount">28곳</span>
     </div>
   </div>
 
@@ -542,14 +557,15 @@
     <section class="section">
       <div class="section-head">
         <h2><span class="mark" aria-hidden="true"></span>도보 가까운 순</h2>
-        <p>카드의 지도 링크에서 실제 영업 여부를 한 번 더 확인하세요.</p>
+        <p>카드의 <b>좌석</b> 줄이 실제 좌석 형태예요. 방문 전 영업 여부는 지도 링크에서 한 번 더 확인하세요.</p>
       </div>
       <div class="grid" id="grid">
-      <article class="card lunch-card" data-cat="myeon" data-walk="5" data-name="대봉칼국수보쌈" data-search="대봉칼국수보쌈 면·분식 서울 종로구 사직로8길 42 광화문시대 오피스텔 지하1층 112·113호 QR 주문 · 셀프바 테이블 QR로 바로 주문하고, 셀프바의 강된장 보리밥을 무료로 곁들일 수 있어요. 칼국수·보쌈정식 모두 1인 주문이 자연스러운 구성. 돼지곰탕칼국수 칼제비 보쌈정식">
+      <article class="card lunch-card" data-cat="myeon" data-walk="5" data-seat="table" data-name="대봉칼국수보쌈" data-search="대봉칼국수보쌈 면·분식 서울 종로구 사직로8길 42 광화문시대 오피스텔 지하1층 112·113호 QR 주문 · 셀프바 2~4인 테이블 · 셀프바 칼국수·보쌈정식 모두 1인 주문이 자연스러운 구성이고, 셀프바 보리밥을 무료로 곁들일 수 있어요. 돼지곰탕(특) 11,000원, 냉칼국수·비빔칼국수 9,000원도 있어요. 일반석 돼지곰탕칼국수 칼제비 보쌈정식">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-myeon">면·분식</span>
-            <span class="pill plat">QR 주문 · 셀프바</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">QR 주문</span>
           </div>
           <div class="walk-box near"><b>5분</b><small>도보 0.3km</small></div>
         </div>
@@ -559,9 +575,10 @@
           <div class="meta-row"><dt>영업</dt><dd>매일 11:00–21:00</dd></div>
           <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 14:30–16:00</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>돼지곰탕칼국수 9,000원 · 칼제비 9,000원 · 보쌈정식 13,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>2~4인 테이블 · 셀프바<span class="sub">테이블에서 QR로 주문하는 테이블석 위주예요. 셀프바에 강된장 보리밥이 있어 1인 손님도 부담 없어요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>테이블 QR로 바로 주문하고, 셀프바의 강된장 보리밥을 무료로 곁들일 수 있어요. 칼국수·보쌈정식 모두 1인 주문이 자연스러운 구성.</li>
+          <li>칼국수·보쌈정식 모두 1인 주문이 자연스러운 구성이고, 셀프바 보리밥을 무료로 곁들일 수 있어요.</li>
           <li>돼지곰탕(특) 11,000원, 냉칼국수·비빔칼국수 9,000원도 있어요.</li>
         </ul>
         <div class="card-foot">
@@ -572,23 +589,83 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EB%8C%80%EB%B4%89%EC%B9%BC%EA%B5%AD%EC%88%98%EB%B3%B4%EC%8C%88" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="salad" data-walk="5" data-name="초록초록" data-search="초록초록 샐러드·간편 서울 종로구 사직로8길 42 광화문시대 지하1층 107호 포장 가능 샐러드지만 현미밥이 깔려 양이 든든해 남자 직장인 손님도 많은 집. 포장 주문도 가능해 자리에서 먹기 애매한 날에도 OK. 닭가슴살샐러드 목살샐러드 훈제오리샐러드">
+      <article class="card lunch-card" data-cat="korean" data-walk="5" data-seat="table" data-name="대장금" data-search="대장금 한식·국밥 서울 종로구 사직로8길 42 광화문시대 지하1층 (내수동) 황태해장국 2~4인 테이블 · 셀프바 황태 국물이 진해 해장·점심 둘 다 좋아요. 고봉밥에 반찬이 정갈해요. 같은 건물에 분점이 하나 더 있어요. 일반석 황태미역국 황태해장국 차돌김치찌개">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-korean">한식·국밥</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">셀프바</span>
+          </div>
+          <div class="walk-box near"><b>5분</b><small>도보 0.3km</small></div>
+        </div>
+        <h3 class="cert">대장금</h3>
+        <p class="org">서울 종로구 사직로8길 42 광화문시대 지하1층 (내수동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>월–토 11:00–20:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–17:00 · 일요일 휴무</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>황태미역국 12,000원 · 황태해장국 11,000원 · 차돌김치찌개 12,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>2~4인 테이블 · 셀프바<span class="sub">테이블석에 셀프바로 반찬을 더 담아요. 아담한 매장이라 혼자 앉아 국 한 그릇 먹기 좋아요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>황태 국물이 진해 해장·점심 둘 다 좋아요. 고봉밥에 반찬이 정갈해요.</li>
+          <li>같은 건물에 분점이 하나 더 있어요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/15722296" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EB%8C%80%EC%9E%A5%EA%B8%88" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="japanese" data-walk="5" data-seat="table" data-name="백소정 광화문점" data-search="백소정 광화문점 일식·덮밥 서울 종로구 사직로8길 42 광화문시대 1층 105·106호 (내수동) 돈카츠 · 가성비 2·4인 테이블 · 좁은 편 돈카츠·마제소바·우동이 한 메뉴판에 있어 취향대로 골라요. 11,000원대라 가볍게 들르기 좋아요. 거의 모든 메뉴에 튀긴 떡 두 개가 따라와요. 일반석 등심카츠 마제소바 스페셜가츠동">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-japanese">일식·덮밥</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">태블릿 주문</span><span class="pill plat">셀프 반찬</span>
+          </div>
+          <div class="walk-box near"><b>5분</b><small>도보 0.3km</small></div>
+        </div>
+        <h3 class="cert">백소정 광화문점</h3>
+        <p class="org">서울 종로구 사직로8길 42 광화문시대 1층 105·106호 (내수동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>매일 10:30–20:30</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>라스트오더 19:30</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>등심카츠 11,500원 · 마제소바 10,900원 · 스페셜가츠동 13,900원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>2·4인 테이블 · 좁은 편<span class="sub">2인·4인 테이블 위주에 매장이 좁아 테이블이 다닥다닥 붙어 있어요. 태블릿 주문에 반찬은 셀프예요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>돈카츠·마제소바·우동이 한 메뉴판에 있어 취향대로 골라요. 11,000원대라 가볍게 들르기 좋아요.</li>
+          <li>거의 모든 메뉴에 튀긴 떡 두 개가 따라와요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/429384610" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EB%B0%B1%EC%86%8C%EC%A0%95%20%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="salad" data-walk="5" data-seat="table" data-name="초록초록" data-search="초록초록 샐러드·간편 서울 종로구 사직로8길 42 광화문시대 지하1층 B107호 포장 가능 테이블석 · 포장 비중 높음 샐러드지만 현미밥이 깔려 양이 든든해요. 포장도 가능해 자리에서 먹기 애매한 날에도 OK. 가장 저렴한 메뉴가 8,000원(버섯샐러드)이에요. 일반석 닭가슴살샐러드 목살샐러드 훈제오리샐러드">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-salad">샐러드·간편</span>
-            <span class="pill plat">포장 가능</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">포장 가능</span><span class="pill plat">임시휴무</span>
           </div>
           <div class="walk-box near"><b>5분</b><small>도보 0.3km</small></div>
         </div>
         <h3 class="cert">초록초록</h3>
-        <p class="org">서울 종로구 사직로8길 42 광화문시대 지하1층 107호</p>
+        <p class="org">서울 종로구 사직로8길 42 광화문시대 지하1층 B107호</p>
         <dl class="meta">
           <div class="meta-row"><dt>영업</dt><dd>월–금 11:00–20:00</dd></div>
-          <div class="meta-row"><dt>쉬는 날</dt><dd>토·일 휴무</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–17:00 · 토·일 휴무 · 12/2~12/13 임시휴무</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>닭가슴살샐러드 8,500원 · 목살샐러드 9,500원 · 훈제오리샐러드 10,500원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>테이블석 · 포장 비중 높음<span class="sub">바 자리 없이 테이블석이에요. 포장 주문이 많아 점심에도 자리 경쟁이 덜한 편이고, 지금은 12/2~12/13 임시휴무예요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>샐러드지만 현미밥이 깔려 양이 든든해 남자 직장인 손님도 많은 집. 포장 주문도 가능해 자리에서 먹기 애매한 날에도 OK.</li>
+          <li>샐러드지만 현미밥이 깔려 양이 든든해요. 포장도 가능해 자리에서 먹기 애매한 날에도 OK.</li>
           <li>가장 저렴한 메뉴가 8,000원(버섯샐러드)이에요.</li>
         </ul>
         <div class="card-foot">
@@ -599,24 +676,25 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EC%B4%88%EB%A1%9D%EC%B4%88%EB%A1%9D" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="korean" data-walk="6" data-name="착한코다리" data-search="착한코다리 한식·국밥 서울 종로구 새문안로5가길 3-1 1층 1인 정식 코다리정식 한 상이 1인 점심으로 딱 맞게 나와요. 반찬 추가는 셀프코너에서 직접. 코다리정식 시래기코다리 황태국">
+      <article class="card lunch-card" data-cat="korean" data-walk="6" data-seat="table" data-name="착한코다리" data-search="착한코다리 한식·국밥 서울 종로구 새문안로5가길 3-1 1층 1인 정식 2~4인 테이블 · 셀프 반찬 코다리정식 한 상이 1인 점심으로 딱 맞게 나와요. 반찬 추가는 셀프코너에서 직접.  일반석 코다리정식 시래기코다리 황태국">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-korean">한식·국밥</span>
-            <span class="pill plat">1인 정식</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">셀프 반찬</span>
           </div>
           <div class="walk-box"><b>6분</b><small>도보 0.4km</small></div>
         </div>
         <h3 class="cert">착한코다리</h3>
         <p class="org">서울 종로구 새문안로5가길 3-1 1층</p>
         <dl class="meta">
-          <div class="meta-row"><dt>영업</dt><dd>월–금 10:30–21:00</dd></div>
-          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–16:00 · 일요일 휴무</dd></div>
+          <div class="meta-row"><dt>영업</dt><dd>월–금 10:30–21:00 · 토 11:00–20:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>일요일 휴무</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>코다리정식 12,000원 · 시래기코다리 13,000원 · 황태국 10,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>2~4인 테이블 · 셀프 반찬<span class="sub">테이블석만 있는 집이에요. 코다리정식이 1인 한 상으로 나오고 반찬은 셀프코너에서 더 담아요.</span></dd></div>
         </dl>
         <ul class="notes">
           <li>코다리정식 한 상이 1인 점심으로 딱 맞게 나와요. 반찬 추가는 셀프코너에서 직접.</li>
-          
         </ul>
         <div class="card-foot">
           <a class="go" href="https://place.map.kakao.com/222782151" target="_blank" rel="noopener">
@@ -626,24 +704,26 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EC%B0%A9%ED%95%9C%EC%BD%94%EB%8B%A4%EB%A6%AC" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="myeon" data-walk="7" data-name="매일분식" data-search="매일분식 면·분식 서울 종로구 새문안로5가길 5 1층 (당주동) 가성비 · 빠른 회전 김밥 한 줄에 라면 한 그릇이면 9,000원. 골목 안 작은 가게라 혼자 앉아 빨리 먹고 나오기 좋아요. 고춧가루를 팍 넣은 라면이 간판. 라면 김밥 라볶이">
+      <article class="card lunch-card" data-cat="myeon" data-walk="7" data-seat="table" data-name="매일분식" data-search="매일분식 면·분식 서울 종로구 새문안로5가길 5 1층 (당주동) 가성비 · 빠른 회전 작은 테이블 몇 개 · 빠른 회전 김밥 한 줄에 라면 한 그릇이면 9,000원. 고춧가루를 팍 넣은 라면이 간판이에요. 아침 7시부터 열어 이른 점심에도 좋아요. 일반석 라면 김밥 라볶이">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-myeon">면·분식</span>
-            <span class="pill plat">가성비 · 빠른 회전</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">노포</span><span class="pill plat">이른 아침</span>
           </div>
           <div class="walk-box"><b>7분</b><small>도보 0.4km</small></div>
         </div>
         <h3 class="cert">매일분식</h3>
         <p class="org">서울 종로구 새문안로5가길 5 1층 (당주동)</p>
         <dl class="meta">
-          <div class="meta-row"><dt>영업</dt><dd>월–금 10:00–21:00</dd></div>
+          <div class="meta-row"><dt>영업</dt><dd>월–금 07:00–20:00</dd></div>
           <div class="meta-row"><dt>쉬는 날</dt><dd>토·일·공휴일 휴무</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>라면 5,000원 · 김밥 4,000원 · 라볶이 6,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>작은 테이블 몇 개 · 빠른 회전<span class="sub">골목 안 작은 가게라 테이블이 몇 개 없어요. 대신 회전이 빨라 혼자 앉아 먹고 나오기 좋아요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>김밥 한 줄에 라면 한 그릇이면 9,000원. 골목 안 작은 가게라 혼자 앉아 빨리 먹고 나오기 좋아요. 고춧가루를 팍 넣은 라면이 간판.</li>
-          <li>생활의 달인(2025)에 강북 라면 달인으로 소개된 집이에요.</li>
+          <li>김밥 한 줄에 라면 한 그릇이면 9,000원. 고춧가루를 팍 넣은 라면이 간판이에요.</li>
+          <li>아침 7시부터 열어 이른 점심에도 좋아요.</li>
         </ul>
         <div class="card-foot">
           <a class="go" href="https://place.map.kakao.com/15747790" target="_blank" rel="noopener">
@@ -653,24 +733,25 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EB%A7%A4%EC%9D%BC%EB%B6%84%EC%8B%9D" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="japanese" data-walk="7" data-name="후라토식당 광화문본점" data-search="후라토식당 광화문본점 일식·덮밥 서울 종로구 새문안로5길 19 로얄빌딩 아케이드 지하1층 63호 한 그릇 덮밥 반숙 계란을 가른 오므라이스, 우삼겹덮밥 같은 한 그릇 메뉴가 점심용. 지하 아케이드 매장이라 비 오는 날도 편해요. 일본식 오므라이스 야마가타 민치카레 우삼겹덮밥">
+      <article class="card lunch-card" data-cat="japanese" data-walk="7" data-seat="table" data-name="후라토식당 광화문본점" data-search="후라토식당 광화문본점 일식·덮밥 서울 종로구 새문안로5길 19 로얄빌딩 지하1층 63호 (당주동) 한 그릇 덮밥 2·4인 테이블 · 간격 좁음 한 그릇 덮밥 점심으로 좋고, 캐치테이블 예약이 되니 대기를 줄일 수 있어요.  일반석 규카츠 스테키 정식 반숙 오므라이스">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-japanese">일식·덮밥</span>
-            <span class="pill plat">한 그릇 덮밥</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">휴대폰 주문</span>
           </div>
           <div class="walk-box"><b>7분</b><small>도보 0.4km</small></div>
         </div>
         <h3 class="cert">후라토식당 광화문본점</h3>
-        <p class="org">서울 종로구 새문안로5길 19 로얄빌딩 아케이드 지하1층 63호</p>
+        <p class="org">서울 종로구 새문안로5길 19 로얄빌딩 지하1층 63호 (당주동)</p>
         <dl class="meta">
           <div class="meta-row"><dt>영업</dt><dd>월–금 11:00–21:30 · 토·일 11:30–22:00</dd></div>
-          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–17:00</dd></div>
-          <div class="meta-row"><dt>가격</dt><dd>일본식 오므라이스 14,000원 · 야마가타 민치카레 14,000원 · 우삼겹덮밥 14,000원</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–17:00 · 라스트오더 20:30</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>규카츠 19,500원 · 스테키 정식 19,500원 · 반숙 오므라이스 14,500원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>2·4인 테이블 · 간격 좁음<span class="sub">테이블석 위주에 테이블 간격이 좁은 편이에요. 화로는 테이블당 하나라 옆자리와 함께 써요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>반숙 계란을 가른 오므라이스, 우삼겹덮밥 같은 한 그릇 메뉴가 점심용. 지하 아케이드 매장이라 비 오는 날도 편해요.</li>
-          <li>점심엔 대기 후 조기 마감될 수 있다고 매장에서 안내해요.</li>
+          <li>한 그릇 덮밥 점심으로 좋고, 캐치테이블 예약이 되니 대기를 줄일 수 있어요.</li>
         </ul>
         <div class="card-foot">
           <a class="go" href="https://place.map.kakao.com/894615357" target="_blank" rel="noopener">
@@ -680,24 +761,54 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%ED%9B%84%EB%9D%BC%ED%86%A0%EC%8B%9D%EB%8B%B9%20%EA%B4%91%ED%99%94%EB%AC%B8%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="japanese" data-walk="8" data-name="멘탄" data-search="멘탄 일식·덮밥 서울 종로구 세종대로23길 21 1층 1인석 · 바테이블 1인석·바테이블이 있어 혼밥 손님이 자연스러운 가게. 키오스크로 주문하고, 라멘 종류만 짧게 운영해서 나오는 속도도 빠른 편. 창케시오라멘 창케간장라멘 블랙라멘">
+      <article class="card lunch-card" data-cat="japanese" data-walk="8" data-seat="bar table" data-name="동감" data-search="동감 일식·덮밥 서울 종로구 사직로8길 24 경희궁의아침2단지 1층 101·115호 (내수동) 일본 가정식 · 바 좌석 안쪽 바 좌석 + 테이블석 점심엔 매주 바뀌는 일본 가정식 백반 한 가지만 나와요. 밥과 면이 같이 나와 양이 많아요. 백반은 점심에만 주문돼요. 바·카운터 일본가정식백반 모둠초밥 A 우동·소바">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-japanese">일식·덮밥</span>
-            <span class="pill plat">1인석 · 바테이블</span>
+            <span class="pill seat-bar">바·카운터</span><span class="pill seat-table">일반석</span>
+            <span class="pill plat">테라스</span><span class="pill plat">예약 가능</span>
+          </div>
+          <div class="walk-box"><b>8분</b><small>도보 0.5km</small></div>
+        </div>
+        <h3 class="cert">동감</h3>
+        <p class="org">서울 종로구 사직로8길 24 경희궁의아침2단지 1층 101·115호 (내수동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>월–금 11:30–24:00 · 토 11:30–22:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 14:30–17:30 · 점심 라스트오더 14:00 · 일요일 휴무</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>일본가정식백반 17,000원 · 모둠초밥 A 18,000원 · 우동·소바 10,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>안쪽 바 좌석 + 테이블석<span class="sub">안쪽에 바 좌석이 따로 있고 테이블도 넉넉해요. 자리가 없으면 바 자리로 안내받기도 해요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>점심엔 매주 바뀌는 일본 가정식 백반 한 가지만 나와요. 밥과 면이 같이 나와 양이 많아요.</li>
+          <li>백반은 점심에만 주문돼요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/1125196360" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EB%8F%99%EA%B0%90" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="japanese" data-walk="8" data-seat="bar" data-name="멘탄" data-search="멘탄 일식·덮밥 서울 종로구 세종대로23길 21 1층 (당주동) 1인석 · 바테이블 다찌석 + 테이블석 라멘 단품 구성이라 한 그릇 점심으로 계산이 명확해요. 오픈 직후엔 대기가 생기는 집이에요.  바·카운터 창케시오라멘 창케간장라멘 블랙라멘">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-japanese">일식·덮밥</span>
+            <span class="pill seat-bar">바·카운터</span>
+            <span class="pill plat">브레이크 없음</span>
           </div>
           <div class="walk-box"><b>8분</b><small>도보 0.5km</small></div>
         </div>
         <h3 class="cert">멘탄</h3>
-        <p class="org">서울 종로구 세종대로23길 21 1층</p>
+        <p class="org">서울 종로구 세종대로23길 21 1층 (당주동)</p>
         <dl class="meta">
           <div class="meta-row"><dt>영업</dt><dd>매일 11:00–21:20</dd></div>
-          <div class="meta-row"><dt>쉬는 날</dt><dd>라스트오더 20:50</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>라스트오더 20:50 · 브레이크 없음</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>창케시오라멘 11,000원 · 창케간장라멘 11,000원 · 블랙라멘 12,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>다찌석 + 테이블석<span class="sub">바테이블 자리와 테이블석이 함께 있어요. 1인석이 잘 빠져 실제로 바에 혼밥하는 손님이 많아요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>1인석·바테이블이 있어 혼밥 손님이 자연스러운 가게. 키오스크로 주문하고, 라멘 종류만 짧게 운영해서 나오는 속도도 빠른 편.</li>
-          <li>차슈밥 1,500원을 곁들이면 든든해요.</li>
+          <li>라멘 단품 구성이라 한 그릇 점심으로 계산이 명확해요. 오픈 직후엔 대기가 생기는 집이에요.</li>
         </ul>
         <div class="card-foot">
           <a class="go" href="https://place.map.kakao.com/1146284309" target="_blank" rel="noopener">
@@ -707,24 +818,54 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EB%A9%98%ED%83%84" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="korean" data-walk="8" data-name="평안도만두집" data-search="평안도만두집 한식·국밥 서울 종로구 새문안로3길 30 대우빌딩 지하1층 (도렴동) 노포 · 블루리본 만두 5알이 든 만두국 한 그릇으로 끝나는 점심. 맑은 양지 육수라 국물까지 깔끔하게 비울 수 있어요. 만두국 접시만두 김치말이국수">
+      <article class="card lunch-card" data-cat="korean" data-walk="8" data-seat="pot" data-name="일품당 광화문점" data-search="일품당 광화문점 한식·국밥 서울 종로구 세종대로23길 25 2층 (당주동) 1인 인덕션 1인 1인덕션 · 1인 냄비 국물이 끓는 동안 내 속도로 먹을 수 있는 게 장점. 다만 1인 33,000원이라 점심으론 특별한 날용이에요. 마무리 볶음밥과 녹차 아이스크림까지 나와요. 1인 인덕션 일품샤브샤브 일품스끼야끼 해물샤브샤브">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-korean">한식·국밥</span>
-            <span class="pill plat">노포 · 블루리본</span>
+            <span class="pill seat-pot">1인 인덕션</span>
+            <span class="pill plat">1인 인덕션</span><span class="pill plat">개별 냄비</span>
+          </div>
+          <div class="walk-box"><b>8분</b><small>도보 0.5km</small></div>
+        </div>
+        <h3 class="cert">일품당 광화문점</h3>
+        <p class="org">서울 종로구 세종대로23길 25 2층 (당주동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>매일 11:30–22:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–17:00 · 2층부터 룸</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>일품샤브샤브 33,000원 · 일품스끼야끼 39,000원 · 해물샤브샤브 47,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>1인 1인덕션 · 1인 냄비<span class="sub">자리마다 개인 인덕션과 냄비가 따로 나와요. 1인분씩 주문하는 구조라 혼자서도 눈치 없이 끓여 먹어요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>국물이 끓는 동안 내 속도로 먹을 수 있는 게 장점. 다만 1인 33,000원이라 점심으론 특별한 날용이에요.</li>
+          <li>마무리 볶음밥과 녹차 아이스크림까지 나와요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/8051186" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EC%9D%BC%ED%92%88%EB%8B%B9%20%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="korean" data-walk="8" data-seat="table" data-name="평안도만두집" data-search="평안도만두집 한식·국밥 서울 종로구 새문안로3길 30 대우복합빌딩 지하1층 104호 (내수동) 노포 · 블루리본 2~4인 테이블 · 2인분 전골 주의 만두국 한 그릇이 깔끔하고 담백해요. 다만 점심엔 직장인·예약 손님이 몰려 대기가 생겨요.  일반석 만두국 접시만두 김치말이국수">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-korean">한식·국밥</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">노포</span><span class="pill plat">블루리본</span>
           </div>
           <div class="walk-box"><b>8분</b><small>도보 0.5km</small></div>
         </div>
         <h3 class="cert">평안도만두집</h3>
-        <p class="org">서울 종로구 새문안로3길 30 대우빌딩 지하1층 (도렴동)</p>
+        <p class="org">서울 종로구 새문안로3길 30 대우복합빌딩 지하1층 104호 (내수동)</p>
         <dl class="meta">
-          <div class="meta-row"><dt>영업</dt><dd>매일 11:00–21:00</dd></div>
-          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–17:00 · 일요일 휴무</dd></div>
+          <div class="meta-row"><dt>영업</dt><dd>월–토 11:00–21:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 없음 · 라스트오더 점심 14:30 / 저녁 20:00 · 일요일 휴무</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>만두국 14,000원 · 접시만두 14,000원 · 김치말이국수 10,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>2~4인 테이블 · 2인분 전골 주의<span class="sub">지하 넓은 홀의 테이블석이에요. 만두전골은 2인분부터라 혼밥은 만두국·접시만두 쪽이 편해요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>만두 5알이 든 만두국 한 그릇으로 끝나는 점심. 맑은 양지 육수라 국물까지 깔끔하게 비울 수 있어요.</li>
-          <li>만두전골(2인분 50,000원)은 여럿이 갈 때 메뉴예요.</li>
+          <li>만두국 한 그릇이 깔끔하고 담백해요. 다만 점심엔 직장인·예약 손님이 몰려 대기가 생겨요.</li>
         </ul>
         <div class="card-foot">
           <a class="go" href="https://place.map.kakao.com/8122006" target="_blank" rel="noopener">
@@ -734,51 +875,25 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%ED%8F%89%EC%95%88%EB%8F%84%EB%A7%8C%EB%91%90%EC%A7%91" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="japanese" data-walk="9" data-name="동경 광화문점" data-search="동경 광화문점 일식·덮밥 서울 종로구 새문안로9길 28 1층 노포 · 가성비 1984년 인허가 기록이 남아 있는 우동 노포. 우동 8,000원, 돈까스 12,000원으로 이 일대에서 가장 부담 없는 일식 한 끼예요. 아침부터 밤까지 영업. 동경우동 새우튀김우동 수제등심돈까스">
-        <div class="card-top">
-          <div class="badges">
-            <span class="pill cat-japanese">일식·덮밥</span>
-            <span class="pill plat">노포 · 가성비</span>
-          </div>
-          <div class="walk-box"><b>9분</b><small>도보 0.5km</small></div>
-        </div>
-        <h3 class="cert">동경 광화문점</h3>
-        <p class="org">서울 종로구 새문안로9길 28 1층</p>
-        <dl class="meta">
-          <div class="meta-row"><dt>영업</dt><dd>월–금 07:00–22:00 · 토·일 10:00–22:00</dd></div>
-          <div class="meta-row"><dt>쉬는 날</dt><dd>—</dd></div>
-          <div class="meta-row"><dt>가격</dt><dd>동경우동 8,000원 · 새우튀김우동 11,000원 · 수제등심돈까스 12,000원</dd></div>
-        </dl>
-        <ul class="notes">
-          <li>1984년 인허가 기록이 남아 있는 우동 노포. 우동 8,000원, 돈까스 12,000원으로 이 일대에서 가장 부담 없는 일식 한 끼예요. 아침부터 밤까지 영업.</li>
-          <li>모밀 10,500원, 회덮밥 11,000원도 있어요.</li>
-        </ul>
-        <div class="card-foot">
-          <a class="go" href="https://place.map.kakao.com/663964324" target="_blank" rel="noopener">
-            카카오맵에서 보기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
-          <a class="go secondary" href="https://map.naver.com/p/search/%EB%8F%99%EA%B2%BD%20%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
-        </div>
-      </article>
-      <article class="card lunch-card" data-cat="salad" data-walk="9" data-name="웰믹스 광화문점" data-search="웰믹스 광화문점 샐러드·간편 서울 종로구 세종대로23길 54 1층 106호 커스터마이징 · 포장 샐러드·포케·파스타 베이스에 토핑을 단계별로 골라 한 그릇을 만드는 방식. 창가석이 있어 혼자 먹기 좋고 테이크아웃도 돼요. 내 마음대로 믹스볼 에브리데이 믹스볼 단백질 듬뿍 믹스볼">
+      <article class="card lunch-card" data-cat="salad" data-walk="9" data-seat="bar table" data-name="웰믹스 광화문점" data-search="웰믹스 광화문점 샐러드·간편 서울 종로구 세종대로23길 54 세종빌딩 1층 106호 (당주동) 커스터마이징 · 포장 바테이블 + 테이블석 내가 고른 재료로 한 그릇. 오픈형 주방이라 조리 과정도 보여요.  바·카운터 내 마음대로 믹스볼 에브리데이 믹스볼 단백질 듬뿍 믹스볼">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-salad">샐러드·간편</span>
-            <span class="pill plat">커스터마이징 · 포장</span>
+            <span class="pill seat-bar">바·카운터</span><span class="pill seat-table">일반석</span>
+            <span class="pill plat">커스터마이징</span><span class="pill plat">포장</span>
           </div>
-          <div class="walk-box"><b>9분</b><small>도보 0.6km</small></div>
+          <div class="walk-box"><b>9분</b><small>도보 0.5km</small></div>
         </div>
         <h3 class="cert">웰믹스 광화문점</h3>
-        <p class="org">서울 종로구 세종대로23길 54 1층 106호</p>
+        <p class="org">서울 종로구 세종대로23길 54 세종빌딩 1층 106호 (당주동)</p>
         <dl class="meta">
           <div class="meta-row"><dt>영업</dt><dd>평일 08:00–20:30 · 주말 11:00–20:00</dd></div>
-          <div class="meta-row"><dt>쉬는 날</dt><dd>—</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>라스트오더 마감 30분 전</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>내 마음대로 믹스볼 8,900원 · 에브리데이 믹스볼 9,900원 · 단백질 듬뿍 믹스볼 11,900원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>바테이블 + 테이블석<span class="sub">바테이블 자리가 있어 혼자 앉기 좋아요. 재료를 골라 담는 커스텀 방식이라 줄이 짧아요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>샐러드·포케·파스타 베이스에 토핑을 단계별로 골라 한 그릇을 만드는 방식. 창가석이 있어 혼자 먹기 좋고 테이크아웃도 돼요.</li>
-          <li>오전 8~10시 주문은 1,000원 할인(매장 안내).</li>
+          <li>내가 고른 재료로 한 그릇. 오픈형 주방이라 조리 과정도 보여요.</li>
         </ul>
         <div class="card-foot">
           <a class="go" href="https://place.map.kakao.com/1303707835" target="_blank" rel="noopener">
@@ -788,24 +903,82 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EC%9B%B0%EB%AF%B9%EC%8A%A4%20%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="korean" data-walk="9" data-name="육대장 광화문점" data-search="육대장 광화문점 한식·국밥 서울 종로구 새문안로5길 8-1 1층 (당주동) 혼밥 · 육개장 육개장·설렁탕 한 그릇에 밥 말아 먹는 구성이라 1인 점심이 편해요. 1969년 인허가 기록이 남아 있는 노포 자리예요. 옛날전통육개장 차돌육개장 순두부육개장">
+      <article class="card lunch-card" data-cat="japanese" data-walk="9" data-seat="bar" data-name="칸다소바 경복궁점" data-search="칸다소바 경복궁점 일식·덮밥 서울 종로구 자하문로7길 5 1층 (체부동) 칸막이 · 전석 다찌 전 좌석 다찌 · 자리 사이 칸막이 입구 키오스크에서 먼저 주문·결제하고 번호로 안내받아요. 면을 다 먹으면 서비스 밥을 비벼 줘요. 오픈런 아니면 20분 안팎 대기가 생기는 집이에요. 바·카운터 마제소바 이에케(돈코츠)라멘 껍데기 아부라소바">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-japanese">일식·덮밥</span>
+            <span class="pill seat-bar">바·카운터</span>
+            <span class="pill plat">칸막이</span><span class="pill plat">전석 다찌</span><span class="pill plat">키오스크</span>
+          </div>
+          <div class="walk-box"><b>9분</b><small>도보 0.5km</small></div>
+        </div>
+        <h3 class="cert">칸다소바 경복궁점</h3>
+        <p class="org">서울 종로구 자하문로7길 5 1층 (체부동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>매일 11:30–21:30</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:30–17:00 · 라스트오더 21:00</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>마제소바 12,000원 · 이에케(돈코츠)라멘 12,000원 · 껍데기 아부라소바 14,500원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>전 좌석 다찌 · 자리 사이 칸막이<span class="sub">주방을 둘러싼 ㄷ자 바 자리뿐이에요. 자리 사이에 칸막이가 있고, 벽 쪽 옷걸이·바구니에 짐을 둬요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>입구 키오스크에서 먼저 주문·결제하고 번호로 안내받아요. 면을 다 먹으면 서비스 밥을 비벼 줘요.</li>
+          <li>오픈런 아니면 20분 안팎 대기가 생기는 집이에요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/92217418" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EC%B9%B8%EB%8B%A4%EC%86%8C%EB%B0%94%20%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="japanese" data-walk="9" data-seat="table" data-name="동경 광화문점" data-search="동경 광화문점 일식·덮밥 서울 종로구 새문안로9길 28 1층 (도렴동) 노포 · 가성비 1·2층 테이블석 우동 단품이 8,000원부터. 애매한 시간에도 열어 둬요.  일반석 동경우동 새우튀김우동 수제등심돈까스">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-japanese">일식·덮밥</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">이른 아침</span><span class="pill plat">브레이크 없음</span>
+          </div>
+          <div class="walk-box"><b>9분</b><small>도보 0.5km</small></div>
+        </div>
+        <h3 class="cert">동경 광화문점</h3>
+        <p class="org">서울 종로구 새문안로9길 28 1층 (도렴동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>월–금 07:00–22:00 · 토·일 10:00–22:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 없음</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>동경우동 8,000원 · 새우튀김우동 11,000원 · 수제등심돈까스 12,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>1·2층 테이블석<span class="sub">1·2층으로 넓은 테이블석이에요. 회전이 빨라 점심 혼밥에 무난해요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>우동 단품이 8,000원부터. 애매한 시간에도 열어 둬요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/663964324" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EB%8F%99%EA%B2%BD%20%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="korean" data-walk="9" data-seat="table" data-name="육대장 광화문점" data-search="육대장 광화문점 한식·국밥 서울 종로구 새문안로5길 8-1 1층 (당주동) 혼밥 · 육개장 2~4인 테이블 육개장 한 그릇에 고기가 듬뿍 들어 든든해요. 밥 양이 넉넉한 편이에요.  일반석 옛날전통육개장 차돌육개장 순두부육개장">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-korean">한식·국밥</span>
-            <span class="pill plat">혼밥 · 육개장</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">늦게까지</span>
           </div>
           <div class="walk-box"><b>9분</b><small>도보 0.5km</small></div>
         </div>
         <h3 class="cert">육대장 광화문점</h3>
         <p class="org">서울 종로구 새문안로5길 8-1 1층 (당주동)</p>
         <dl class="meta">
-          <div class="meta-row"><dt>영업</dt><dd>10:00–23:00 · 주말 10:00–21:30</dd></div>
+          <div class="meta-row"><dt>영업</dt><dd>월–금 10:00–02:00 · 주말 10:00–22:00</dd></div>
           <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–16:30</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>옛날전통육개장 12,000원 · 차돌육개장 13,000원 · 순두부육개장 11,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>2~4인 테이블<span class="sub">테이블석 위주지만 혼밥 손님이 많아 어색하지 않아요. 테이블오더가 없어 직원에게 주문해요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>육개장·설렁탕 한 그릇에 밥 말아 먹는 구성이라 1인 점심이 편해요. 1969년 인허가 기록이 남아 있는 노포 자리예요.</li>
-          
+          <li>육개장 한 그릇에 고기가 듬뿍 들어 든든해요. 밥 양이 넉넉한 편이에요.</li>
         </ul>
         <div class="card-foot">
           <a class="go" href="https://place.map.kakao.com/816209027" target="_blank" rel="noopener">
@@ -815,24 +988,25 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EC%9C%A1%EB%8C%80%EC%9E%A5%20%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="korean" data-walk="9" data-name="전주현대옥 서울광화문점" data-search="전주현대옥 서울광화문점 한식·국밥 서울 종로구 새문안로9길 19-1 1층 넓은 홀 · 셀프바 홀이 넓어 눈치 보지 않고 혼밥하기 좋다는 후기가 많은 집. 밥이 미리 말아져 나오고 회전이 빨라요. 셀프바 이용. 남부시장식 콩나물국밥 전주끓이는식 콩나물국밥 얼큰돼지국밥">
+      <article class="card lunch-card" data-cat="korean" data-walk="9" data-seat="table" data-name="전주현대옥 서울광화문점" data-search="전주현대옥 서울광화문점 한식·국밥 서울 종로구 새문안로9길 19-1 1층 (당주동) 넓은 홀 · 셀프바 1인석 구성 잘 됨 · 셀프바 토렴식 콩나물국밥 한 그릇이 10,000원. 수란과 김이 함께 나와요.  일반석 남부시장식 콩나물국밥 전주끓이는식 콩나물국밥 얼큰돼지국밥">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-korean">한식·국밥</span>
-            <span class="pill plat">넓은 홀 · 셀프바</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">셀프바</span><span class="pill plat">이른 아침</span>
           </div>
-          <div class="walk-box"><b>9분</b><small>도보 0.6km</small></div>
+          <div class="walk-box"><b>9분</b><small>도보 0.5km</small></div>
         </div>
         <h3 class="cert">전주현대옥 서울광화문점</h3>
-        <p class="org">서울 종로구 새문안로9길 19-1 1층</p>
+        <p class="org">서울 종로구 새문안로9길 19-1 1층 (당주동)</p>
         <dl class="meta">
           <div class="meta-row"><dt>영업</dt><dd>월–금 07:00–21:00 · 주말 10:00–21:00</dd></div>
-          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 14:30–16:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>라스트오더 20:30</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>남부시장식 콩나물국밥 10,000원 · 전주끓이는식 콩나물국밥 10,000원 · 얼큰돼지국밥 12,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>1인석 구성 잘 됨 · 셀프바<span class="sub">매장 안 1인석 구성이 잘 돼 있고, 셀프존에서 밥과 반찬을 보충해요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>홀이 넓어 눈치 보지 않고 혼밥하기 좋다는 후기가 많은 집. 밥이 미리 말아져 나오고 회전이 빨라요. 셀프바 이용.</li>
-          <li>오징어사리 3,500원을 넣으면 더 든든해요.</li>
+          <li>토렴식 콩나물국밥 한 그릇이 10,000원. 수란과 김이 함께 나와요.</li>
         </ul>
         <div class="card-foot">
           <a class="go" href="https://place.map.kakao.com/1366615295" target="_blank" rel="noopener">
@@ -842,24 +1016,26 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%ED%98%84%EB%8C%80%EC%98%A5%20%EC%84%9C%EC%9A%B8%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="korean" data-walk="9" data-name="화목순대국 광화문1호점" data-search="화목순대국 광화문1호점 한식·국밥 서울 종로구 새문안로5길 11 1층 이른 점심 · 혼밥 아침 6시부터 여는 순대국집이라 이른 점심도 가능해요. 1인 국밥 회전이 빠르지만 12시 언저리엔 줄이 생겨요. 순대국 순대국(특) 내장탕">
+      <article class="card lunch-card" data-cat="korean" data-walk="9" data-seat="table" data-name="화목순대국 광화문1호점" data-search="화목순대국 광화문1호점 한식·국밥 서울 종로구 새문안로5길 11 1층 (당주동) 이른 점심 · 합석 없음 2~4인 테이블 · 합석 없음 1인 국밥 회전이 빠르지만 12시 언저리엔 줄이 생겨요. 아침부터 열어 이른 점심도 가능해요. 성시경 &#x27;먹을텐데&#x27;에 나온 화목순대국의 광화문점이에요. 일반석 순대국 순대국(특) 내장탕">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-korean">한식·국밥</span>
-            <span class="pill plat">이른 점심 · 혼밥</span>
+            <span class="pill seat-table">일반석</span>
+            <span class="pill plat">합석 없음</span><span class="pill plat">24시간</span>
           </div>
           <div class="walk-box"><b>9분</b><small>도보 0.5km</small></div>
         </div>
         <h3 class="cert">화목순대국 광화문1호점</h3>
-        <p class="org">서울 종로구 새문안로5길 11 1층</p>
+        <p class="org">서울 종로구 새문안로5길 11 1층 (당주동)</p>
         <dl class="meta">
-          <div class="meta-row"><dt>영업</dt><dd>06:00–24:00 (점심 11:00–14:00)</dd></div>
-          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 14:00–17:00 · 토·일 휴무</dd></div>
+          <div class="meta-row"><dt>영업</dt><dd>평일 24시간 영업</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 00:00–06:00·09:30–11:00·14:00–17:00 · 토·일 휴무</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>순대국 11,000원 · 순대국(특) 12,000원 · 내장탕 11,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>2~4인 테이블 · 합석 없음<span class="sub">혼밥 손님이어도 합석시키지 않는 집이에요. 테이블이 조금 작지만 혼자 온전히 한 자리를 쓸 수 있어요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>아침 6시부터 여는 순대국집이라 이른 점심도 가능해요. 1인 국밥 회전이 빠르지만 12시 언저리엔 줄이 생겨요.</li>
-          <li>성시경 '먹을텐데'에 나온 화목순대국의 광화문점이에요.</li>
+          <li>1인 국밥 회전이 빠르지만 12시 언저리엔 줄이 생겨요. 아침부터 열어 이른 점심도 가능해요.</li>
+          <li>성시경 &#x27;먹을텐데&#x27;에 나온 화목순대국의 광화문점이에요.</li>
         </ul>
         <div class="card-foot">
           <a class="go" href="https://place.map.kakao.com/15431872" target="_blank" rel="noopener">
@@ -869,11 +1045,41 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%ED%99%94%EB%AA%A9%EC%88%9C%EB%8C%80%EA%B5%AD%20%EA%B4%91%ED%99%94%EB%AC%B81%ED%98%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="japanese" data-walk="10" data-name="고가빈커리하우스 광화문본점" data-search="고가빈커리하우스 광화문본점 일식·덮밥 서울 종로구 경희궁2길 7 3층 (내수동) 바테이블 · 리필 매장 안내에 '커리와 밥은 무료 리필, 1인 방문 환영'이 걸려 있고 바테이블도 있어요. 주문 후 7~10분 안에 나오는 편. 버터치킨커리 오믈렛커리 안심카츠커리">
+      <article class="card lunch-card" data-cat="japanese" data-walk="10" data-seat="bar" data-name="거북이의꿈 서촌점" data-search="거북이의꿈 서촌점 일식·덮밥 서울 종로구 자하문로 31-6 1층 (통인동) 바테이블 · 혼밥 바테이블 위주 바깥 키오스크에서 주문하고 들어가요. 남은 소스에 밥을 비벼 주는 게 인기예요. 머리끈이 준비돼 있을 만큼 혼밥 손님 배려가 있어요. 바·카운터 카라이 미소 마제소바 마라마제소바 카이센마제소바">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-japanese">일식·덮밥</span>
-            <span class="pill plat">바테이블 · 리필</span>
+            <span class="pill seat-bar">바·카운터</span>
+            <span class="pill plat">전석 바</span><span class="pill plat">키오스크</span>
+          </div>
+          <div class="walk-box"><b>10분</b><small>도보 0.6km</small></div>
+        </div>
+        <h3 class="cert">거북이의꿈 서촌점</h3>
+        <p class="org">서울 종로구 자하문로 31-6 1층 (통인동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>화–일 11:30–21:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:30–17:00 · 라스트오더 20:30 · 월요일 휴무</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>카라이 미소 마제소바 11,000원 · 마라마제소바 12,500원 · 카이센마제소바 16,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>바테이블 위주<span class="sub">테이블 없이 바테이블로만 된 일본 로컬 라멘집 구조예요. 자리마다 조미료와 앞접시가 세팅돼 있어요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>바깥 키오스크에서 주문하고 들어가요. 남은 소스에 밥을 비벼 주는 게 인기예요.</li>
+          <li>머리끈이 준비돼 있을 만큼 혼밥 손님 배려가 있어요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/149605335" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EA%B1%B0%EB%B6%81%EC%9D%B4%EC%9D%98%EA%BF%88%20%EC%84%9C%EC%B4%8C%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="japanese" data-walk="10" data-seat="bar table" data-name="고가빈커리하우스 광화문본점" data-search="고가빈커리하우스 광화문본점 일식·덮밥 서울 종로구 경희궁2길 7 3층 (내수동) 바테이블 · 리필 바테이블 + 테이블석 매장 안내에 &#x27;1인 방문 환영&#x27;이 걸려 있어요. 주문 후 7~10분 안에 나와요. 플레인 로띠 3,000원을 추가하면 커리와 잘 맞아요. 바·카운터 버터치킨커리 오믈렛커리 안심카츠커리">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-japanese">일식·덮밥</span>
+            <span class="pill seat-bar">바·카운터</span><span class="pill seat-table">일반석</span>
+            <span class="pill plat">리필</span><span class="pill plat">3층</span>
           </div>
           <div class="walk-box"><b>10분</b><small>도보 0.6km</small></div>
         </div>
@@ -883,9 +1089,10 @@
           <div class="meta-row"><dt>영업</dt><dd>매일 11:30–20:50</dd></div>
           <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:20–17:00 · 라스트오더 14:50 / 20:20</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>버터치킨커리 15,800원 · 오믈렛커리 15,800원 · 안심카츠커리 14,800원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>바테이블 + 테이블석<span class="sub">바테이블 자리가 있어 혼자 앉기 좋아요. 커리와 밥은 무료 리필이에요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>매장 안내에 '커리와 밥은 무료 리필, 1인 방문 환영'이 걸려 있고 바테이블도 있어요. 주문 후 7~10분 안에 나오는 편.</li>
+          <li>매장 안내에 &#x27;1인 방문 환영&#x27;이 걸려 있어요. 주문 후 7~10분 안에 나와요.</li>
           <li>플레인 로띠 3,000원을 추가하면 커리와 잘 맞아요.</li>
         </ul>
         <div class="card-foot">
@@ -896,23 +1103,54 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EA%B3%A0%EA%B0%80%EB%B9%88%EC%BB%A4%EB%A6%AC%ED%95%98%EC%9A%B0%EC%8A%A4%20%EA%B4%91%ED%99%94%EB%AC%B8%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="myeon" data-walk="10" data-name="까몬 광화문점" data-search="까몬 광화문점 면·분식 서울 종로구 새문안로3길 12 1층 혼밥 좌석 · 오픈키친 혼밥 좌석이 따로 있어 1인 식사가 편한 베트남 쌀국수집. 오픈 키친이라 조리 과정이 보이고, 주말엔 브레이크타임이 없어요. 까몬쌀국수 등뼈쌀국수 반미 샌드위치">
+      <article class="card lunch-card" data-cat="japanese" data-walk="10" data-seat="bar" data-name="고코 본점" data-search="고코 본점 일식·덮밥 서울 종로구 사직로8길 34 경희궁의아침3단지 1층 144호 (내수동) 전석 바 · 오니기리 바 자리 9~10석뿐 주문 즉시 만들어 주는 오니기리와 가라아게 조합. 혼밥 최적화된 조용한 바 자리예요. 오니기리 4,500~6,200원, 가라아게는 2개부터 주문돼요. 바·카운터 여수지리멸치 오니기리 소고기 트러플 오니기리 참치마요 오니기리">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-japanese">일식·덮밥</span>
+            <span class="pill seat-bar">바·카운터</span>
+            <span class="pill plat">전석 바</span><span class="pill plat">생활의 달인</span>
+          </div>
+          <div class="walk-box"><b>10분</b><small>도보 0.6km</small></div>
+        </div>
+        <h3 class="cert">고코 본점</h3>
+        <p class="org">서울 종로구 사직로8길 34 경희궁의아침3단지 1층 144호 (내수동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>화–일 10:00–15:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>월요일 휴무 · 재료 소진 시 14:30 전 조기마감</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>여수지리멸치 오니기리 4,800원 · 소고기 트러플 오니기리 5,200원 · 참치마요 오니기리 4,500원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>바 자리 9~10석뿐<span class="sub">9~10명이 앉는 바 자리만 있는 아담한 가게예요. 앉으면 따뜻한 물수건과 콩나물국을 먼저 줘요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>주문 즉시 만들어 주는 오니기리와 가라아게 조합. 혼밥 최적화된 조용한 바 자리예요.</li>
+          <li>오니기리 4,500~6,200원, 가라아게는 2개부터 주문돼요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/1096038716" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EA%B3%A0%EC%BD%94%20%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="myeon" data-walk="10" data-seat="bar table" data-name="까몬 광화문점" data-search="까몬 광화문점 면·분식 서울 종로구 새문안로3길 12 신문로빌딩 1층 (신문로1가) 혼밥석 · 태블릿 일자 혼밥석(바) + 테이블 테이블 태블릿으로 주문·결제까지 되고, 고수 추가는 무료예요. 반미 9,500원은 가볍게 먹는 날 선택지. 바·카운터 까몬쌀국수 등뼈쌀국수 반미 샌드위치">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-myeon">면·분식</span>
-            <span class="pill plat">혼밥 좌석 · 오픈키친</span>
+            <span class="pill seat-bar">바·카운터</span><span class="pill seat-table">일반석</span>
+            <span class="pill plat">태블릿 주문</span><span class="pill plat">셀프바</span>
           </div>
           <div class="walk-box"><b>10분</b><small>도보 0.6km</small></div>
         </div>
         <h3 class="cert">까몬 광화문점</h3>
-        <p class="org">서울 종로구 새문안로3길 12 1층</p>
+        <p class="org">서울 종로구 새문안로3길 12 신문로빌딩 1층 (신문로1가)</p>
         <dl class="meta">
           <div class="meta-row"><dt>영업</dt><dd>매일 11:00–21:00</dd></div>
           <div class="meta-row"><dt>쉬는 날</dt><dd>평일 브레이크 15:00–17:00 · 라스트오더 20:00</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>까몬쌀국수 13,000원 · 등뼈쌀국수 14,000원 · 반미 샌드위치 9,500원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>일자 혼밥석(바) + 테이블<span class="sub">한쪽에 일자로 된 혼밥석(바테이블)이 따로 있어요. 테이블 수가 많아 웨이팅이 짧은 편이에요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>혼밥 좌석이 따로 있어 1인 식사가 편한 베트남 쌀국수집. 오픈 키친이라 조리 과정이 보이고, 주말엔 브레이크타임이 없어요.</li>
+          <li>테이블 태블릿으로 주문·결제까지 되고, 고수 추가는 무료예요.</li>
           <li>반미 9,500원은 가볍게 먹는 날 선택지.</li>
         </ul>
         <div class="card-foot">
@@ -923,24 +1161,26 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EA%B9%8C%EB%AA%AC%20%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="japanese" data-walk="10" data-name="라멘 시미즈" data-search="라멘 시미즈 일식·덮밥 서울 종로구 새문안로3길 12 신문로빌딩 지하1층 37호 라멘 단품 간장·소금 두 가지 라멘에 차슈덮밥 3,500원을 곁들이는 단출한 메뉴 구성. 한 그릇 점심으로 계산이 명확해요. 쇼유라멘 시오라멘 쇼유라멘 스페셜">
+      <article class="card lunch-card" data-cat="japanese" data-walk="10" data-seat="bar" data-name="라멘 시미즈" data-search="라멘 시미즈 일식·덮밥 서울 종로구 새문안로3길 12 신문로빌딩 지하1층 37호 (신문로1가) 전석 바 · 키오스크 전석 바테이블(다찌) 간장·소금 두 가지 라멘뿐이라 고민이 없어요. 키오스크로 먼저 주문하고 밖에서 기다려요. 차슈덮밥 3,500원을 곁들일 수 있어요. 바·카운터 쇼유라멘 시오라멘 쇼유라멘 스페셜">
         <div class="card-top">
           <div class="badges">
             <span class="pill cat-japanese">일식·덮밥</span>
-            <span class="pill plat">라멘 단품</span>
+            <span class="pill seat-bar">바·카운터</span>
+            <span class="pill plat">키오스크</span><span class="pill plat">전석 바</span>
           </div>
           <div class="walk-box"><b>10분</b><small>도보 0.6km</small></div>
         </div>
         <h3 class="cert">라멘 시미즈</h3>
-        <p class="org">서울 종로구 새문안로3길 12 신문로빌딩 지하1층 37호</p>
+        <p class="org">서울 종로구 새문안로3길 12 신문로빌딩 지하1층 37호 (신문로1가)</p>
         <dl class="meta">
           <div class="meta-row"><dt>영업</dt><dd>매일 11:00–20:30</dd></div>
           <div class="meta-row"><dt>쉬는 날</dt><dd>라스트오더 20:00</dd></div>
           <div class="meta-row"><dt>가격</dt><dd>쇼유라멘 11,000원 · 시오라멘 11,000원 · 쇼유라멘 스페셜 15,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>전석 바테이블(다찌)<span class="sub">자리가 전부 바테이블이라 일행이 와도 옆으로 앉아요. 그래서 혼밥이 가장 자연스러워요.</span></dd></div>
         </dl>
         <ul class="notes">
-          <li>간장·소금 두 가지 라멘에 차슈덮밥 3,500원을 곁들이는 단출한 메뉴 구성. 한 그릇 점심으로 계산이 명확해요.</li>
-          <li>신문로빌딩 지하에 있어요.</li>
+          <li>간장·소금 두 가지 라멘뿐이라 고민이 없어요. 키오스크로 먼저 주문하고 밖에서 기다려요.</li>
+          <li>차슈덮밥 3,500원을 곁들일 수 있어요.</li>
         </ul>
         <div class="card-foot">
           <a class="go" href="https://place.map.kakao.com/1022528804" target="_blank" rel="noopener">
@@ -950,6 +1190,64 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EB%9D%BC%EB%A9%98%20%EC%8B%9C%EB%AF%B8%EC%A6%88" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
+      <article class="card lunch-card" data-cat="japanese" data-walk="10" data-seat="bar table" data-name="명란식당" data-search="명란식당 일식·덮밥 서울 종로구 자하문로5길 22 1층 (체부동) 명란 오차즈케 · 혼밥 3인 바 테이블 + 큰 테이블(합석) 명란만 쓰는 단출한 메뉴라 주문 즉시 나와요. 15시에 닫아 오픈런이 편해요. 매장이 12석 남짓이라 점심엔 대기가 생겨요. 바·카운터 명란 오차즈케 아보카도명란밥 명란밥">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-japanese">일식·덮밥</span>
+            <span class="pill seat-bar">바·카운터</span><span class="pill seat-table">일반석</span>
+            <span class="pill plat">합석</span><span class="pill plat">짧은 영업</span>
+          </div>
+          <div class="walk-box"><b>10분</b><small>도보 0.6km</small></div>
+        </div>
+        <h3 class="cert">명란식당</h3>
+        <p class="org">서울 종로구 자하문로5길 22 1층 (체부동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>수–일 11:30–15:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>라스트오더 14:20 · 월·화 휴무</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>명란 오차즈케 14,000원 · 아보카도명란밥 14,000원 · 명란밥 11,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>3인 바 테이블 + 큰 테이블(합석)<span class="sub">가운데 큰 테이블과 뒤쪽 3인 바 테이블이 전부예요. 여러 팀이 한 테이블에 앉는 구조라 혼자면 자리가 금방 나요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>명란만 쓰는 단출한 메뉴라 주문 즉시 나와요. 15시에 닫아 오픈런이 편해요.</li>
+          <li>매장이 12석 남짓이라 점심엔 대기가 생겨요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/1730720691" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EB%AA%85%EB%9E%80%EC%8B%9D%EB%8B%B9" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="japanese" data-walk="10" data-seat="bar table" data-name="오봉카츠" data-search="오봉카츠 일식·덮밥 서울 종로구 자하문로5길 24-1 1층 (체부동) 다찌석 · 한옥 다찌석 + 2인 테이블(총 10석) 입구 키오스크에서 선결제하고 자리에 앉아요. 혼밥 손님이 많아 부담이 없어요. 청귤소바 5,500원을 곁들이면 느끼함이 잡혀요. 바·카운터 로스카츠 정식 히레카츠 정식 모듬카츠 정식">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-japanese">일식·덮밥</span>
+            <span class="pill seat-bar">바·카운터</span><span class="pill seat-table">일반석</span>
+            <span class="pill plat">한옥</span><span class="pill plat">키오스크</span>
+          </div>
+          <div class="walk-box"><b>10분</b><small>도보 0.6km</small></div>
+        </div>
+        <h3 class="cert">오봉카츠</h3>
+        <p class="org">서울 종로구 자하문로5길 24-1 1층 (체부동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>매일 11:00–20:30</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–17:00(주말 없음) · 라스트오더 20:00</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>로스카츠 정식 13,500원 · 히레카츠 정식 14,500원 · 모듬카츠 정식 15,500원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>다찌석 + 2인 테이블(총 10석)<span class="sub">한옥을 고친 아담한 매장에 다찌석과 2인 테이블을 합쳐 10석 남짓이에요. 채광이 좋아 답답하지 않아요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>입구 키오스크에서 선결제하고 자리에 앉아요. 혼밥 손님이 많아 부담이 없어요.</li>
+          <li>청귤소바 5,500원을 곁들이면 느끼함이 잡혀요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/645844877" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EC%98%A4%EB%B4%89%EC%B9%B4%EC%B8%A0" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
       </div>
       <div class="empty" id="empty">
         <strong>조건에 맞는 곳이 없어요</strong>
@@ -957,25 +1255,150 @@
       </div>
     </section>
 
+    <section class="section" id="farSection">
+      <div class="section-head">
+        <h2><span class="mark" aria-hidden="true"></span>조금 더 걷는 곳 <span class="badge-note">도보 15~20분</span></h2>
+        <p>거리는 있지만 혼밥 좌석이 확실해서 일부러 갈 만한 곳이에요. 위 필터가 똑같이 적용됩니다.</p>
+      </div>
+      <div class="grid" id="gridFar">
+      <article class="card lunch-card" data-cat="myeon" data-walk="15" data-seat="bar table" data-name="춘리마라탕 신문로점" data-search="춘리마라탕 신문로점 면·분식 서울 종로구 새문안로 92 오피시아빌딩 지하1층 15~16호 (신문로1가) 1인석 · 마라탕 1인석 테이블 5개 + 바 좌석 재료를 직접 담아 무게로 계산하고 키오스크로 결제해요. 8~9천원대 한 그릇도 나와요. 광화문 오피시아 지하1층 식당가 안에 있어요. 바·카운터 마라탕(100g) 마라샹궈(100g) 꿔바로우(소)">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-myeon">면·분식</span>
+            <span class="pill seat-bar">바·카운터</span><span class="pill seat-table">일반석</span>
+            <span class="pill plat">1인석</span><span class="pill plat">키오스크</span><span class="pill plat">무게 계산</span>
+          </div>
+          <div class="walk-box"><b>15분</b><small>도보 0.9km</small></div>
+        </div>
+        <h3 class="cert">춘리마라탕 신문로점</h3>
+        <p class="org">서울 종로구 새문안로 92 오피시아빌딩 지하1층 15~16호 (신문로1가)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>월–토 11:00–20:30</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 없음 · 일요일 휴무</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>마라탕(100g) 1,900원 · 마라샹궈(100g) 3,300원 · 꿔바로우(소) 9,900원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>1인석 테이블 5개 + 바 좌석<span class="sub">혼밥용 1인석 테이블이 다섯 개 있고 바 좌석도 마련돼 있어요. 4인 테이블 9개와 함께 운영해요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>재료를 직접 담아 무게로 계산하고 키오스크로 결제해요. 8~9천원대 한 그릇도 나와요.</li>
+          <li>광화문 오피시아 지하1층 식당가 안에 있어요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/1691031270" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EC%B6%98%EB%A6%AC%EB%A7%88%EB%9D%BC%ED%83%95%20%EC%8B%A0%EB%AC%B8%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="korean" data-walk="16" data-seat="pot" data-name="공샤브" data-search="공샤브 한식·국밥 서울 종로구 종로 19 르메이에르종로타운 지하1층 (종로1가) 1인 샤브 · 인덕션 바 테이블 위주 · 자리마다 1인 인덕션 입구 키오스크에서 결제하고 자리를 안내받아요. 혼자 끓여 먹는 1인 샤브로 유명한 집이에요. 르메이에르 지하1층 구석이라 찾아가는 길이 헷갈릴 수 있어요. 1인 인덕션 소고기 샤브샤브 세트 소고기 추가(100g) 칼국수 세트 추가">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-korean">한식·국밥</span>
+            <span class="pill seat-pot">1인 인덕션</span>
+            <span class="pill plat">1인 인덕션</span><span class="pill plat">키오스크</span>
+          </div>
+          <div class="walk-box"><b>16분</b><small>도보 1.0km</small></div>
+        </div>
+        <h3 class="cert">공샤브</h3>
+        <p class="org">서울 종로구 종로 19 르메이에르종로타운 지하1층 (종로1가)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>월–금 11:00–20:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–17:00 · 라스트오더 14:30 / 19:00 · 토·일 휴무</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>소고기 샤브샤브 세트 10,900원 · 소고기 추가(100g) 6,000원 · 칼국수 세트 추가 3,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>바 테이블 위주 · 자리마다 1인 인덕션<span class="sub">회전 초밥집처럼 생긴 긴 바 테이블에 자리마다 개인 인덕션과 냄비가 하나씩 있어요. 2~4인석도 있어요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>입구 키오스크에서 결제하고 자리를 안내받아요. 혼자 끓여 먹는 1인 샤브로 유명한 집이에요.</li>
+          <li>르메이에르 지하1층 구석이라 찾아가는 길이 헷갈릴 수 있어요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/153004186" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EA%B3%B5%EC%83%A4%EB%B8%8C" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="korean" data-walk="17" data-seat="bar" data-name="광화문국밥 본점" data-search="광화문국밥 본점 한식·국밥 서울 중구 세종대로21길 53 1층 (정동) 혼밥존 · 돼지국밥 혼밥러 전용 바 테이블 맑은 돼지곰탕 한 그릇. 1인 1메뉴지만 밥 양이 적다는 후기가 있어요. 미쉐린 가이드에 오른 집이라 점심 대기가 있어요. 바·카운터 돼지국밥 돼지국밥(특) 평양냉면">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-korean">한식·국밥</span>
+            <span class="pill seat-bar">바·카운터</span>
+            <span class="pill plat">혼밥존</span><span class="pill plat">미쉐린</span>
+          </div>
+          <div class="walk-box"><b>17분</b><small>도보 1.0km</small></div>
+        </div>
+        <h3 class="cert">광화문국밥 본점</h3>
+        <p class="org">서울 중구 세종대로21길 53 1층 (정동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>월–금 11:00–21:40 · 토 12:00–21:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 14:30–17:00 · 라스트오더 14:00 / 21:00 · 일요일 휴무</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>돼지국밥 12,000원 · 돼지국밥(특) 15,000원 · 평양냉면 15,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>혼밥러 전용 바 테이블<span class="sub">매장에 혼밥러를 위한 바 테이블 좌석이 별도로 있어요. 단체석과는 따로 운영돼요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>맑은 돼지곰탕 한 그릇. 1인 1메뉴지만 밥 양이 적다는 후기가 있어요.</li>
+          <li>미쉐린 가이드에 오른 집이라 점심 대기가 있어요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/2067124772" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EA%B4%91%ED%99%94%EB%AC%B8%EA%B5%AD%EB%B0%A5%20%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      <article class="card lunch-card" data-cat="japanese" data-walk="20" data-seat="bar table" data-name="온센 SFC광화문점" data-search="온센 SFC광화문점 일식·덮밥 서울 중구 세종대로 136 서울파이낸스센터 지하2층 214호 (무교동) 1인 테이블 · 텐동 혼밥용 1인 테이블 + 바테이블 키오스크로 주문하고 1인 1메뉴. 슬로푸드라 나오는 데 20분쯤 걸려요. SFC 지하2층 몰 안이라 점심엔 사람이 많아요. 바·카운터 온센텐동 에비텐동 텐동+우동 세트">
+        <div class="card-top">
+          <div class="badges">
+            <span class="pill cat-japanese">일식·덮밥</span>
+            <span class="pill seat-bar">바·카운터</span><span class="pill seat-table">일반석</span>
+            <span class="pill plat">1인 테이블</span><span class="pill plat">키오스크</span>
+          </div>
+          <div class="walk-box"><b>20분</b><small>도보 1.2km</small></div>
+        </div>
+        <h3 class="cert">온센 SFC광화문점</h3>
+        <p class="org">서울 중구 세종대로 136 서울파이낸스센터 지하2층 214호 (무교동)</p>
+        <dl class="meta">
+          <div class="meta-row"><dt>영업</dt><dd>매일 11:00–21:00</dd></div>
+          <div class="meta-row"><dt>쉬는 날</dt><dd>브레이크 15:00–17:30 · 라스트오더 20:00</dd></div>
+          <div class="meta-row"><dt>가격</dt><dd>온센텐동 10,900원 · 에비텐동 12,900원 · 텐동+우동 세트 15,000원</dd></div>
+          <div class="meta-row"><dt>좌석</dt><dd>혼밥용 1인 테이블 + 바테이블<span class="sub">혼자 먹기 좋은 1인 테이블이 따로 준비돼 있고 오픈 키친 바 자리도 있어요. 2·4인 테이블도 함께 있어요.</span></dd></div>
+        </dl>
+        <ul class="notes">
+          <li>키오스크로 주문하고 1인 1메뉴. 슬로푸드라 나오는 데 20분쯤 걸려요.</li>
+          <li>SFC 지하2층 몰 안이라 점심엔 사람이 많아요.</li>
+        </ul>
+        <div class="card-foot">
+          <a class="go" href="https://place.map.kakao.com/1596142620" target="_blank" rel="noopener">
+            카카오맵에서 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="go secondary" href="https://map.naver.com/p/search/%EC%98%A8%EC%84%BC%20SFC%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
+        </div>
+      </article>
+      </div>
+    </section>
+
     <section class="method">
       <h2>어떻게 골랐나요</h2>
-      <p class="sub">지어낸 정보 없이, 확인된 것만 적었습니다.</p>
+      <p class="sub">지어낸 정보 없이, 리뷰·지도에서 확인된 것만 적었습니다.</p>
       <ul>
         <li>
-          <b><span>1</span>도보 시간</b>
-          <p>카카오맵 도보 경로로 새문안로5길 55에서 각 식당까지의 시간·거리를 직접 계산했어요. (2026.11.30 조회)</p>
+          <b><span>1</span>좌석 형태</b>
+          <p>카카오맵 장소의 좌석 옵션(바테이블·단체석 등)과 방문 후기의 좌석 묘사를 대조했어요. 바 자리 수, 칸막이, 1인 인덕션, 합석 여부처럼 후기에 나온 것만 카드에 적었습니다.</p>
         </li>
         <li>
-          <b><span>2</span>영업시간·휴무</b>
-          <p>매장이 등록한 지도 정보와 최근 방문 후기를 대조했어요. 근처라도 점심에 안 여는 곳, 폐업한 곳은 뺐습니다.</p>
+          <b><span>2</span>도보 시간</b>
+          <p>카카오맵 도보 경로로 새문안로5길 55에서 각 식당까지의 시간·거리를 직접 계산했어요. (2026.12.04 조회)</p>
         </li>
         <li>
-          <b><span>3</span>가격</b>
+          <b><span>3</span>영업시간·휴무</b>
+          <p>카카오맵에 등록된 요일별 영업시간을 기준으로 했어요. 휴무·브레이크타임이 바뀌는 곳이 있어 방문 전 링크 확인을 권해요. 초록초록처럼 임시휴무 중인 곳은 카드에 표시했습니다.</p>
+        </li>
+        <li>
+          <b><span>4</span>가격</b>
           <p>메뉴판·지도 등록 가격이 확인된 메뉴만 적었어요. 확인되지 않은 값은 비워 두었습니다.</p>
-        </li>
-        <li>
-          <b><span>4</span>혼밥 포인트</b>
-          <p>1인석·바테이블·키오스크·셀프바처럼 실제로 확인된 특징만 적었어요. 후기에 자주 나온 내용은 카드에 함께 표시했습니다.</p>
         </li>
       </ul>
     </section>
@@ -991,10 +1414,10 @@
           Puffio
         </div>
         <p class="foot-note">
-          기준 위치는 <strong>서울 종로구 새문안로5길 55</strong>이고, 도보 시간은 카카오맵 도보 경로 기준이에요. 영업시간·메뉴·가격은 <strong>2026년 11월 말</strong>에 지도 등록 정보와 방문 후기를 대조해 정리했으며, 매장 사정으로 바뀔 수 있습니다. 브레이크타임과 임시휴무는 카드의 <strong>카카오맵 링크</strong>에서 방문 전에 한 번 더 확인해 주세요.
+          기준 위치는 <strong>서울 종로구 새문안로5길 55</strong>이고, 도보 시간은 카카오맵 도보 경로 기준이에요. 좌석·영업시간·메뉴·가격은 <strong>2026년 12월 4일</strong>에 카카오맵 장소 정보와 방문 후기를 대조해 정리했으며, 매장 사정으로 바뀔 수 있습니다. 브레이크타임과 임시휴무는 카드의 <strong>카카오맵 링크</strong>에서 방문 전에 한 번 더 확인해 주세요.
         </p>
       </div>
-      <div class="updated">마지막 업데이트 <strong>2026-11-30</strong></div>
+      <div class="updated">마지막 업데이트 <strong>2026-12-04</strong></div>
     </div>
   </footer>
 </div>
@@ -1004,477 +1427,1158 @@
   "use strict";
 
   var DATA = [
-  {
-    "id": "daebong",
-    "name": "대봉칼국수보쌈",
-    "cat": "myeon",
-    "catLabel": "면·분식",
-    "walk": 5,
-    "km": "0.3",
-    "addr": "서울 종로구 사직로8길 42 광화문시대 오피스텔 지하1층 112·113호",
-    "hours": "매일 11:00–21:00",
-    "rest": "브레이크 14:30–16:00",
-    "menu": [
-      [
-        "돼지곰탕칼국수",
-        "9,000"
-      ],
-      [
-        "칼제비",
-        "9,000"
-      ],
-      [
-        "보쌈정식",
-        "13,000"
-      ]
-    ],
-    "solo": "테이블 QR로 바로 주문하고, 셀프바의 강된장 보리밥을 무료로 곁들일 수 있어요. 칼국수·보쌈정식 모두 1인 주문이 자연스러운 구성.",
-    "tag": "QR 주문 · 셀프바",
-    "phone": "0507-1305-0155",
-    "kakao": "900986479",
-    "memo": "돼지곰탕(특) 11,000원, 냉칼국수·비빔칼국수 9,000원도 있어요."
-  },
-  {
-    "id": "chorok",
-    "name": "초록초록",
-    "cat": "salad",
-    "catLabel": "샐러드·간편",
-    "walk": 5,
-    "km": "0.3",
-    "addr": "서울 종로구 사직로8길 42 광화문시대 지하1층 107호",
-    "hours": "월–금 11:00–20:00",
-    "rest": "토·일 휴무",
-    "menu": [
-      [
-        "닭가슴살샐러드",
-        "8,500"
-      ],
-      [
-        "목살샐러드",
-        "9,500"
-      ],
-      [
-        "훈제오리샐러드",
-        "10,500"
-      ]
-    ],
-    "solo": "샐러드지만 현미밥이 깔려 양이 든든해 남자 직장인 손님도 많은 집. 포장 주문도 가능해 자리에서 먹기 애매한 날에도 OK.",
-    "tag": "포장 가능",
-    "phone": "02-6449-1139",
-    "kakao": "980858085",
-    "memo": "가장 저렴한 메뉴가 8,000원(버섯샐러드)이에요."
-  },
-  {
-    "id": "chakhan",
-    "name": "착한코다리",
-    "cat": "korean",
-    "catLabel": "한식·국밥",
-    "walk": 6,
-    "km": "0.4",
-    "addr": "서울 종로구 새문안로5가길 3-1 1층",
-    "hours": "월–금 10:30–21:00",
-    "rest": "브레이크 15:00–16:00 · 일요일 휴무",
-    "menu": [
-      [
-        "코다리정식",
-        "12,000"
-      ],
-      [
-        "시래기코다리",
-        "13,000"
-      ],
-      [
-        "황태국",
-        "10,000"
-      ]
-    ],
-    "solo": "코다리정식 한 상이 1인 점심으로 딱 맞게 나와요. 반찬 추가는 셀프코너에서 직접.",
-    "tag": "1인 정식",
-    "phone": "02-6013-2239",
-    "kakao": "222782151",
-    "memo": ""
-  },
-  {
-    "id": "maeil",
-    "name": "매일분식",
-    "cat": "myeon",
-    "catLabel": "면·분식",
-    "walk": 7,
-    "km": "0.4",
-    "addr": "서울 종로구 새문안로5가길 5 1층 (당주동)",
-    "hours": "월–금 10:00–21:00",
-    "rest": "토·일·공휴일 휴무",
-    "menu": [
-      [
-        "라면",
-        "5,000"
-      ],
-      [
-        "김밥",
-        "4,000"
-      ],
-      [
-        "라볶이",
-        "6,000"
-      ]
-    ],
-    "solo": "김밥 한 줄에 라면 한 그릇이면 9,000원. 골목 안 작은 가게라 혼자 앉아 빨리 먹고 나오기 좋아요. 고춧가루를 팍 넣은 라면이 간판.",
-    "tag": "가성비 · 빠른 회전",
-    "phone": "02-720-2890",
-    "kakao": "15747790",
-    "memo": "생활의 달인(2025)에 강북 라면 달인으로 소개된 집이에요."
-  },
-  {
-    "id": "pyeongan",
-    "name": "평안도만두집",
-    "cat": "korean",
-    "catLabel": "한식·국밥",
-    "walk": 8,
-    "km": "0.5",
-    "addr": "서울 종로구 새문안로3길 30 대우빌딩 지하1층 (도렴동)",
-    "hours": "매일 11:00–21:00",
-    "rest": "브레이크 15:00–17:00 · 일요일 휴무",
-    "menu": [
-      [
-        "만두국",
-        "14,000"
-      ],
-      [
-        "접시만두",
-        "14,000"
-      ],
-      [
-        "김치말이국수",
-        "10,000"
-      ]
-    ],
-    "solo": "만두 5알이 든 만두국 한 그릇으로 끝나는 점심. 맑은 양지 육수라 국물까지 깔끔하게 비울 수 있어요.",
-    "tag": "노포 · 블루리본",
-    "phone": "02-723-6592",
-    "kakao": "8122006",
-    "memo": "만두전골(2인분 50,000원)은 여럿이 갈 때 메뉴예요."
-  },
-  {
-    "id": "mentan",
-    "name": "멘탄",
-    "cat": "japanese",
-    "catLabel": "일식·덮밥",
-    "walk": 8,
-    "km": "0.5",
-    "addr": "서울 종로구 세종대로23길 21 1층",
-    "hours": "매일 11:00–21:20",
-    "rest": "라스트오더 20:50",
-    "menu": [
-      [
-        "창케시오라멘",
-        "11,000"
-      ],
-      [
-        "창케간장라멘",
-        "11,000"
-      ],
-      [
-        "블랙라멘",
-        "12,000"
-      ]
-    ],
-    "solo": "1인석·바테이블이 있어 혼밥 손님이 자연스러운 가게. 키오스크로 주문하고, 라멘 종류만 짧게 운영해서 나오는 속도도 빠른 편.",
-    "tag": "1인석 · 바테이블",
-    "phone": "070-4277-3369",
-    "kakao": "1146284309",
-    "memo": "차슈밥 1,500원을 곁들이면 든든해요."
-  },
-  {
-    "id": "furato",
-    "name": "후라토식당 광화문본점",
-    "cat": "japanese",
-    "catLabel": "일식·덮밥",
-    "walk": 7,
-    "km": "0.4",
-    "addr": "서울 종로구 새문안로5길 19 로얄빌딩 아케이드 지하1층 63호",
-    "hours": "월–금 11:00–21:30 · 토·일 11:30–22:00",
-    "rest": "브레이크 15:00–17:00",
-    "menu": [
-      [
-        "일본식 오므라이스",
-        "14,000"
-      ],
-      [
-        "야마가타 민치카레",
-        "14,000"
-      ],
-      [
-        "우삼겹덮밥",
-        "14,000"
-      ]
-    ],
-    "solo": "반숙 계란을 가른 오므라이스, 우삼겹덮밥 같은 한 그릇 메뉴가 점심용. 지하 아케이드 매장이라 비 오는 날도 편해요.",
-    "tag": "한 그릇 덮밥",
-    "phone": "02-730-7090",
-    "kakao": "894615357",
-    "memo": "점심엔 대기 후 조기 마감될 수 있다고 매장에서 안내해요."
-  },
-  {
-    "id": "hwamok",
-    "name": "화목순대국 광화문1호점",
-    "cat": "korean",
-    "catLabel": "한식·국밥",
-    "walk": 9,
-    "km": "0.5",
-    "addr": "서울 종로구 새문안로5길 11 1층",
-    "hours": "06:00–24:00 (점심 11:00–14:00)",
-    "rest": "브레이크 14:00–17:00 · 토·일 휴무",
-    "menu": [
-      [
-        "순대국",
-        "11,000"
-      ],
-      [
-        "순대국(특)",
-        "12,000"
-      ],
-      [
-        "내장탕",
-        "11,000"
-      ]
-    ],
-    "solo": "아침 6시부터 여는 순대국집이라 이른 점심도 가능해요. 1인 국밥 회전이 빠르지만 12시 언저리엔 줄이 생겨요.",
-    "tag": "이른 점심 · 혼밥",
-    "phone": "02-723-8313",
-    "kakao": "15431872",
-    "memo": "성시경 '먹을텐데'에 나온 화목순대국의 광화문점이에요."
-  },
-  {
-    "id": "hyeondaeok",
-    "name": "전주현대옥 서울광화문점",
-    "cat": "korean",
-    "catLabel": "한식·국밥",
-    "walk": 9,
-    "km": "0.6",
-    "addr": "서울 종로구 새문안로9길 19-1 1층",
-    "hours": "월–금 07:00–21:00 · 주말 10:00–21:00",
-    "rest": "브레이크 14:30–16:00",
-    "menu": [
-      [
-        "남부시장식 콩나물국밥",
-        "10,000"
-      ],
-      [
-        "전주끓이는식 콩나물국밥",
-        "10,000"
-      ],
-      [
-        "얼큰돼지국밥",
-        "12,000"
-      ]
-    ],
-    "solo": "홀이 넓어 눈치 보지 않고 혼밥하기 좋다는 후기가 많은 집. 밥이 미리 말아져 나오고 회전이 빨라요. 셀프바 이용.",
-    "tag": "넓은 홀 · 셀프바",
-    "phone": "02-6952-4569",
-    "kakao": "1366615295",
-    "memo": "오징어사리 3,500원을 넣으면 더 든든해요."
-  },
-  {
-    "id": "yukdaejang",
-    "name": "육대장 광화문점",
-    "cat": "korean",
-    "catLabel": "한식·국밥",
-    "walk": 9,
-    "km": "0.5",
-    "addr": "서울 종로구 새문안로5길 8-1 1층 (당주동)",
-    "hours": "10:00–23:00 · 주말 10:00–21:30",
-    "rest": "브레이크 15:00–16:30",
-    "menu": [
-      [
-        "옛날전통육개장",
-        "12,000"
-      ],
-      [
-        "차돌육개장",
-        "13,000"
-      ],
-      [
-        "순두부육개장",
-        "11,000"
-      ]
-    ],
-    "solo": "육개장·설렁탕 한 그릇에 밥 말아 먹는 구성이라 1인 점심이 편해요. 1969년 인허가 기록이 남아 있는 노포 자리예요.",
-    "tag": "혼밥 · 육개장",
-    "phone": "02-722-2363",
-    "kakao": "816209027",
-    "memo": ""
-  },
-  {
-    "id": "wellmixx",
-    "name": "웰믹스 광화문점",
-    "cat": "salad",
-    "catLabel": "샐러드·간편",
-    "walk": 9,
-    "km": "0.6",
-    "addr": "서울 종로구 세종대로23길 54 1층 106호",
-    "hours": "평일 08:00–20:30 · 주말 11:00–20:00",
-    "rest": "—",
-    "menu": [
-      [
-        "내 마음대로 믹스볼",
-        "8,900"
-      ],
-      [
-        "에브리데이 믹스볼",
-        "9,900"
-      ],
-      [
-        "단백질 듬뿍 믹스볼",
-        "11,900"
-      ]
-    ],
-    "solo": "샐러드·포케·파스타 베이스에 토핑을 단계별로 골라 한 그릇을 만드는 방식. 창가석이 있어 혼자 먹기 좋고 테이크아웃도 돼요.",
-    "tag": "커스터마이징 · 포장",
-    "phone": "070-8211-3794",
-    "kakao": "1303707835",
-    "memo": "오전 8~10시 주문은 1,000원 할인(매장 안내)."
-  },
-  {
-    "id": "donggyeong",
-    "name": "동경 광화문점",
-    "cat": "japanese",
-    "catLabel": "일식·덮밥",
-    "walk": 9,
-    "km": "0.5",
-    "addr": "서울 종로구 새문안로9길 28 1층",
-    "hours": "월–금 07:00–22:00 · 토·일 10:00–22:00",
-    "rest": "—",
-    "menu": [
-      [
-        "동경우동",
-        "8,000"
-      ],
-      [
-        "새우튀김우동",
-        "11,000"
-      ],
-      [
-        "수제등심돈까스",
-        "12,000"
-      ]
-    ],
-    "solo": "1984년 인허가 기록이 남아 있는 우동 노포. 우동 8,000원, 돈까스 12,000원으로 이 일대에서 가장 부담 없는 일식 한 끼예요. 아침부터 밤까지 영업.",
-    "tag": "노포 · 가성비",
-    "phone": "02-737-7710",
-    "kakao": "663964324",
-    "memo": "모밀 10,500원, 회덮밥 11,000원도 있어요."
-  },
-  {
-    "id": "shimizu",
-    "name": "라멘 시미즈",
-    "cat": "japanese",
-    "catLabel": "일식·덮밥",
-    "walk": 10,
-    "km": "0.6",
-    "addr": "서울 종로구 새문안로3길 12 신문로빌딩 지하1층 37호",
-    "hours": "매일 11:00–20:30",
-    "rest": "라스트오더 20:00",
-    "menu": [
-      [
-        "쇼유라멘",
-        "11,000"
-      ],
-      [
-        "시오라멘",
-        "11,000"
-      ],
-      [
-        "쇼유라멘 스페셜",
-        "15,000"
-      ]
-    ],
-    "solo": "간장·소금 두 가지 라멘에 차슈덮밥 3,500원을 곁들이는 단출한 메뉴 구성. 한 그릇 점심으로 계산이 명확해요.",
-    "tag": "라멘 단품",
-    "phone": "02-736-2022",
-    "kakao": "1022528804",
-    "memo": "신문로빌딩 지하에 있어요."
-  },
-  {
-    "id": "gogabin",
-    "name": "고가빈커리하우스 광화문본점",
-    "cat": "japanese",
-    "catLabel": "일식·덮밥",
-    "walk": 10,
-    "km": "0.6",
-    "addr": "서울 종로구 경희궁2길 7 3층 (내수동)",
-    "hours": "매일 11:30–20:50",
-    "rest": "브레이크 15:20–17:00 · 라스트오더 14:50 / 20:20",
-    "menu": [
-      [
-        "버터치킨커리",
-        "15,800"
-      ],
-      [
-        "오믈렛커리",
-        "15,800"
-      ],
-      [
-        "안심카츠커리",
-        "14,800"
-      ]
-    ],
-    "solo": "매장 안내에 '커리와 밥은 무료 리필, 1인 방문 환영'이 걸려 있고 바테이블도 있어요. 주문 후 7~10분 안에 나오는 편.",
-    "tag": "바테이블 · 리필",
-    "phone": "0507-1466-2273",
-    "kakao": "2075565128",
-    "memo": "플레인 로띠 3,000원을 추가하면 커리와 잘 맞아요."
-  },
-  {
-    "id": "kamon",
-    "name": "까몬 광화문점",
-    "cat": "myeon",
-    "catLabel": "면·분식",
-    "walk": 10,
-    "km": "0.6",
-    "addr": "서울 종로구 새문안로3길 12 1층",
-    "hours": "매일 11:00–21:00",
-    "rest": "평일 브레이크 15:00–17:00 · 라스트오더 20:00",
-    "menu": [
-      [
-        "까몬쌀국수",
-        "13,000"
-      ],
-      [
-        "등뼈쌀국수",
-        "14,000"
-      ],
-      [
-        "반미 샌드위치",
-        "9,500"
-      ]
-    ],
-    "solo": "혼밥 좌석이 따로 있어 1인 식사가 편한 베트남 쌀국수집. 오픈 키친이라 조리 과정이 보이고, 주말엔 브레이크타임이 없어요.",
-    "tag": "혼밥 좌석 · 오픈키친",
-    "phone": "070-4109-6565",
-    "kakao": "1482801701",
-    "memo": "반미 9,500원은 가볍게 먹는 날 선택지."
-  }
+ {
+  "id": "daebong",
+  "name": "대봉칼국수보쌈",
+  "cat": "myeon",
+  "catLabel": "면·분식",
+  "walk": 5,
+  "km": "0.3",
+  "addr": "서울 종로구 사직로8길 42 광화문시대 오피스텔 지하1층 112·113호",
+  "hours": "매일 11:00–21:00",
+  "rest": "브레이크 14:30–16:00",
+  "menu": [
+   [
+    "돼지곰탕칼국수",
+    "9,000"
+   ],
+   [
+    "칼제비",
+    "9,000"
+   ],
+   [
+    "보쌈정식",
+    "13,000"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "2~4인 테이블 · 셀프바",
+  "seatNote": "테이블에서 QR로 주문하는 테이블석 위주예요. 셀프바에 강된장 보리밥이 있어 1인 손님도 부담 없어요.",
+  "badges": [
+   "QR 주문"
+  ],
+  "solo": "칼국수·보쌈정식 모두 1인 주문이 자연스러운 구성이고, 셀프바 보리밥을 무료로 곁들일 수 있어요.",
+  "tag": "QR 주문 · 셀프바",
+  "phone": "0507-1305-0155",
+  "kakao": "900986479",
+  "memo": "돼지곰탕(특) 11,000원, 냉칼국수·비빔칼국수 9,000원도 있어요.",
+  "zone": "near"
+ },
+ {
+  "id": "chorok",
+  "name": "초록초록",
+  "cat": "salad",
+  "catLabel": "샐러드·간편",
+  "walk": 5,
+  "km": "0.3",
+  "addr": "서울 종로구 사직로8길 42 광화문시대 지하1층 B107호",
+  "hours": "월–금 11:00–20:00",
+  "rest": "브레이크 15:00–17:00 · 토·일 휴무 · 12/2~12/13 임시휴무",
+  "menu": [
+   [
+    "닭가슴살샐러드",
+    "8,500"
+   ],
+   [
+    "목살샐러드",
+    "9,500"
+   ],
+   [
+    "훈제오리샐러드",
+    "10,500"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "테이블석 · 포장 비중 높음",
+  "seatNote": "바 자리 없이 테이블석이에요. 포장 주문이 많아 점심에도 자리 경쟁이 덜한 편이고, 지금은 12/2~12/13 임시휴무예요.",
+  "badges": [
+   "포장 가능",
+   "임시휴무"
+  ],
+  "solo": "샐러드지만 현미밥이 깔려 양이 든든해요. 포장도 가능해 자리에서 먹기 애매한 날에도 OK.",
+  "tag": "포장 가능",
+  "phone": "02-6449-1139",
+  "kakao": "980858085",
+  "memo": "가장 저렴한 메뉴가 8,000원(버섯샐러드)이에요.",
+  "zone": "near"
+ },
+ {
+  "id": "chakhan",
+  "name": "착한코다리",
+  "cat": "korean",
+  "catLabel": "한식·국밥",
+  "walk": 6,
+  "km": "0.4",
+  "addr": "서울 종로구 새문안로5가길 3-1 1층",
+  "hours": "월–금 10:30–21:00 · 토 11:00–20:00",
+  "rest": "일요일 휴무",
+  "menu": [
+   [
+    "코다리정식",
+    "12,000"
+   ],
+   [
+    "시래기코다리",
+    "13,000"
+   ],
+   [
+    "황태국",
+    "10,000"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "2~4인 테이블 · 셀프 반찬",
+  "seatNote": "테이블석만 있는 집이에요. 코다리정식이 1인 한 상으로 나오고 반찬은 셀프코너에서 더 담아요.",
+  "badges": [
+   "셀프 반찬"
+  ],
+  "solo": "코다리정식 한 상이 1인 점심으로 딱 맞게 나와요. 반찬 추가는 셀프코너에서 직접.",
+  "tag": "1인 정식",
+  "phone": "02-6013-2239",
+  "kakao": "222782151",
+  "memo": "",
+  "zone": "near"
+ },
+ {
+  "id": "maeil",
+  "name": "매일분식",
+  "cat": "myeon",
+  "catLabel": "면·분식",
+  "walk": 7,
+  "km": "0.4",
+  "addr": "서울 종로구 새문안로5가길 5 1층 (당주동)",
+  "hours": "월–금 07:00–20:00",
+  "rest": "토·일·공휴일 휴무",
+  "menu": [
+   [
+    "라면",
+    "5,000"
+   ],
+   [
+    "김밥",
+    "4,000"
+   ],
+   [
+    "라볶이",
+    "6,000"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "작은 테이블 몇 개 · 빠른 회전",
+  "seatNote": "골목 안 작은 가게라 테이블이 몇 개 없어요. 대신 회전이 빨라 혼자 앉아 먹고 나오기 좋아요.",
+  "badges": [
+   "노포",
+   "이른 아침"
+  ],
+  "solo": "김밥 한 줄에 라면 한 그릇이면 9,000원. 고춧가루를 팍 넣은 라면이 간판이에요.",
+  "tag": "가성비 · 빠른 회전",
+  "phone": "02-720-2890",
+  "kakao": "15747790",
+  "memo": "아침 7시부터 열어 이른 점심에도 좋아요.",
+  "zone": "near"
+ },
+ {
+  "id": "pyeongan",
+  "name": "평안도만두집",
+  "cat": "korean",
+  "catLabel": "한식·국밥",
+  "walk": 8,
+  "km": "0.5",
+  "addr": "서울 종로구 새문안로3길 30 대우복합빌딩 지하1층 104호 (내수동)",
+  "hours": "월–토 11:00–21:00",
+  "rest": "브레이크 없음 · 라스트오더 점심 14:30 / 저녁 20:00 · 일요일 휴무",
+  "menu": [
+   [
+    "만두국",
+    "14,000"
+   ],
+   [
+    "접시만두",
+    "14,000"
+   ],
+   [
+    "김치말이국수",
+    "10,000"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "2~4인 테이블 · 2인분 전골 주의",
+  "seatNote": "지하 넓은 홀의 테이블석이에요. 만두전골은 2인분부터라 혼밥은 만두국·접시만두 쪽이 편해요.",
+  "badges": [
+   "노포",
+   "블루리본"
+  ],
+  "solo": "만두국 한 그릇이 깔끔하고 담백해요. 다만 점심엔 직장인·예약 손님이 몰려 대기가 생겨요.",
+  "tag": "노포 · 블루리본",
+  "phone": "02-723-6592",
+  "kakao": "8122006",
+  "memo": "",
+  "zone": "near"
+ },
+ {
+  "id": "mentan",
+  "name": "멘탄",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 8,
+  "km": "0.5",
+  "addr": "서울 종로구 세종대로23길 21 1층 (당주동)",
+  "hours": "매일 11:00–21:20",
+  "rest": "라스트오더 20:50 · 브레이크 없음",
+  "menu": [
+   [
+    "창케시오라멘",
+    "11,000"
+   ],
+   [
+    "창케간장라멘",
+    "11,000"
+   ],
+   [
+    "블랙라멘",
+    "12,000"
+   ]
+  ],
+  "seat": [
+   "bar"
+  ],
+  "seatLabel": "다찌석 + 테이블석",
+  "seatNote": "바테이블 자리와 테이블석이 함께 있어요. 1인석이 잘 빠져 실제로 바에 혼밥하는 손님이 많아요.",
+  "badges": [
+   "브레이크 없음"
+  ],
+  "solo": "라멘 단품 구성이라 한 그릇 점심으로 계산이 명확해요. 오픈 직후엔 대기가 생기는 집이에요.",
+  "tag": "1인석 · 바테이블",
+  "phone": "070-4277-3369",
+  "kakao": "1146284309",
+  "memo": "",
+  "zone": "near"
+ },
+ {
+  "id": "furato",
+  "name": "후라토식당 광화문본점",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 7,
+  "km": "0.4",
+  "addr": "서울 종로구 새문안로5길 19 로얄빌딩 지하1층 63호 (당주동)",
+  "hours": "월–금 11:00–21:30 · 토·일 11:30–22:00",
+  "rest": "브레이크 15:00–17:00 · 라스트오더 20:30",
+  "menu": [
+   [
+    "규카츠",
+    "19,500"
+   ],
+   [
+    "스테키 정식",
+    "19,500"
+   ],
+   [
+    "반숙 오므라이스",
+    "14,500"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "2·4인 테이블 · 간격 좁음",
+  "seatNote": "테이블석 위주에 테이블 간격이 좁은 편이에요. 화로는 테이블당 하나라 옆자리와 함께 써요.",
+  "badges": [
+   "휴대폰 주문"
+  ],
+  "solo": "한 그릇 덮밥 점심으로 좋고, 캐치테이블 예약이 되니 대기를 줄일 수 있어요.",
+  "tag": "한 그릇 덮밥",
+  "phone": "02-730-7090",
+  "kakao": "894615357",
+  "memo": "",
+  "zone": "near"
+ },
+ {
+  "id": "hwamok",
+  "name": "화목순대국 광화문1호점",
+  "cat": "korean",
+  "catLabel": "한식·국밥",
+  "walk": 9,
+  "km": "0.5",
+  "addr": "서울 종로구 새문안로5길 11 1층 (당주동)",
+  "hours": "평일 24시간 영업",
+  "rest": "브레이크 00:00–06:00·09:30–11:00·14:00–17:00 · 토·일 휴무",
+  "menu": [
+   [
+    "순대국",
+    "11,000"
+   ],
+   [
+    "순대국(특)",
+    "12,000"
+   ],
+   [
+    "내장탕",
+    "11,000"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "2~4인 테이블 · 합석 없음",
+  "seatNote": "혼밥 손님이어도 합석시키지 않는 집이에요. 테이블이 조금 작지만 혼자 온전히 한 자리를 쓸 수 있어요.",
+  "badges": [
+   "합석 없음",
+   "24시간"
+  ],
+  "solo": "1인 국밥 회전이 빠르지만 12시 언저리엔 줄이 생겨요. 아침부터 열어 이른 점심도 가능해요.",
+  "tag": "이른 점심 · 합석 없음",
+  "phone": "02-723-8313",
+  "kakao": "15431872",
+  "memo": "성시경 '먹을텐데'에 나온 화목순대국의 광화문점이에요.",
+  "zone": "near"
+ },
+ {
+  "id": "hyeondaeok",
+  "name": "전주현대옥 서울광화문점",
+  "cat": "korean",
+  "catLabel": "한식·국밥",
+  "walk": 9,
+  "km": "0.5",
+  "addr": "서울 종로구 새문안로9길 19-1 1층 (당주동)",
+  "hours": "월–금 07:00–21:00 · 주말 10:00–21:00",
+  "rest": "라스트오더 20:30",
+  "menu": [
+   [
+    "남부시장식 콩나물국밥",
+    "10,000"
+   ],
+   [
+    "전주끓이는식 콩나물국밥",
+    "10,000"
+   ],
+   [
+    "얼큰돼지국밥",
+    "12,000"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "1인석 구성 잘 됨 · 셀프바",
+  "seatNote": "매장 안 1인석 구성이 잘 돼 있고, 셀프존에서 밥과 반찬을 보충해요.",
+  "badges": [
+   "셀프바",
+   "이른 아침"
+  ],
+  "solo": "토렴식 콩나물국밥 한 그릇이 10,000원. 수란과 김이 함께 나와요.",
+  "tag": "넓은 홀 · 셀프바",
+  "phone": "02-6952-4569",
+  "kakao": "1366615295",
+  "memo": "",
+  "zone": "near"
+ },
+ {
+  "id": "yukdaejang",
+  "name": "육대장 광화문점",
+  "cat": "korean",
+  "catLabel": "한식·국밥",
+  "walk": 9,
+  "km": "0.5",
+  "addr": "서울 종로구 새문안로5길 8-1 1층 (당주동)",
+  "hours": "월–금 10:00–02:00 · 주말 10:00–22:00",
+  "rest": "브레이크 15:00–16:30",
+  "menu": [
+   [
+    "옛날전통육개장",
+    "12,000"
+   ],
+   [
+    "차돌육개장",
+    "13,000"
+   ],
+   [
+    "순두부육개장",
+    "11,000"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "2~4인 테이블",
+  "seatNote": "테이블석 위주지만 혼밥 손님이 많아 어색하지 않아요. 테이블오더가 없어 직원에게 주문해요.",
+  "badges": [
+   "늦게까지"
+  ],
+  "solo": "육개장 한 그릇에 고기가 듬뿍 들어 든든해요. 밥 양이 넉넉한 편이에요.",
+  "tag": "혼밥 · 육개장",
+  "phone": "02-722-2363",
+  "kakao": "816209027",
+  "memo": "",
+  "zone": "near"
+ },
+ {
+  "id": "wellmixx",
+  "name": "웰믹스 광화문점",
+  "cat": "salad",
+  "catLabel": "샐러드·간편",
+  "walk": 9,
+  "km": "0.5",
+  "addr": "서울 종로구 세종대로23길 54 세종빌딩 1층 106호 (당주동)",
+  "hours": "평일 08:00–20:30 · 주말 11:00–20:00",
+  "rest": "라스트오더 마감 30분 전",
+  "menu": [
+   [
+    "내 마음대로 믹스볼",
+    "8,900"
+   ],
+   [
+    "에브리데이 믹스볼",
+    "9,900"
+   ],
+   [
+    "단백질 듬뿍 믹스볼",
+    "11,900"
+   ]
+  ],
+  "seat": [
+   "bar",
+   "table"
+  ],
+  "seatLabel": "바테이블 + 테이블석",
+  "seatNote": "바테이블 자리가 있어 혼자 앉기 좋아요. 재료를 골라 담는 커스텀 방식이라 줄이 짧아요.",
+  "badges": [
+   "커스터마이징",
+   "포장"
+  ],
+  "solo": "내가 고른 재료로 한 그릇. 오픈형 주방이라 조리 과정도 보여요.",
+  "tag": "커스터마이징 · 포장",
+  "phone": "070-8211-3794",
+  "kakao": "1303707835",
+  "memo": "",
+  "zone": "near"
+ },
+ {
+  "id": "donggyeong",
+  "name": "동경 광화문점",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 9,
+  "km": "0.5",
+  "addr": "서울 종로구 새문안로9길 28 1층 (도렴동)",
+  "hours": "월–금 07:00–22:00 · 토·일 10:00–22:00",
+  "rest": "브레이크 없음",
+  "menu": [
+   [
+    "동경우동",
+    "8,000"
+   ],
+   [
+    "새우튀김우동",
+    "11,000"
+   ],
+   [
+    "수제등심돈까스",
+    "12,000"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "1·2층 테이블석",
+  "seatNote": "1·2층으로 넓은 테이블석이에요. 회전이 빨라 점심 혼밥에 무난해요.",
+  "badges": [
+   "이른 아침",
+   "브레이크 없음"
+  ],
+  "solo": "우동 단품이 8,000원부터. 애매한 시간에도 열어 둬요.",
+  "tag": "노포 · 가성비",
+  "phone": "02-737-7710",
+  "kakao": "663964324",
+  "memo": "",
+  "zone": "near"
+ },
+ {
+  "id": "shimizu",
+  "name": "라멘 시미즈",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 10,
+  "km": "0.6",
+  "addr": "서울 종로구 새문안로3길 12 신문로빌딩 지하1층 37호 (신문로1가)",
+  "hours": "매일 11:00–20:30",
+  "rest": "라스트오더 20:00",
+  "menu": [
+   [
+    "쇼유라멘",
+    "11,000"
+   ],
+   [
+    "시오라멘",
+    "11,000"
+   ],
+   [
+    "쇼유라멘 스페셜",
+    "15,000"
+   ]
+  ],
+  "seat": [
+   "bar"
+  ],
+  "seatLabel": "전석 바테이블(다찌)",
+  "seatNote": "자리가 전부 바테이블이라 일행이 와도 옆으로 앉아요. 그래서 혼밥이 가장 자연스러워요.",
+  "badges": [
+   "키오스크",
+   "전석 바"
+  ],
+  "solo": "간장·소금 두 가지 라멘뿐이라 고민이 없어요. 키오스크로 먼저 주문하고 밖에서 기다려요.",
+  "tag": "전석 바 · 키오스크",
+  "phone": "02-736-2022",
+  "kakao": "1022528804",
+  "memo": "차슈덮밥 3,500원을 곁들일 수 있어요.",
+  "zone": "near"
+ },
+ {
+  "id": "gogabin",
+  "name": "고가빈커리하우스 광화문본점",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 10,
+  "km": "0.6",
+  "addr": "서울 종로구 경희궁2길 7 3층 (내수동)",
+  "hours": "매일 11:30–20:50",
+  "rest": "브레이크 15:20–17:00 · 라스트오더 14:50 / 20:20",
+  "menu": [
+   [
+    "버터치킨커리",
+    "15,800"
+   ],
+   [
+    "오믈렛커리",
+    "15,800"
+   ],
+   [
+    "안심카츠커리",
+    "14,800"
+   ]
+  ],
+  "seat": [
+   "bar",
+   "table"
+  ],
+  "seatLabel": "바테이블 + 테이블석",
+  "seatNote": "바테이블 자리가 있어 혼자 앉기 좋아요. 커리와 밥은 무료 리필이에요.",
+  "badges": [
+   "리필",
+   "3층"
+  ],
+  "solo": "매장 안내에 '1인 방문 환영'이 걸려 있어요. 주문 후 7~10분 안에 나와요.",
+  "tag": "바테이블 · 리필",
+  "phone": "02-722-2224",
+  "kakao": "2075565128",
+  "memo": "플레인 로띠 3,000원을 추가하면 커리와 잘 맞아요.",
+  "zone": "near"
+ },
+ {
+  "id": "kamon",
+  "name": "까몬 광화문점",
+  "cat": "myeon",
+  "catLabel": "면·분식",
+  "walk": 10,
+  "km": "0.6",
+  "addr": "서울 종로구 새문안로3길 12 신문로빌딩 1층 (신문로1가)",
+  "hours": "매일 11:00–21:00",
+  "rest": "평일 브레이크 15:00–17:00 · 라스트오더 20:00",
+  "menu": [
+   [
+    "까몬쌀국수",
+    "13,000"
+   ],
+   [
+    "등뼈쌀국수",
+    "14,000"
+   ],
+   [
+    "반미 샌드위치",
+    "9,500"
+   ]
+  ],
+  "seat": [
+   "bar",
+   "table"
+  ],
+  "seatLabel": "일자 혼밥석(바) + 테이블",
+  "seatNote": "한쪽에 일자로 된 혼밥석(바테이블)이 따로 있어요. 테이블 수가 많아 웨이팅이 짧은 편이에요.",
+  "badges": [
+   "태블릿 주문",
+   "셀프바"
+  ],
+  "solo": "테이블 태블릿으로 주문·결제까지 되고, 고수 추가는 무료예요.",
+  "tag": "혼밥석 · 태블릿",
+  "phone": "070-4109-6565",
+  "kakao": "1482801701",
+  "memo": "반미 9,500원은 가볍게 먹는 날 선택지.",
+  "zone": "near"
+ },
+ {
+  "id": "goko",
+  "name": "고코 본점",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 10,
+  "km": "0.6",
+  "addr": "서울 종로구 사직로8길 34 경희궁의아침3단지 1층 144호 (내수동)",
+  "hours": "화–일 10:00–15:00",
+  "rest": "월요일 휴무 · 재료 소진 시 14:30 전 조기마감",
+  "menu": [
+   [
+    "여수지리멸치 오니기리",
+    "4,800"
+   ],
+   [
+    "소고기 트러플 오니기리",
+    "5,200"
+   ],
+   [
+    "참치마요 오니기리",
+    "4,500"
+   ]
+  ],
+  "seat": [
+   "bar"
+  ],
+  "seatLabel": "바 자리 9~10석뿐",
+  "seatNote": "9~10명이 앉는 바 자리만 있는 아담한 가게예요. 앉으면 따뜻한 물수건과 콩나물국을 먼저 줘요.",
+  "badges": [
+   "전석 바",
+   "생활의 달인"
+  ],
+  "solo": "주문 즉시 만들어 주는 오니기리와 가라아게 조합. 혼밥 최적화된 조용한 바 자리예요.",
+  "tag": "전석 바 · 오니기리",
+  "phone": "0503-7151-9750",
+  "kakao": "1096038716",
+  "memo": "오니기리 4,500~6,200원, 가라아게는 2개부터 주문돼요.",
+  "zone": "near"
+ },
+ {
+  "id": "kandasoba",
+  "name": "칸다소바 경복궁점",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 9,
+  "km": "0.5",
+  "addr": "서울 종로구 자하문로7길 5 1층 (체부동)",
+  "hours": "매일 11:30–21:30",
+  "rest": "브레이크 15:30–17:00 · 라스트오더 21:00",
+  "menu": [
+   [
+    "마제소바",
+    "12,000"
+   ],
+   [
+    "이에케(돈코츠)라멘",
+    "12,000"
+   ],
+   [
+    "껍데기 아부라소바",
+    "14,500"
+   ]
+  ],
+  "seat": [
+   "bar"
+  ],
+  "seatLabel": "전 좌석 다찌 · 자리 사이 칸막이",
+  "seatNote": "주방을 둘러싼 ㄷ자 바 자리뿐이에요. 자리 사이에 칸막이가 있고, 벽 쪽 옷걸이·바구니에 짐을 둬요.",
+  "badges": [
+   "칸막이",
+   "전석 다찌",
+   "키오스크"
+  ],
+  "solo": "입구 키오스크에서 먼저 주문·결제하고 번호로 안내받아요. 면을 다 먹으면 서비스 밥을 비벼 줘요.",
+  "tag": "칸막이 · 전석 다찌",
+  "phone": "0507-1372-1662",
+  "kakao": "92217418",
+  "memo": "오픈런 아니면 20분 안팎 대기가 생기는 집이에요.",
+  "zone": "near"
+ },
+ {
+  "id": "geobugi",
+  "name": "거북이의꿈 서촌점",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 10,
+  "km": "0.6",
+  "addr": "서울 종로구 자하문로 31-6 1층 (통인동)",
+  "hours": "화–일 11:30–21:00",
+  "rest": "브레이크 15:30–17:00 · 라스트오더 20:30 · 월요일 휴무",
+  "menu": [
+   [
+    "카라이 미소 마제소바",
+    "11,000"
+   ],
+   [
+    "마라마제소바",
+    "12,500"
+   ],
+   [
+    "카이센마제소바",
+    "16,000"
+   ]
+  ],
+  "seat": [
+   "bar"
+  ],
+  "seatLabel": "바테이블 위주",
+  "seatNote": "테이블 없이 바테이블로만 된 일본 로컬 라멘집 구조예요. 자리마다 조미료와 앞접시가 세팅돼 있어요.",
+  "badges": [
+   "전석 바",
+   "키오스크"
+  ],
+  "solo": "바깥 키오스크에서 주문하고 들어가요. 남은 소스에 밥을 비벼 주는 게 인기예요.",
+  "tag": "바테이블 · 혼밥",
+  "phone": "0507-1347-2633",
+  "kakao": "149605335",
+  "memo": "머리끈이 준비돼 있을 만큼 혼밥 손님 배려가 있어요.",
+  "zone": "near"
+ },
+ {
+  "id": "obong",
+  "name": "오봉카츠",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 10,
+  "km": "0.6",
+  "addr": "서울 종로구 자하문로5길 24-1 1층 (체부동)",
+  "hours": "매일 11:00–20:30",
+  "rest": "브레이크 15:00–17:00(주말 없음) · 라스트오더 20:00",
+  "menu": [
+   [
+    "로스카츠 정식",
+    "13,500"
+   ],
+   [
+    "히레카츠 정식",
+    "14,500"
+   ],
+   [
+    "모듬카츠 정식",
+    "15,500"
+   ]
+  ],
+  "seat": [
+   "bar",
+   "table"
+  ],
+  "seatLabel": "다찌석 + 2인 테이블(총 10석)",
+  "seatNote": "한옥을 고친 아담한 매장에 다찌석과 2인 테이블을 합쳐 10석 남짓이에요. 채광이 좋아 답답하지 않아요.",
+  "badges": [
+   "한옥",
+   "키오스크"
+  ],
+  "solo": "입구 키오스크에서 선결제하고 자리에 앉아요. 혼밥 손님이 많아 부담이 없어요.",
+  "tag": "다찌석 · 한옥",
+  "phone": "0507-1394-9320",
+  "kakao": "645844877",
+  "memo": "청귤소바 5,500원을 곁들이면 느끼함이 잡혀요.",
+  "zone": "near"
+ },
+ {
+  "id": "myeongnan",
+  "name": "명란식당",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 10,
+  "km": "0.6",
+  "addr": "서울 종로구 자하문로5길 22 1층 (체부동)",
+  "hours": "수–일 11:30–15:00",
+  "rest": "라스트오더 14:20 · 월·화 휴무",
+  "menu": [
+   [
+    "명란 오차즈케",
+    "14,000"
+   ],
+   [
+    "아보카도명란밥",
+    "14,000"
+   ],
+   [
+    "명란밥",
+    "11,000"
+   ]
+  ],
+  "seat": [
+   "bar",
+   "table"
+  ],
+  "seatLabel": "3인 바 테이블 + 큰 테이블(합석)",
+  "seatNote": "가운데 큰 테이블과 뒤쪽 3인 바 테이블이 전부예요. 여러 팀이 한 테이블에 앉는 구조라 혼자면 자리가 금방 나요.",
+  "badges": [
+   "합석",
+   "짧은 영업"
+  ],
+  "solo": "명란만 쓰는 단출한 메뉴라 주문 즉시 나와요. 15시에 닫아 오픈런이 편해요.",
+  "tag": "명란 오차즈케 · 혼밥",
+  "phone": "0502-1902-2005",
+  "kakao": "1730720691",
+  "memo": "매장이 12석 남짓이라 점심엔 대기가 생겨요.",
+  "zone": "near"
+ },
+ {
+  "id": "ilpumdang",
+  "name": "일품당 광화문점",
+  "cat": "korean",
+  "catLabel": "한식·국밥",
+  "walk": 8,
+  "km": "0.5",
+  "addr": "서울 종로구 세종대로23길 25 2층 (당주동)",
+  "hours": "매일 11:30–22:00",
+  "rest": "브레이크 15:00–17:00 · 2층부터 룸",
+  "menu": [
+   [
+    "일품샤브샤브",
+    "33,000"
+   ],
+   [
+    "일품스끼야끼",
+    "39,000"
+   ],
+   [
+    "해물샤브샤브",
+    "47,000"
+   ]
+  ],
+  "seat": [
+   "pot"
+  ],
+  "seatLabel": "1인 1인덕션 · 1인 냄비",
+  "seatNote": "자리마다 개인 인덕션과 냄비가 따로 나와요. 1인분씩 주문하는 구조라 혼자서도 눈치 없이 끓여 먹어요.",
+  "badges": [
+   "1인 인덕션",
+   "개별 냄비"
+  ],
+  "solo": "국물이 끓는 동안 내 속도로 먹을 수 있는 게 장점. 다만 1인 33,000원이라 점심으론 특별한 날용이에요.",
+  "tag": "1인 인덕션",
+  "phone": "02-733-4949",
+  "kakao": "8051186",
+  "memo": "마무리 볶음밥과 녹차 아이스크림까지 나와요.",
+  "zone": "near"
+ },
+ {
+  "id": "baeksojeong",
+  "name": "백소정 광화문점",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 5,
+  "km": "0.3",
+  "addr": "서울 종로구 사직로8길 42 광화문시대 1층 105·106호 (내수동)",
+  "hours": "매일 10:30–20:30",
+  "rest": "라스트오더 19:30",
+  "menu": [
+   [
+    "등심카츠",
+    "11,500"
+   ],
+   [
+    "마제소바",
+    "10,900"
+   ],
+   [
+    "스페셜가츠동",
+    "13,900"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "2·4인 테이블 · 좁은 편",
+  "seatNote": "2인·4인 테이블 위주에 매장이 좁아 테이블이 다닥다닥 붙어 있어요. 태블릿 주문에 반찬은 셀프예요.",
+  "badges": [
+   "태블릿 주문",
+   "셀프 반찬"
+  ],
+  "solo": "돈카츠·마제소바·우동이 한 메뉴판에 있어 취향대로 골라요. 11,000원대라 가볍게 들르기 좋아요.",
+  "tag": "돈카츠 · 가성비",
+  "phone": "02-737-3500",
+  "kakao": "429384610",
+  "memo": "거의 모든 메뉴에 튀긴 떡 두 개가 따라와요.",
+  "zone": "near"
+ },
+ {
+  "id": "donggam",
+  "name": "동감",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 8,
+  "km": "0.5",
+  "addr": "서울 종로구 사직로8길 24 경희궁의아침2단지 1층 101·115호 (내수동)",
+  "hours": "월–금 11:30–24:00 · 토 11:30–22:00",
+  "rest": "브레이크 14:30–17:30 · 점심 라스트오더 14:00 · 일요일 휴무",
+  "menu": [
+   [
+    "일본가정식백반",
+    "17,000"
+   ],
+   [
+    "모둠초밥 A",
+    "18,000"
+   ],
+   [
+    "우동·소바",
+    "10,000"
+   ]
+  ],
+  "seat": [
+   "bar",
+   "table"
+  ],
+  "seatLabel": "안쪽 바 좌석 + 테이블석",
+  "seatNote": "안쪽에 바 좌석이 따로 있고 테이블도 넉넉해요. 자리가 없으면 바 자리로 안내받기도 해요.",
+  "badges": [
+   "테라스",
+   "예약 가능"
+  ],
+  "solo": "점심엔 매주 바뀌는 일본 가정식 백반 한 가지만 나와요. 밥과 면이 같이 나와 양이 많아요.",
+  "tag": "일본 가정식 · 바 좌석",
+  "phone": "02-733-1644",
+  "kakao": "1125196360",
+  "memo": "백반은 점심에만 주문돼요.",
+  "zone": "near"
+ },
+ {
+  "id": "daejanggeum",
+  "name": "대장금",
+  "cat": "korean",
+  "catLabel": "한식·국밥",
+  "walk": 5,
+  "km": "0.3",
+  "addr": "서울 종로구 사직로8길 42 광화문시대 지하1층 (내수동)",
+  "hours": "월–토 11:00–20:00",
+  "rest": "브레이크 15:00–17:00 · 일요일 휴무",
+  "menu": [
+   [
+    "황태미역국",
+    "12,000"
+   ],
+   [
+    "황태해장국",
+    "11,000"
+   ],
+   [
+    "차돌김치찌개",
+    "12,000"
+   ]
+  ],
+  "seat": [
+   "table"
+  ],
+  "seatLabel": "2~4인 테이블 · 셀프바",
+  "seatNote": "테이블석에 셀프바로 반찬을 더 담아요. 아담한 매장이라 혼자 앉아 국 한 그릇 먹기 좋아요.",
+  "badges": [
+   "셀프바"
+  ],
+  "solo": "황태 국물이 진해 해장·점심 둘 다 좋아요. 고봉밥에 반찬이 정갈해요.",
+  "tag": "황태해장국",
+  "phone": "02-733-0345",
+  "kakao": "15722296",
+  "memo": "같은 건물에 분점이 하나 더 있어요.",
+  "zone": "near"
+ },
+ {
+  "id": "gongsyabeu",
+  "name": "공샤브",
+  "cat": "korean",
+  "catLabel": "한식·국밥",
+  "walk": 16,
+  "km": "1.0",
+  "addr": "서울 종로구 종로 19 르메이에르종로타운 지하1층 (종로1가)",
+  "hours": "월–금 11:00–20:00",
+  "rest": "브레이크 15:00–17:00 · 라스트오더 14:30 / 19:00 · 토·일 휴무",
+  "menu": [
+   [
+    "소고기 샤브샤브 세트",
+    "10,900"
+   ],
+   [
+    "소고기 추가(100g)",
+    "6,000"
+   ],
+   [
+    "칼국수 세트 추가",
+    "3,000"
+   ]
+  ],
+  "seat": [
+   "pot"
+  ],
+  "seatLabel": "바 테이블 위주 · 자리마다 1인 인덕션",
+  "seatNote": "회전 초밥집처럼 생긴 긴 바 테이블에 자리마다 개인 인덕션과 냄비가 하나씩 있어요. 2~4인석도 있어요.",
+  "badges": [
+   "1인 인덕션",
+   "키오스크"
+  ],
+  "solo": "입구 키오스크에서 결제하고 자리를 안내받아요. 혼자 끓여 먹는 1인 샤브로 유명한 집이에요.",
+  "tag": "1인 샤브 · 인덕션",
+  "phone": "0502-5551-9615",
+  "kakao": "153004186",
+  "memo": "르메이에르 지하1층 구석이라 찾아가는 길이 헷갈릴 수 있어요.",
+  "zone": "far"
+ },
+ {
+  "id": "onsen",
+  "name": "온센 SFC광화문점",
+  "cat": "japanese",
+  "catLabel": "일식·덮밥",
+  "walk": 20,
+  "km": "1.2",
+  "addr": "서울 중구 세종대로 136 서울파이낸스센터 지하2층 214호 (무교동)",
+  "hours": "매일 11:00–21:00",
+  "rest": "브레이크 15:00–17:30 · 라스트오더 20:00",
+  "menu": [
+   [
+    "온센텐동",
+    "10,900"
+   ],
+   [
+    "에비텐동",
+    "12,900"
+   ],
+   [
+    "텐동+우동 세트",
+    "15,000"
+   ]
+  ],
+  "seat": [
+   "bar",
+   "table"
+  ],
+  "seatLabel": "혼밥용 1인 테이블 + 바테이블",
+  "seatNote": "혼자 먹기 좋은 1인 테이블이 따로 준비돼 있고 오픈 키친 바 자리도 있어요. 2·4인 테이블도 함께 있어요.",
+  "badges": [
+   "1인 테이블",
+   "키오스크"
+  ],
+  "solo": "키오스크로 주문하고 1인 1메뉴. 슬로푸드라 나오는 데 20분쯤 걸려요.",
+  "tag": "1인 테이블 · 텐동",
+  "phone": "02-318-1815",
+  "kakao": "1596142620",
+  "memo": "SFC 지하2층 몰 안이라 점심엔 사람이 많아요.",
+  "zone": "far"
+ },
+ {
+  "id": "gukbap",
+  "name": "광화문국밥 본점",
+  "cat": "korean",
+  "catLabel": "한식·국밥",
+  "walk": 17,
+  "km": "1.0",
+  "addr": "서울 중구 세종대로21길 53 1층 (정동)",
+  "hours": "월–금 11:00–21:40 · 토 12:00–21:00",
+  "rest": "브레이크 14:30–17:00 · 라스트오더 14:00 / 21:00 · 일요일 휴무",
+  "menu": [
+   [
+    "돼지국밥",
+    "12,000"
+   ],
+   [
+    "돼지국밥(특)",
+    "15,000"
+   ],
+   [
+    "평양냉면",
+    "15,000"
+   ]
+  ],
+  "seat": [
+   "bar"
+  ],
+  "seatLabel": "혼밥러 전용 바 테이블",
+  "seatNote": "매장에 혼밥러를 위한 바 테이블 좌석이 별도로 있어요. 단체석과는 따로 운영돼요.",
+  "badges": [
+   "혼밥존",
+   "미쉐린"
+  ],
+  "solo": "맑은 돼지곰탕 한 그릇. 1인 1메뉴지만 밥 양이 적다는 후기가 있어요.",
+  "tag": "혼밥존 · 돼지국밥",
+  "phone": "02-738-5688",
+  "kakao": "2067124772",
+  "memo": "미쉐린 가이드에 오른 집이라 점심 대기가 있어요.",
+  "zone": "far"
+ },
+ {
+  "id": "chunri",
+  "name": "춘리마라탕 신문로점",
+  "cat": "myeon",
+  "catLabel": "면·분식",
+  "walk": 15,
+  "km": "0.9",
+  "addr": "서울 종로구 새문안로 92 오피시아빌딩 지하1층 15~16호 (신문로1가)",
+  "hours": "월–토 11:00–20:30",
+  "rest": "브레이크 없음 · 일요일 휴무",
+  "menu": [
+   [
+    "마라탕(100g)",
+    "1,900"
+   ],
+   [
+    "마라샹궈(100g)",
+    "3,300"
+   ],
+   [
+    "꿔바로우(소)",
+    "9,900"
+   ]
+  ],
+  "seat": [
+   "bar",
+   "table"
+  ],
+  "seatLabel": "1인석 테이블 5개 + 바 좌석",
+  "seatNote": "혼밥용 1인석 테이블이 다섯 개 있고 바 좌석도 마련돼 있어요. 4인 테이블 9개와 함께 운영해요.",
+  "badges": [
+   "1인석",
+   "키오스크",
+   "무게 계산"
+  ],
+  "solo": "재료를 직접 담아 무게로 계산하고 키오스크로 결제해요. 8~9천원대 한 그릇도 나와요.",
+  "tag": "1인석 · 마라탕",
+  "phone": "02-720-6638",
+  "kakao": "1691031270",
+  "memo": "광화문 오피시아 지하1층 식당가 안에 있어요.",
+  "zone": "far"
+ }
 ];
 
   var grid = document.getElementById("grid");
-  var cards = Array.prototype.slice.call(grid.querySelectorAll(".lunch-card"));
+  var gridFar = document.getElementById("gridFar");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".lunch-card"));
   var q = document.getElementById("q");
   var catSeg = document.getElementById("catSeg");
   var walkSeg = document.getElementById("walkSeg");
+  var seatSeg = document.getElementById("seatSeg");
   var resultCount = document.getElementById("resultCount");
   var empty = document.getElementById("empty");
   var banner = document.getElementById("pickBanner");
   var pickName = document.getElementById("pickName");
   var pickDetail = document.getElementById("pickDetail");
   var pickLink = document.getElementById("pickLink");
+  var farSection = document.getElementById("farSection");
 
-  var state = { cat: "all", walk: "all", q: "" };
+  var state = { cat: "all", walk: "all", seat: "all", q: "" };
 
   function norm(s) { return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
 
   function matches(card) {
     if (state.cat !== "all" && card.getAttribute("data-cat") !== state.cat) return false;
     if (state.walk !== "all" && Number(card.getAttribute("data-walk")) > Number(state.walk)) return false;
+    if (state.seat !== "all") {
+      var seats = (card.getAttribute("data-seat") || "").split(" ");
+      if (seats.indexOf(state.seat) === -1) return false;
+    }
     if (state.q) {
       var hay = norm(card.getAttribute("data-search"));
       var terms = norm(state.q).split(" ").filter(Boolean);
@@ -1502,6 +2606,11 @@
       banner.classList.remove("show");
       cards.forEach(function (c) { c.classList.remove("is-pick"); });
     }
+    if (farSection) {
+      var farShown = Array.prototype.slice.call(gridFar.querySelectorAll(".lunch-card"))
+        .some(function (c) { return !c.classList.contains("is-hidden"); });
+      farSection.style.display = farShown ? "" : "none";
+    }
     var picked = document.querySelector(".lunch-card.is-pick");
     if (picked && picked.classList.contains("is-hidden")) {
       picked.classList.remove("is-pick");
@@ -1523,6 +2632,7 @@
 
   bindSeg(catSeg, "cat");
   bindSeg(walkSeg, "walk");
+  bindSeg(seatSeg, "seat");
 
   var timer = null;
   q.addEventListener("input", function () {
@@ -1542,7 +2652,7 @@
     var item = DATA.filter(function (d) { return d.name === chosen.getAttribute("data-name"); })[0];
     if (item) {
       pickName.textContent = item.name;
-      pickDetail.textContent = "도보 " + item.walk + "분 · " + item.menu[0][0] + " " + item.menu[0][1] + "원 · " + item.catLabel;
+      pickDetail.textContent = "도보 " + item.walk + "분 · " + item.seatLabel + " · " + item.menu[0][0] + " " + item.menu[0][1] + "원";
       pickLink.href = "https://place.map.kakao.com/" + item.kakao;
     }
     banner.classList.add("show");
@@ -1550,7 +2660,7 @@
     var narrow = window.matchMedia && window.matchMedia("(max-width:1100px)").matches;
     var target = narrow ? banner : chosen;
     if (target.scrollIntoView) {
-      target.scrollIntoView({ behavior: "smooth", block: narrow ? "center" : "center" });
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
 
@@ -1568,19 +2678,6 @@
   window.addEventListener("resize", syncBannerOffset);
 
   document.getElementById("diceBtn").addEventListener("click", pick);
-
-  /* stats */
-  var near = cards.filter(function (c) { return Number(c.getAttribute("data-walk")) <= 5; }).length;
-  var cheap = DATA.filter(function (d) {
-    return d.menu.some(function (m) { return Number(m[1].replace(/,/g, "")) <= 10000; });
-  }).length;
-  var weekend = DATA.filter(function (d) { return d.rest.indexOf("휴무") !== -1; }).length;
-  document.getElementById("totalCount").textContent = DATA.length;
-  document.getElementById("nearCount").textContent = near;
-  document.getElementById("statAll").textContent = DATA.length;
-  document.getElementById("statNear").textContent = near;
-  document.getElementById("statCheap").textContent = cheap;
-  document.getElementById("statWeekend").textContent = weekend;
 
   /* theme */
   var themeBtn = document.getElementById("themeBtn");
