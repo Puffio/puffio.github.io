@@ -460,6 +460,16 @@
   .seat-note{margin:10px 0 0;font-size:12px;color:var(--muted)}
   .section + .section{margin-top:34px}
   .section-head .badge-note{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--upcoming);background:var(--upcoming-bg);border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:middle}
+
+  .pill.seat-bar{background:var(--open-bg);color:var(--open);border-color:transparent}
+  .pill.seat-bar i{display:none}
+  .pill.seat-pot{background:var(--upcoming-bg);color:var(--upcoming);border-color:transparent}
+  .pill.seat-pot i{display:none}
+  .pill.seat-table{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+  .pill.seat-table i{display:none}
+  .seat-note{margin:10px 0 0;font-size:12px;color:var(--muted)}
+  .section + .section{margin-top:34px}
+  .section-head .badge-note{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--upcoming);background:var(--upcoming-bg);border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -531,7 +541,7 @@
     <div class="control-inner">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="식당·메뉴·좌석으로 찾기 (예: 마제소바, 칸막이, 9,000원)" autocomplete="off" aria-label="식당이나 메뉴, 좌석으로 검색">
+        <input id="q" type="search" placeholder="식당·메뉴·좌석으로 검색 (예: 마제소바, 칸막이)" autocomplete="off" aria-label="식당이나 메뉴, 좌석으로 검색">
       </div>
       <div class="seg" role="group" aria-label="좌석 유형 필터" id="seatSeg">
         <button type="button" data-seat="all" aria-pressed="true">좌석 전체</button>
@@ -828,10 +838,10 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EB%A9%98%ED%83%84" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="korean" data-walk="8" data-seat="pot" data-name="일품당 광화문점" data-search="일품당 광화문점 한식·국밥 서울 종로구 세종대로23길 25 2층 (당주동) 1인 인덕션 1인 1인덕션 · 1인 냄비 국물이 끓는 동안 내 속도로 먹을 수 있는 게 장점. 다만 1인 33,000원이라 점심으론 특별한 날용이에요. 마무리 볶음밥과 녹차 아이스크림까지 나와요. 1인 인덕션 일품샤브샤브 일품스끼야끼 해물샤브샤브">
+      <article class="card lunch-card" data-cat="korean" data-walk="8" data-seat="pot" data-name="일품당 광화문점" data-search="일품당 광화문점 한식·샤브 서울 종로구 세종대로23길 25 2층 (당주동) 1인 인덕션 1인 1인덕션 · 1인 냄비 국물이 끓는 동안 내 속도로 먹을 수 있는 게 장점. 다만 1인 33,000원이라 점심으론 특별한 날용이에요. 마무리 볶음밥과 녹차 아이스크림까지 나와요. 1인 인덕션 일품샤브샤브 일품스끼야끼 해물샤브샤브">
         <div class="card-top">
           <div class="badges">
-            <span class="pill cat-korean">한식·국밥</span>
+            <span class="pill cat-korean">한식·샤브</span>
             <span class="pill seat-pot">1인 인덕션</span>
             <span class="pill plat">개별 냄비</span><span class="pill plat">마무리 볶음밥</span>
           </div>
@@ -1300,10 +1310,10 @@
           <a class="go secondary" href="https://map.naver.com/p/search/%EC%B6%98%EB%A6%AC%EB%A7%88%EB%9D%BC%ED%83%95%20%EC%8B%A0%EB%AC%B8%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener">네이버지도</a>
         </div>
       </article>
-      <article class="card lunch-card" data-cat="korean" data-walk="16" data-seat="pot" data-name="공샤브" data-search="공샤브 한식·국밥 서울 종로구 종로 19 르메이에르종로타운 지하1층 (종로1가) 1인 샤브 · 인덕션 바 테이블 위주 · 자리마다 1인 인덕션 입구 키오스크에서 결제하고 자리를 안내받아요. 혼자 끓여 먹는 1인 샤브로 유명한 집이에요. 르메이에르 지하1층 구석이라 찾아가는 길이 헷갈릴 수 있어요. 1인 인덕션 소고기 샤브샤브 세트 소고기 추가(100g) 칼국수 세트 추가">
+      <article class="card lunch-card" data-cat="korean" data-walk="16" data-seat="pot" data-name="공샤브" data-search="공샤브 한식·샤브 서울 종로구 종로 19 르메이에르종로타운 지하1층 (종로1가) 1인 샤브 · 인덕션 바 테이블 위주 · 자리마다 1인 인덕션 입구 키오스크에서 결제하고 자리를 안내받아요. 혼자 끓여 먹는 1인 샤브로 유명한 집이에요. 르메이에르 지하1층 구석이라 찾아가는 길이 헷갈릴 수 있어요. 1인 인덕션 소고기 샤브샤브 세트 소고기 추가(100g) 칼국수 세트 추가">
         <div class="card-top">
           <div class="badges">
-            <span class="pill cat-korean">한식·국밥</span>
+            <span class="pill cat-korean">한식·샤브</span>
             <span class="pill seat-pot">1인 인덕션</span>
             <span class="pill plat">키오스크</span><span class="pill plat">회전 레일</span>
           </div>
@@ -2242,7 +2252,7 @@
   "id": "ilpumdang",
   "name": "일품당 광화문점",
   "cat": "korean",
-  "catLabel": "한식·국밥",
+  "catLabel": "한식·샤브",
   "walk": 8,
   "km": "0.5",
   "addr": "서울 종로구 세종대로23길 25 2층 (당주동)",
@@ -2402,7 +2412,7 @@
   "id": "gongsyabeu",
   "name": "공샤브",
   "cat": "korean",
-  "catLabel": "한식·국밥",
+  "catLabel": "한식·샤브",
   "walk": 16,
   "km": "1.0",
   "addr": "서울 종로구 종로 19 르메이에르종로타운 지하1층 (종로1가)",
