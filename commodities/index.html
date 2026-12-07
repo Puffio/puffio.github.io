@@ -728,7 +728,7 @@ window.PUFFIO_COMMODITIES = {"generated_at":"2026-12-07T18:41:19+09:00","sources
     });
     var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
     var area = line + " L" + pts[pts.length - 1][0].toFixed(1) + " " + H + " L" + pts[0][0].toFixed(1) + " " + H + " Z";
-    var color = up ? "var(--up)" : "var(--down)";
+    var color = up === null ? "var(--muted)" : (up ? "var(--up)" : "var(--down)");
     var gid = "sg" + Math.random().toString(36).slice(2, 8);
     return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">' +
       '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
@@ -815,7 +815,7 @@ window.PUFFIO_COMMODITIES = {"generated_at":"2026-12-07T18:41:19+09:00","sources
         '<div class="t-top"><span class="t-name">' + esc(s.label) + '</span>' +
         '<span class="t-last">$' + num(last, 2) + '</span></div>' +
         '<div class="t-delta ' + cls(d) + '">' + arrow(d) + " " + pctTxt(d) + " <span class=\"flat\">(전일)</span></div>" +
-        sparkSvg(prices, (d || 0) >= 0, 240, 64, 4) +
+        sparkSvg(prices, d === 0 ? null : (d || 0) > 0, 240, 64, 4) +
         '</div>';
     }).join("");
 
@@ -842,7 +842,7 @@ window.PUFFIO_COMMODITIES = {"generated_at":"2026-12-07T18:41:19+09:00","sources
       '<span class="q-mkt">' + esc(it.symbol) + '</span></div>' +
       '<div class="q-val"><b class="' + c + '">' + num(it.value, it.dec) + unit + '</b>' +
       '<span class="' + c + '">' + arrow(d) + " " + pctTxt(d) + '</span></div>' +
-      sparkSvg((it.series || []).map(function (p) { return p.c; }), (d || 0) >= 0, 300, 42, 3) +
+      sparkSvg((it.series || []).map(function (p) { return p.c; }), d === 0 ? null : (d || 0) > 0, 300, 42, 3) +
       '<p class="q-foot"><b>' + esc(it.as_of_txt || "") + '</b> · ' + esc(it.note || "") + '</p>' +
       '</article>';
   }
