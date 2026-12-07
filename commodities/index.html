@@ -412,12 +412,12 @@
         <h3>디램 현물가 <span class="hint" id="dramAsOf"></span></h3>
         <div class="tbl-wrap">
           <table class="tbl" id="tblDram">
-            <caption>단위: USD. Daily High/Low는 그날 거래된 폭, Session High/Low는 마지막 세션의 폭, Session Average가 세션 평균가</caption>
+            <caption>단위: USD. Daily High/Low는 그날 거래된 폭, Session High/Low는 마지막 세션의 폭, Session Average가 세션 평균가. 좁은 화면에서는 고가·저가 열이 접힙니다</caption>
             <thead>
               <tr>
                 <th scope="col">품목</th>
-                <th scope="col">일일 고가</th>
-                <th scope="col">일일 저가</th>
+                <th scope="col" class="hide-sm">일일 고가</th>
+                <th scope="col" class="hide-sm">일일 저가</th>
                 <th scope="col" class="hide-sm">세션 고가</th>
                 <th scope="col" class="hide-sm">세션 저가</th>
                 <th scope="col">세션 평균</th>
@@ -783,7 +783,7 @@ window.PUFFIO_COMMODITIES = {"generated_at":"2026-12-07T18:41:19+09:00","sources
 
   function renderDram() {
     var cols = [
-      { key: "daily_high" }, { key: "daily_low" },
+      { key: "daily_high", hide: true }, { key: "daily_low", hide: true },
       { key: "session_high", hide: true }, { key: "session_low", hide: true },
       { key: "avg" }, { key: "change", pct: true }
     ];
