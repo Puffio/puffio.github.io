@@ -922,10 +922,10 @@ window.PUFFIO_COMMODITIES = {"generated_at":"2026-12-07T18:41:19+09:00","sources
         (function () { var x = findItem(TF.wafer, "256Gb TLC"); return x ? num(x.avg, 3) + "달러 (" + pctTxt(x.change) + ")" : "-"; })() + ".");
     }
     if (cu) {
-      lines.push("구리 <b>" + num(cu.value, 2) + "달러/lb</b> (" + pctTxt(cu.change_pct) + "), 1개월 " + pctTxt(cu.m1_pct) + ".");
+      lines.push("구리 <b>" + num(cu.value, 2) + "달러</b>(lb당, " + pctTxt(cu.change_pct) + "), 1개월 " + pctTxt(cu.m1_pct) + ".");
     }
     if (au) {
-      lines.push("금 <b>" + num(au.value, 1) + "달러/oz</b> (" + pctTxt(au.change_pct) + "), 1개월 " + pctTxt(au.m1_pct) + ".");
+      lines.push("금 <b>" + num(au.value, 1) + "달러</b>(oz당, " + pctTxt(au.change_pct) + "), 1개월 " + pctTxt(au.m1_pct) + ".");
     }
     if (wti) {
       lines.push("WTI <b>" + num(wti.value, 2) + "달러</b> (" + pctTxt(wti.change_pct) + "), 브렌트 " +
