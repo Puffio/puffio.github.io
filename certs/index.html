@@ -456,12 +456,6 @@
       </div>
     </div>
 
-    <div class="promo">
-      <span class="tag">연장 프로모션</span>
-      <strong>Linux Foundation 사이버 위크 연장 — CKA·CKAD·CKS 50% 할인</strong>
-      <span>$445 → $223 · 코드 <b>BFCM26CC</b> · 12.7(월) 23:59 UTC · 한국 시간 12.8(화) 08:59 마감</span>
-      <a href="https://training.linuxfoundation.org/cyber-week-2026/" target="_blank" rel="noopener noreferrer">공식 프로모션 보기 →</a>
-    </div>
   </section>
 
   <div class="controls">
@@ -555,7 +549,7 @@
           일정과 응시료는 <strong>시행기관 공식 공고</strong>(Q-Net, 데이터자격검정, KAIT, ICQA, AWS, Linux Foundation, Microsoft, Google Cloud)에서 확인한 내용만 담았어요. 2027년 일정 중 <strong>ICQA(네트워크관리사)</strong>처럼 아직 공고되지 않은 곳은 추측하지 않고 &lsquo;일정 미공지&rsquo;로 표시했습니다. D-day는 접속한 날짜(한국 시간) 기준으로 자동 계산되고, 표시 시각은 모두 KST예요. 접수 전에 카드의 공식 링크에서 한 번 더 확인해 주세요.
         </p>
       </div>
-      <div class="updated">마지막 업데이트 <strong>2026-12-05</strong></div>
+      <div class="updated">마지막 업데이트 <strong>2026-12-08</strong></div>
     </div>
   </footer>
 </div>
@@ -564,7 +558,7 @@
 (function () {
   "use strict";
 
-  /* D-day·상태는 방문한 날짜(한국 시간) 기준으로 계산합니다. 데이터 기준일: 2026-12-05 */
+  /* D-day·상태는 방문한 날짜(한국 시간) 기준으로 계산합니다. 데이터 기준일: 2026-12-08 */
   var TODAY = new Date();
 
   var DATA = [
@@ -888,13 +882,39 @@
       fee: "필기 80,000원 · 실기 70,000원",
       notes: [
         "필기 합격 후 실기 접수(9.14~9.18)를 따로 해야 해요",
-        "2027년 일정은 시행계획 공고 확인 중",
+        "2027년 제38회는 필기 접수 1.25~1.29 · 시험 2.27 (시행계획 공고 완료)",
         "ADsP 취득자도 응시 가능 — 학위·경력 요건이 없을 때의 우회로"
       ],
       link: "https://www.dataq.or.kr/www/accept/schedule.do",
       linkLabel: "데이터자격검정 일정",
       sources: [
         { t: "데이터자격검정", u: "https://www.dataq.or.kr/www/accept/schedule.do" }
+      ]
+    },
+    {
+      id: "adp-2027-38",
+      kind: "domestic",
+      cert: "ADP",
+      org: "한국데이터산업진흥원 · 데이터자격검정",
+      round: "2027년 제38회 필기",
+      applyStart: "2027-01-25T10:00:00+09:00",
+      applyEnd: "2027-01-29T17:59:59+09:00",
+      examAt: "2027-02-27T10:00:00+09:00",
+      resultAt: "2027-03-26T10:00:00+09:00",
+      applyLabel: "1.25(월) 10:00 ~ 1.29(금) 18:00",
+      examLabel: "필기 2.27(토) 10:00",
+      resultLabel: "합격자 발표 3.26(금)",
+      fee: "필기 80,000원 · 실기 70,000원",
+      notes: [
+        "한국데이터산업진흥원 '2027년 데이터 자격검정 시행계획'(2026.11.27) 기준",
+        "필기 80문항 + 서술형 1문항 180분 · 70점 이상(과목별 40% 미만 과락)",
+        "필기 합격 후 실기 접수 3.22~3.26 · 실기 4.24(토) 예정 · 75점 이상",
+        "응시자격(학위·경력 또는 ADsP 보유)을 필기일 전까지 갖춰야 해요"
+      ],
+      link: "https://www.dataq.or.kr/www/accept/schedule.do",
+      linkLabel: "데이터자격검정 일정",
+      sources: [
+        { t: "데이터자격검정 2027 시행계획", u: "https://www.dataq.or.kr/www/accept/schedule.do" }
       ]
     },
 
@@ -955,21 +975,18 @@
       cert: "CKA · Certified Kubernetes Administrator",
       org: "Linux Foundation · CNCF",
       round: "Kubernetes v1.37 기준",
-      fee: "$223 (정가 $445 · 50% 할인)",
-      was: "$445",
-      promoEnd: "2026-12-07T23:59:00+00:00",
-      promo: "사이버 위크 50% 연장 · 코드 BFCM26CC",
+      fee: "$445",
       meta: [
         ["응시 방식", "온라인 감독 · 실습형(커맨드라인)"],
         ["시험 시간", "2시간 · 실습 과제"],
-        ["응시료", "$445 → $223 (12.7 23:59 UTC까지)"],
+        ["응시료", "$445 · 12개월 내 응시 · 재응시 1회 포함"],
         ["유효기간", "2년"],
         ["포함", "12개월 내 응시 · 재응시 1회 · Killer.sh 2회"]
       ],
       notes: [
         "선수 조건 없음 · CKS 응시의 전제 조건이에요",
         "합격하면 CKS·CKAD로 이어지는 Kubernetes 트랙의 시작",
-        "12.7 23:59 UTC = 한국 시간 12.8(화) 08:59 연장 마감 (공식 공지 'Offer EXTENDED until December 7')"
+        "사이버 위크 50% 할인($223)은 12.8(화) 08:59 KST에 종료 — 공식 페이지 12.8 확인 시 정가 $445로 복귀"
       ],
       link: "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
       linkLabel: "CKA 공식 페이지",
@@ -983,20 +1000,17 @@
       cert: "CKAD · Certified Kubernetes Application Developer",
       org: "Linux Foundation · CNCF",
       round: "Kubernetes 기준",
-      fee: "$223 (정가 $445 · 50% 할인)",
-      was: "$445",
-      promoEnd: "2026-12-07T23:59:00+00:00",
-      promo: "사이버 위크 50% 연장 · 코드 BFCM26CC",
+      fee: "$445",
       meta: [
         ["응시 방식", "온라인 감독 · 실습형"],
         ["시험 시간", "2시간 · 실습 과제"],
-        ["응시료", "$445 → $223 (12.7 23:59 UTC까지)"],
+        ["응시료", "$445 · 12개월 내 응시 · 재응시 1회 포함"],
         ["유효기간", "2년"],
         ["포함", "12개월 내 응시 · 재응시 1회 · Killer.sh 2회"]
       ],
       notes: [
         "애플리케이션 배포·설정·관찰 중심 — 개발자에게 맞는 시험",
-        "CKA+CKAD+CKS 묶음은 $1,245 → $498 (60% 할인)",
+        "CKA+CKAD+CKS 묶음 상품도 판매 — 할인 종료 후 묶음 가격은 공식 페이지에서 확인",
         "선수 조건 없음"
       ],
       link: "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/",
@@ -1011,14 +1025,11 @@
       cert: "CKS · Certified Kubernetes Security Specialist",
       org: "Linux Foundation · CNCF",
       round: "Kubernetes 기준",
-      fee: "$223 (정가 $445 · 50% 할인)",
-      was: "$445",
-      promoEnd: "2026-12-07T23:59:00+00:00",
-      promo: "사이버 위크 50% 연장 · 코드 BFCM26CC",
+      fee: "$445",
       meta: [
         ["응시 방식", "온라인 감독 · 실습형"],
         ["시험 시간", "2시간 · 실습 과제"],
-        ["응시료", "$445 → $223 (12.7 23:59 UTC까지)"],
+        ["응시료", "$445 · 12개월 내 응시 · 재응시 1회 포함"],
         ["유효기간", "2년"],
         ["선수 조건", "CKA 유효 자격 보유"]
       ],
