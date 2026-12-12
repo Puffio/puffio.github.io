@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puffio · 매크로 대시보드 (무료 실시간)</title>
-<meta name="description" content="코스피·코스닥·S&P500·나스닥·VIX·원달러·WTI·브렌트·미/한 10년물을 TradingView 무료 위젯으로, 원/달러 기준환율과 미국 일별 공매도 비중을 공개 API로 실시간 표시. 무료 실시간 경로가 없는 항목은 비활성화.">
+<meta name="description" content="S&P500·나스닥100·VIX·원달러·WTI·브렌트·미/한 10년물을 TradingView 무료 위젯으로, 원/달러 기준환율과 미국 일별 공매도 비중을 공개 API로 실시간 표시하는 매크로 대시보드.">
 <meta name="theme-color" content="#fbfaf7">
 <meta property="og:title" content="Puffio · 매크로 대시보드 (무료 실시간)">
-<meta property="og:description" content="코스피·코스닥·S&P500·나스닥·VIX·원달러·WTI·브렌트·미/한 10년물을 TradingView 무료 위젯으로, 원/달러 기준환율과 미국 일별 공매도 비중을 공개 API로 실시간 표시. 무료 실시간 경로가 없는 항목은 비활성화.">
+<meta property="og:description" content="S&P500·나스닥100·VIX·원달러·WTI·브렌트·미/한 10년물을 TradingView 무료 위젯으로, 원/달러 기준환율과 미국 일별 공매도 비중을 공개 API로 실시간 표시하는 매크로 대시보드.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.5 24a5.5 5.5 0 0 1-.6-10.97A7.2 7.2 0 0 1 22.4 12.4 5.8 5.8 0 0 1 22 24H9.5Z' fill='%238b7cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -337,7 +337,6 @@
   }
   .badge.live{background:var(--ok-bg);color:var(--ok)}
   .badge.daily{background:var(--accent-soft);color:var(--accent)}
-  .badge.off{background:var(--warn-bg);color:var(--warn)}
 
   /* ── tradingview frames ────────────────────────────────────── */
   .tv-frame{
@@ -393,68 +392,8 @@
   }
   .mini-btn:hover{color:var(--text);border-color:var(--line-strong)}
 
-  tr.dim td{color:var(--muted)}
-  tr.dim td:first-child{font-weight:600}
   .sources table.tbl td .badge{font-size:9.5px;padding:2px 7px}
   .sources table.tbl th:last-child,.sources table.tbl td:last-child{text-align:right}
-
-  /* ── disabled items ────────────────────────────────────────── */
-  .off-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .off-card{
-    background:var(--surface-2);border:1px dashed var(--line-strong);
-    border-radius:18px;padding:16px 16px 14px;color:var(--muted);
-  }
-  .off-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .off-head h3{margin:0;font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.025em;word-break:keep-all}
-  .off-reason{margin:9px 0 0;font-size:12px;line-height:1.68;word-break:keep-all}
-  .off-reason b{color:var(--text);font-weight:700}
-  .off-rows{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
-    background:var(--line);border-radius:10px;overflow:hidden;margin:13px 0 0;
-  }
-  .off-rows span{
-    background:var(--surface);padding:9px 8px;text-align:center;
-    font-size:12px;font-variant-numeric:tabular-nums;color:var(--line-strong);
-  }
-  .off-rows span b{
-    display:block;font-size:10px;font-weight:700;letter-spacing:.01em;
-    color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .off-foot{margin:13px 0 0;font-size:11px;line-height:1.7;word-break:keep-all}
-  .off-foot a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-  .off-single{grid-template-columns:1fr}
-
-  /* ── full-page notice ─────────────────────────────────────── */
-  .notice{
-    background:var(--surface);border:1px solid var(--line);border-radius:22px;
-    padding:28px 26px 24px;box-shadow:var(--shadow);
-  }
-  .notice-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-  .notice-top h2{margin:0;font-size:clamp(20px,3.4vw,26px);font-weight:800;letter-spacing:-.035em}
-  .notice-lead{margin:12px 0 0;font-size:13.5px;color:var(--muted);line-height:1.75;word-break:keep-all}
-  .notice-lead b{color:var(--text);font-weight:700}
-  .reason-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:2px;border-top:1px solid var(--line)}
-  .reason-list li{
-    display:flex;gap:12px;align-items:flex-start;
-    padding:14px 0;border-bottom:1px solid var(--line);
-  }
-  .reason-list .rk{
-    flex:0 0 auto;min-width:26px;height:26px;border-radius:9px;background:var(--surface-2);
-    color:var(--muted);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
-  }
-  .reason-list .rt{min-width:0}
-  .reason-list .rt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
-  .reason-list .rt p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
-  .notice-links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
-  .link-btn{
-    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
-    font-size:12px;font-weight:700;color:var(--text);
-    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
-    padding:8px 14px;transition:border-color .16s,transform .16s;
-  }
-  .link-btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
-  .notice-foot{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
-  .notice-foot b{color:var(--text);font-weight:700}
 
   .aside-note{
     display:flex;gap:10px;align-items:flex-start;
@@ -464,19 +403,12 @@
   .aside-note .ico{flex:0 0 auto;font-size:14px;line-height:1.4}
   .aside-note a{color:var(--text);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 
-  @media (min-width:861px){
-    .off-grid > .off-card:last-child:nth-child(odd){grid-column:1 / -1}
-  }
   @media (max-width:860px){
     .live-grid{grid-template-columns:1fr}
-    .off-grid{grid-template-columns:1fr}
     #tvOverview{min-height:470px}
   }
   @media (max-width:560px){
     .big{font-size:29px}
-    .off-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .off-rows span:nth-child(3){grid-column:1 / -1}
-    .notice{padding:22px 17px 20px;border-radius:20px}
     .live-card{padding:16px 15px 14px}
     .tv-frame{padding:6px;border-radius:16px}
     .live-chip{font-size:11px;padding:5px 10px}
@@ -515,14 +447,12 @@
     <nav class="topnav" aria-label="사이트 섹션">
       <a href="/" aria-current="page">📊 매크로</a>
       <a href="/nicknames/">🎮 닉네임</a>
-      <a href="/stocks/">📈 수급</a>
       <a href="/calendar/">🗓️ 일정</a>
-      <a href="/commodities/">💾 현물·원자재</a>
+      <a href="/commodities/">💾 원자재</a>
       <a href="/certs/">📜 자격증</a>
       <a href="/youth/">🌿 청년</a>
       <a href="/news/">📰 뉴스</a>
       <a href="/lunch/">🍚 점심</a>
-      <a href="/cds/">🛡️ CDS</a>
     </nav>
   </div>
 </header>
@@ -534,8 +464,6 @@
     <p class="lead">
       지수·환율·금리·유가는 <strong>TradingView 무료 위젯</strong>이, 환율과 미국 공매도는
       <strong>공개 API</strong>가 브라우저에서 직접 값을 채워요. 서버도, 유료 API 키도, 손으로 고치는 표도 없습니다.
-      무료 실시간 경로가 없는 항목은 <strong>비활성화</strong>로 표시해 숫자 대신 사유를 남겼어요 —
-      <strong>코스피·코스닥</strong>은 TradingView 위젯이 KRX 지수를 막고 있어 여기에 들어갑니다.
     </p>
     <div class="hero-meta">
       <span>자동 새로고침 <strong>5분</strong></span>
@@ -561,8 +489,7 @@
       </div>
       <p class="tv-state">심볼: S&amp;P500 <b>FOREXCOM:SPXUSD</b> · 나스닥100 <b>FOREXCOM:NSXUSD</b> · VIX <b>CAPITALCOM:VIX</b> ·
         원/달러 <b>FX_IDC:USDKRW</b> · WTI <b>TVC:USOIL</b> · 브렌트 <b>TVC:UKOIL</b> ·
-        미10년 <b>OTCB:US10Y</b> · 한10년 <b>OTCB:KR10Y</b> — 모두 이 브라우저에서 실제로 값이 뜨는 심볼만 골랐어요.
-        막히는 심볼(코스피·코스닥 등)은 아래 <b>비활성화</b> 항목에 사유와 함께 적어 뒀습니다.</p>
+        미10년 <b>OTCB:US10Y</b> · 한10년 <b>OTCB:KR10Y</b> — 모두 이 브라우저에서 실제로 값이 뜨는 심볼만 골랐어요.</p>
     </section>
 
     <section class="section">
@@ -614,51 +541,6 @@
 
     <section class="section">
       <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>비활성화한 항목</h2>
-        <p>무료 실시간 API 경로가 없는 것들</p>
-      </div>
-      <div class="off-grid">
-        <article class="off-card">
-          <div class="off-head"><h3>코스피 · 코스닥 지수</h3><span class="badge off">비활성화</span></div>
-          <p class="off-reason">TradingView 무료 위젯이 KRX 지수를 <b>"This symbol is only available on TradingView"</b>로 막아요.
-            네이버·다음 금융 API도 CORS를 열지 않아 브라우저가 직접 부를 수 없습니다. 서버나 유료 데이터 없이는 무료 실시간 경로가 없어요.</p>
-          <div class="off-rows" aria-hidden="true"><span><b>코스피</b>—</span><span><b>코스닥</b>—</span><span><b>거래대금</b>—</span></div>
-          <p class="off-foot">대신 보기 <a href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener noreferrer">네이버 증권 코스피 ↗</a> ·
-            <a href="https://www.tradingview.com/symbols/KRX-KOSPI/" target="_blank" rel="noopener noreferrer">TradingView 원문 ↗</a></p>
-        </article>
-
-        <article class="off-card">
-          <div class="off-head"><h3>국내 예탁금 · 신용거래융자</h3><span class="badge off">비활성화</span></div>
-          <p class="off-reason">금투협 <b>FreeSIS</b>는 로그인 세션에서 화면으로만 값을 주고, 브라우저가 직접 호출하면 CORS·봇 차단으로 막혀요. 무료 실시간 API가 없습니다.</p>
-          <div class="off-rows" aria-hidden="true"><span><b>투자자예탁금</b>—</span><span><b>신용거래융자</b>—</span><span><b>전일 대비</b>—</span></div>
-          <p class="off-foot">공식 화면 <a href="https://freesis.kofia.or.kr/" target="_blank" rel="noopener noreferrer">FreeSIS 증시자금추이 ↗</a> · 무료 실시간 API 미지원</p>
-        </article>
-
-        <article class="off-card">
-          <div class="off-head"><h3>위탁매매 미수금 · 반대매매</h3><span class="badge off">비활성화</span></div>
-          <p class="off-reason">같은 FreeSIS <b>신용공여 잔고 추이</b> 화면에서만 확인되는 값이에요. 결제일 기준으로 하루 늦게 올라오고, 공개 API 경로가 없습니다.</p>
-          <div class="off-rows" aria-hidden="true"><span><b>위탁매매 미수금</b>—</span><span><b>반대매매</b>—</span><span><b>비중</b>—</span></div>
-          <p class="off-foot">공식 화면 <a href="https://freesis.kofia.or.kr/" target="_blank" rel="noopener noreferrer">FreeSIS 신용공여 잔고 ↗</a> · 무료 실시간 API 미지원</p>
-        </article>
-
-        <article class="off-card">
-          <div class="off-head"><h3>국내 공매도 비율</h3><span class="badge off">비활성화</span></div>
-          <p class="off-reason"><b>KRX 정보데이터시스템</b>이 시장 전체 공매도 통계를 회원 로그인 뒤에 두고 있어요. 공개 API도, CORS를 열어 둔 경로도 없습니다.</p>
-          <div class="off-rows" aria-hidden="true"><span><b>비중</b>—</span><span><b>공매도 거래량</b>—</span><span><b>잔고</b>—</span></div>
-          <p class="off-foot">공식 화면 <a href="https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201020506" target="_blank" rel="noopener noreferrer">KRX 공매도 통계 ↗</a> · 회원 로그인 필요</p>
-        </article>
-
-        <article class="off-card">
-          <div class="off-head"><h3>미국 월별 신용잔고</h3><span class="badge off">비활성화</span></div>
-          <p class="off-reason"><b>FINRA Margin Statistics</b>는 월 1회 엑셀·PDF로만 공표되고 공개 API가 없어요. 브라우저가 직접 받아올 수 있는 실시간 경로가 없습니다.</p>
-          <div class="off-rows" aria-hidden="true"><span><b>신용잔고</b>—</span><span><b>전월 대비</b>—</span><span><b>Free Credit</b>—</span></div>
-          <p class="off-foot">공식 자료 <a href="https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics" target="_blank" rel="noopener noreferrer">FINRA Margin Statistics ↗</a> · 월간 정적 파일</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
         <h2><span class="mark" aria-hidden="true"></span>데이터 출처</h2>
         <p>항목별 경로와 방식</p>
       </div>
@@ -674,10 +556,6 @@
               <tr><td>WTI · 브렌트</td><td>TradingView (TVC)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
               <tr><td>미 10년물 · 한 10년물</td><td>TradingView (OTC Bonds)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
               <tr><td>미국 일별 공매도 비중</td><td>FINRA CNMS 일별 파일</td><td>브라우저 fetch + 합산</td><td><span class="badge live">일 1회</span></td></tr>
-              <tr class="dim"><td>코스피 · 코스닥</td><td>KRX (TradingView 위젯 차단)</td><td>—</td><td><span class="badge off">비활성화</span></td></tr>
-              <tr class="dim"><td>국내 예탁금 · 신용 · 미수</td><td>금융투자협회 FreeSIS</td><td>—</td><td><span class="badge off">비활성화</span></td></tr>
-              <tr class="dim"><td>국내 공매도 비율</td><td>KRX 정보데이터시스템</td><td>—</td><td><span class="badge off">비활성화</span></td></tr>
-              <tr class="dim"><td>미국 월별 신용잔고</td><td>FINRA Margin Statistics</td><td>—</td><td><span class="badge off">비활성화</span></td></tr>
             </tbody>
           </table>
         </div>
