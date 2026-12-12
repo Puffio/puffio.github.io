@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puffio · 매크로 대시보드</title>
-<meta name="description" content="코스피·코스닥·S&amp;P500·나스닥·원달러·VIX, WTI·브렌트·미국/한국 10년물, 국내 예탁금·신용융자·미수금, 미국 FINRA 신용잔고와 공매도 비중까지 공개 데이터로 매일 갱신하는 매크로 대시보드.">
+<title>Puffio · 매크로 대시보드 (무료 실시간)</title>
+<meta name="description" content="코스피·코스닥·S&P500·나스닥·VIX·원달러·WTI·브렌트·미/한 10년물을 TradingView 무료 위젯으로, 원/달러 기준환율과 미국 일별 공매도 비중을 공개 API로 실시간 표시. 무료 실시간 경로가 없는 항목은 비활성화.">
 <meta name="theme-color" content="#fbfaf7">
-<meta property="og:title" content="Puffio · 매크로 대시보드">
-<meta property="og:description" content="지수·환율·금리·신용·미수·공매도를 한 장에. 08:40·18:20 자동 갱신.">
+<meta property="og:title" content="Puffio · 매크로 대시보드 (무료 실시간)">
+<meta property="og:description" content="코스피·코스닥·S&P500·나스닥·VIX·원달러·WTI·브렌트·미/한 10년물을 TradingView 무료 위젯으로, 원/달러 기준환율과 미국 일별 공매도 비중을 공개 API로 실시간 표시. 무료 실시간 경로가 없는 항목은 비활성화.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.5 24a5.5 5.5 0 0 1-.6-10.97A7.2 7.2 0 0 1 22.4 12.4 5.8 5.8 0 0 1 22 24H9.5Z' fill='%238b7cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://s3.tradingview.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
   (function () {
@@ -24,7 +25,7 @@
   })();
 </script>
 <style>
-  :root{
+:root{
     --bg:#fbfaf7;
     --surface:#ffffff;
     --surface-2:#f4f2ec;
@@ -313,6 +314,173 @@
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
+
+  /* ── live status ───────────────────────────────────────────── */
+  .live-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .live-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11.5px;font-weight:600;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;box-shadow:var(--shadow);white-space:nowrap;
+  }
+  .live-chip i{display:block;width:7px;height:7px;border-radius:50%;background:var(--line-strong);flex:0 0 auto}
+  .live-chip b{color:var(--text);font-weight:800}
+  .live-chip.ok i{background:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+  .live-chip.err i{background:var(--up);box-shadow:0 0 0 3px var(--up-bg)}
+  .live-chip.wait i{background:var(--warn);box-shadow:0 0 0 3px var(--warn-bg);animation:livePulse 1.3s ease-in-out infinite}
+  @keyframes livePulse{50%{opacity:.3}}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10px;font-weight:800;letter-spacing:.02em;
+    border-radius:999px;padding:3px 9px;white-space:nowrap;
+  }
+  .badge.live{background:var(--ok-bg);color:var(--ok)}
+  .badge.daily{background:var(--accent-soft);color:var(--accent)}
+  .badge.off{background:var(--warn-bg);color:var(--warn)}
+
+  /* ── tradingview frames ────────────────────────────────────── */
+  .tv-frame{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:8px;overflow:hidden;
+  }
+  .tv-host{width:100%;overflow:hidden;min-height:40px}
+  .tv-host iframe{max-width:100%!important}
+  .tv-loading{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:inherit;padding:26px 0;color:var(--muted);
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+  }
+  .tv-loading::before{
+    content:"";width:13px;height:13px;border-radius:50%;
+    border:2px solid var(--line-strong);border-top-color:var(--accent);
+    animation:tvSpin .9s linear infinite;
+  }
+  @keyframes tvSpin{to{transform:rotate(360deg)}}
+  #tvTape{min-height:64px}
+  #tvOverview{min-height:430px}
+  .tv-state{
+    margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;word-break:keep-all;
+  }
+  .tv-state b{color:var(--text);font-weight:700}
+
+  /* ── direct-fetch live cards ───────────────────────────────── */
+  .live-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .live-card{padding:18px 18px 16px}
+  .live-card h3{margin:0 0 12px}
+  .big{
+    display:block;font-size:34px;font-weight:800;letter-spacing:-.045em;
+    line-height:1.1;font-variant-numeric:tabular-nums;
+  }
+  .big .unit{font-size:14px;font-weight:700;color:var(--muted);margin-left:3px;letter-spacing:0}
+  .big.loading{color:var(--line-strong)}
+  .sub{margin-top:7px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  .sub.wait{color:var(--muted);font-weight:600}
+  .kv{display:grid;gap:7px;margin:14px 0 0;padding:13px 0 0;border-top:1px solid var(--line);font-size:12px}
+  .kv>div{display:flex;justify-content:space-between;gap:14px;min-width:0}
+  .kv dt{color:var(--muted);font-weight:600;flex:0 0 auto}
+  .kv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
+  .kv dd a{text-decoration:underline;text-underline-offset:2px}
+  .card-note{margin:12px 0 0;font-size:11px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  .card-note b{color:var(--text);font-weight:700}
+  .card-note a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .mini-tbl{margin-top:13px}
+  .card-actions{display:flex;gap:8px;margin-top:14px}
+  .mini-btn{
+    font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;cursor:pointer;transition:color .16s,border-color .16s;
+  }
+  .mini-btn:hover{color:var(--text);border-color:var(--line-strong)}
+
+  tr.dim td{color:var(--muted)}
+  tr.dim td:first-child{font-weight:600}
+  .sources table.tbl td .badge{font-size:9.5px;padding:2px 7px}
+  .sources table.tbl th:last-child,.sources table.tbl td:last-child{text-align:right}
+
+  /* ── disabled items ────────────────────────────────────────── */
+  .off-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .off-card{
+    background:var(--surface-2);border:1px dashed var(--line-strong);
+    border-radius:18px;padding:16px 16px 14px;color:var(--muted);
+  }
+  .off-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .off-head h3{margin:0;font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.025em;word-break:keep-all}
+  .off-reason{margin:9px 0 0;font-size:12px;line-height:1.68;word-break:keep-all}
+  .off-reason b{color:var(--text);font-weight:700}
+  .off-rows{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+    background:var(--line);border-radius:10px;overflow:hidden;margin:13px 0 0;
+  }
+  .off-rows span{
+    background:var(--surface);padding:9px 8px;text-align:center;
+    font-size:12px;font-variant-numeric:tabular-nums;color:var(--line-strong);
+  }
+  .off-rows span b{
+    display:block;font-size:10px;font-weight:700;letter-spacing:.01em;
+    color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .off-foot{margin:13px 0 0;font-size:11px;line-height:1.7;word-break:keep-all}
+  .off-foot a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .off-single{grid-template-columns:1fr}
+
+  /* ── full-page notice ─────────────────────────────────────── */
+  .notice{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:28px 26px 24px;box-shadow:var(--shadow);
+  }
+  .notice-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .notice-top h2{margin:0;font-size:clamp(20px,3.4vw,26px);font-weight:800;letter-spacing:-.035em}
+  .notice-lead{margin:12px 0 0;font-size:13.5px;color:var(--muted);line-height:1.75;word-break:keep-all}
+  .notice-lead b{color:var(--text);font-weight:700}
+  .reason-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:2px;border-top:1px solid var(--line)}
+  .reason-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .reason-list .rk{
+    flex:0 0 auto;min-width:26px;height:26px;border-radius:9px;background:var(--surface-2);
+    color:var(--muted);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .reason-list .rt{min-width:0}
+  .reason-list .rt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+  .reason-list .rt p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .notice-links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .link-btn{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    font-size:12px;font-weight:700;color:var(--text);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;transition:border-color .16s,transform .16s;
+  }
+  .link-btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .notice-foot{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .notice-foot b{color:var(--text);font-weight:700}
+
+  .aside-note{
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--accent-soft);border-radius:14px;padding:13px 15px;margin-top:14px;
+    font-size:12px;color:var(--text);line-height:1.7;word-break:keep-all;
+  }
+  .aside-note .ico{flex:0 0 auto;font-size:14px;line-height:1.4}
+  .aside-note a{color:var(--text);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+  @media (min-width:861px){
+    .off-grid > .off-card:last-child:nth-child(odd){grid-column:1 / -1}
+  }
+  @media (max-width:860px){
+    .live-grid{grid-template-columns:1fr}
+    .off-grid{grid-template-columns:1fr}
+    #tvOverview{min-height:470px}
+  }
+  @media (max-width:560px){
+    .big{font-size:29px}
+    .off-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .off-rows span:nth-child(3){grid-column:1 / -1}
+    .notice{padding:22px 17px 20px;border-radius:20px}
+    .live-card{padding:16px 15px 14px}
+    .tv-frame{padding:6px;border-radius:16px}
+    .live-chip{font-size:11px;padding:5px 10px}
+  }
 </style>
 </head>
 <body>
@@ -361,165 +529,158 @@
 
 <div class="wrap">
   <section class="hero">
-    <span class="eyebrow">MACRO DASHBOARD</span>
-    <h1>오늘의 시장 환경,<br><span class="soft">한 장에 모아봤어요.</span></h1>
+    <span class="eyebrow">LIVE · FREE DATA</span>
+    <h1>무료 실시간 데이터로<br><span class="soft">돌아가는 시장 화면.</span></h1>
     <p class="lead">
-      국내외 지수와 환율, 유가와 10년물 금리, 그리고 <strong>신용·미수와 공매도</strong>까지.
-      숫자는 모두 공개 데이터에서 받아온 실제 값이고, 항목마다 <strong>기준일시와 출처</strong>를 붙였어요.
+      지수·환율·금리·유가는 <strong>TradingView 무료 위젯</strong>이, 환율과 미국 공매도는
+      <strong>공개 API</strong>가 브라우저에서 직접 값을 채워요. 서버도, 유료 API 키도, 손으로 고치는 표도 없습니다.
+      무료 실시간 경로가 없는 항목은 <strong>비활성화</strong>로 표시해 숫자 대신 사유를 남겼어요 —
+      <strong>코스피·코스닥</strong>은 TradingView 위젯이 KRX 지수를 막고 있어 여기에 들어갑니다.
     </p>
     <div class="hero-meta">
-      <span>데이터 기준 <strong id="metaGenerated">-</strong></span>
+      <span>자동 새로고침 <strong>5분</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>평일 <strong>08:40</strong> · <strong>18:20</strong> 자동 갱신</span>
+      <span>마지막 갱신 <strong id="liveStamp">-</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>출처 <strong id="metaSources">-</strong></span>
+      <span>유료·로그인 필요 <strong>0개</strong></span>
     </div>
-
-    <div class="stats" id="stats"></div>
-
-    <div class="summary">
-      <div class="summary-head">
-        <span class="chip" id="sumTone">한 줄 요약</span>
-        <b id="sumHeadline">-</b>
-      </div>
-      <ul id="sumLines"></ul>
-      <p class="summary-foot" id="sumFoot"></p>
+    <div class="live-strip">
+      <span class="live-chip wait" data-chip="tv"><i></i>TradingView 위젯 <b>연결 중</b></span>
+      <span class="live-chip wait" data-chip="fx"><i></i>환율 API <b>연결 중</b></span>
+      <span class="live-chip wait" data-chip="sh"><i></i>FINRA 공매도 <b>연결 중</b></span>
     </div>
   </section>
-
   <main id="main">
     <section class="section">
       <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>주요 지수 &amp; 환율·심리</h2>
-        <p>최근 6거래일 종가 흐름 · 카드마다 출처·기준 시각 표기</p>
+        <h2><span class="mark" aria-hidden="true"></span>실시간 시세 테이프</h2>
+        <p>TradingView 공식 임베드 · 테마 연동</p>
       </div>
-      <div class="quotes" id="quotesA"></div>
-      <div class="tbl-note" id="noteA"></div>
+      <div class="tv-frame">
+        <div class="tv-host" id="tvTape"></div>
+      </div>
+      <p class="tv-state">심볼: S&amp;P500 <b>FOREXCOM:SPXUSD</b> · 나스닥100 <b>FOREXCOM:NSXUSD</b> · VIX <b>CAPITALCOM:VIX</b> ·
+        원/달러 <b>FX_IDC:USDKRW</b> · WTI <b>TVC:USOIL</b> · 브렌트 <b>TVC:UKOIL</b> ·
+        미10년 <b>OTCB:US10Y</b> · 한10년 <b>OTCB:KR10Y</b> — 모두 이 브라우저에서 실제로 값이 뜨는 심볼만 골랐어요.
+        막히는 심볼(코스피·코스닥 등)은 아래 <b>비활성화</b> 항목에 사유와 함께 적어 뒀습니다.</p>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>유가 &amp; 10년물 금리</h2>
-        <p>최근 수치와 최근 5거래일 추이</p>
+        <h2><span class="mark" aria-hidden="true"></span>지수 · 환율 · 금리</h2>
+        <p>탭을 눌러 묶음별로 · 무료 위젯</p>
       </div>
-      <div class="quotes" id="quotesB"></div>
-      <div class="panel" style="margin-top:12px">
-        <h3>최근 5거래일 <span class="hint">종가 기준 · 날짜는 각 시장 현지 기준</span></h3>
-        <div class="tbl-wrap">
-          <table class="tbl" id="tblRates">
-            <caption>WTI·브렌트는 달러/배럴, 미국 10년물·한국 국고채 10년물은 %</caption>
-            <thead><tr><th scope="col">날짜</th><th scope="col">WTI</th><th scope="col">브렌트</th><th scope="col">미 10년</th><th scope="col">한 10년</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="tbl-note">미국 10년물은 네이버 증권 해외금리(US10YT=RR) 값을 썼어요. 야후 파이낸스 ^TNX와 같은 날 값이 소수점 셋째 자리에서 갈리는 경우가 있어 한 출처로 통일했습니다.</p>
+      <div class="tv-frame">
+        <div class="tv-host" id="tvOverview"></div>
       </div>
-    </section>
-
-    <section class="section" id="fundsSection">
-      <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>국내 신용 &amp; 미수</h2>
-        <p>금융투자협회 FreeSIS · 결제일 기준 일별</p>
-      </div>
-      <div class="stats three" id="statsFunds" style="margin-top:0"></div>
-      <div class="panel" style="margin-top:12px">
-        <h3>최근 5영업일 추이 <span class="hint" id="fundsAsOf"></span></h3>
-        <div class="tbl-wrap">
-          <table class="tbl" id="tblFunds">
-            <caption>단위: 예탁금·신용융자는 조원, 미수금·반대매매는 억원</caption>
-            <thead>
-              <tr>
-                <th scope="col">날짜</th>
-                <th scope="col">예탁금</th>
-                <th scope="col">신용융자</th>
-                <th scope="col">위탁매매 미수금</th>
-                <th scope="col" class="hide-sm">반대매매</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="tbl-note" id="fundsNote"></p>
-      </div>
-    </section>
-
-    <section class="section" id="usSection">
-      <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>미국 신용 &amp; 미수</h2>
-        <p>FINRA Margin Statistics · 월 1회 공표</p>
-      </div>
-      <div class="stats three" id="statsUS" style="margin-top:0"></div>
-      <div class="panel" style="margin-top:12px">
-        <h3>최근 6개월 <span class="hint" id="usAsOf"></span></h3>
-        <div class="tbl-wrap">
-          <table class="tbl" id="tblUS">
-            <caption>단위: 십억 달러. Debit Balances=신용잔고, Free Credit Balances=계좌의 미투자 현금성 잔고</caption>
-            <thead>
-              <tr>
-                <th scope="col">기준월</th>
-                <th scope="col">신용잔고</th>
-                <th scope="col">전월 대비</th>
-                <th scope="col" class="hide-sm">현금계좌 Free Credit</th>
-                <th scope="col" class="hide-sm">증권계좌 Free Credit</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="tbl-note" id="usNote"></p>
-      </div>
+      <p class="tv-state">지수·변동성 칸은 TradingView가 중계하는 <b>CFD·현물 값</b>이라 지수 공식 종가와 소수점에서 갈릴 수 있어요.
+        위젯이 비어 있으면 광고 차단 확장 프로그램이 <b>s3.tradingview.com</b>을 막았는지 확인해 주세요.</p>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>공매도</h2>
-        <p>미국은 공식 일별 데이터, 국내는 공개 경로 확인 결과</p>
+        <h2><span class="mark" aria-hidden="true"></span>직접 fetch로 받는 숫자</h2>
+        <p>브라우저 → 공개 API · CORS 허용 확인</p>
       </div>
-      <div class="two">
-        <div class="panel">
-          <h3>미국 · 공매도 체결 비중 <span class="hint" id="shortUSAsOf"></span></h3>
-          <div class="q-val" style="margin-bottom:6px">
-            <b id="shortUSVal">-</b><span class="flat" id="shortUSChg"></span>
-          </div>
-          <div class="tbl-wrap">
-            <table class="tbl" id="tblShortUS">
-              <caption>그날 CNMS 파일의 종목별 ShortVolume 합 ÷ TotalVolume 합</caption>
-              <thead><tr><th scope="col">날짜</th><th scope="col">공매도 비중</th><th scope="col" class="hide-sm">공매도 체결량</th><th scope="col">전체 거래량</th></tr></thead>
-              <tbody></tbody>
+      <div class="live-grid">
+        <article class="panel live-card">
+          <h3>원/달러 환율 <span class="badge daily">일 1회 기준환율</span></h3>
+          <b class="big loading" id="fxValue">—</b>
+          <div class="sub wait" id="fxSub">불러오는 중…</div>
+          <dl class="kv">
+            <div><dt>기준 시각</dt><dd id="fxUpdated">-</dd></div>
+            <div><dt>다음 갱신</dt><dd id="fxNext">-</dd></div>
+            <div><dt>제공</dt><dd><a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer">open.er-api.com ↗</a></dd></div>
+          </dl>
+          <p class="card-note">ExchangeRate-API 무료 엔드포인트가 주는 <b>기준 환율</b>이에요. 실시간 호가가 아니라 하루 한 번 갱신되는 값이라, 장중에 원/달러가 움직이는 모습은 위 <b>원/달러 위젯</b>으로 보는 게 정확합니다.</p>
+        </article>
+
+        <article class="panel live-card">
+          <h3>미국 일별 공매도 체결 비중 <span class="badge live">일 1회 공표</span></h3>
+          <b class="big loading" id="shValue">—</b>
+          <div class="sub wait" id="shSub">최근 영업일 파일을 찾는 중…</div>
+          <div class="tbl-wrap mini-tbl">
+            <table class="tbl" id="tblShort">
+              <caption>ShortVolume 합 ÷ TotalVolume 합 · 단위 십억 주</caption>
+              <thead><tr><th scope="col">날짜</th><th scope="col">비중</th><th scope="col" class="hide-sm">공매도</th><th scope="col">전체</th></tr></thead>
+              <tbody><tr><td colspan="4" class="mut">불러오는 중…</td></tr></tbody>
             </table>
           </div>
-          <p class="tbl-note" id="shortUSNote"></p>
-        </div>
-        <div class="panel">
-          <h3>국내 · 시장 전체 공매도 비중</h3>
-          <div class="na" id="shortKRBox">
-            <h4>공개 경로로 확인 불가</h4>
-            <p id="shortKRText">-</p>
-          </div>
-          <p class="tbl-note">
-            확인 시각 <b id="shortKRChecked">-</b>. 로그인 없이 볼 수 있는 시장 전체 공매도 통계가 없어,
-            <b>확인되지 않은 숫자는 넣지 않았습니다</b>. 국내 공매도 잔고는 결제일 기준 <b>T+2 시차</b>로 공표됩니다.
-          </p>
-        </div>
+          <div class="card-actions"><button class="mini-btn" type="button" id="refreshBtn">↻ 지금 새로고침</button></div>
+          <p class="card-note">FINRA <b>CNMS 일별 파일</b>을 브라우저에서 직접 받아 합산해요(CORS 허용 확인). 마켓메이커 유동성 공매도가 섞여 있어 <b>하락 베팅 비중과는 다릅니다</b>. 미국장 마감 뒤 다음 날 올라옵니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="mark" aria-hidden="true"></span>비활성화한 항목</h2>
+        <p>무료 실시간 API 경로가 없는 것들</p>
+      </div>
+      <div class="off-grid">
+        <article class="off-card">
+          <div class="off-head"><h3>코스피 · 코스닥 지수</h3><span class="badge off">비활성화</span></div>
+          <p class="off-reason">TradingView 무료 위젯이 KRX 지수를 <b>"This symbol is only available on TradingView"</b>로 막아요.
+            네이버·다음 금융 API도 CORS를 열지 않아 브라우저가 직접 부를 수 없습니다. 서버나 유료 데이터 없이는 무료 실시간 경로가 없어요.</p>
+          <div class="off-rows" aria-hidden="true"><span><b>코스피</b>—</span><span><b>코스닥</b>—</span><span><b>거래대금</b>—</span></div>
+          <p class="off-foot">대신 보기 <a href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener noreferrer">네이버 증권 코스피 ↗</a> ·
+            <a href="https://www.tradingview.com/symbols/KRX-KOSPI/" target="_blank" rel="noopener noreferrer">TradingView 원문 ↗</a></p>
+        </article>
+
+        <article class="off-card">
+          <div class="off-head"><h3>국내 예탁금 · 신용거래융자</h3><span class="badge off">비활성화</span></div>
+          <p class="off-reason">금투협 <b>FreeSIS</b>는 로그인 세션에서 화면으로만 값을 주고, 브라우저가 직접 호출하면 CORS·봇 차단으로 막혀요. 무료 실시간 API가 없습니다.</p>
+          <div class="off-rows" aria-hidden="true"><span><b>투자자예탁금</b>—</span><span><b>신용거래융자</b>—</span><span><b>전일 대비</b>—</span></div>
+          <p class="off-foot">공식 화면 <a href="https://freesis.kofia.or.kr/" target="_blank" rel="noopener noreferrer">FreeSIS 증시자금추이 ↗</a> · 무료 실시간 API 미지원</p>
+        </article>
+
+        <article class="off-card">
+          <div class="off-head"><h3>위탁매매 미수금 · 반대매매</h3><span class="badge off">비활성화</span></div>
+          <p class="off-reason">같은 FreeSIS <b>신용공여 잔고 추이</b> 화면에서만 확인되는 값이에요. 결제일 기준으로 하루 늦게 올라오고, 공개 API 경로가 없습니다.</p>
+          <div class="off-rows" aria-hidden="true"><span><b>위탁매매 미수금</b>—</span><span><b>반대매매</b>—</span><span><b>비중</b>—</span></div>
+          <p class="off-foot">공식 화면 <a href="https://freesis.kofia.or.kr/" target="_blank" rel="noopener noreferrer">FreeSIS 신용공여 잔고 ↗</a> · 무료 실시간 API 미지원</p>
+        </article>
+
+        <article class="off-card">
+          <div class="off-head"><h3>국내 공매도 비율</h3><span class="badge off">비활성화</span></div>
+          <p class="off-reason"><b>KRX 정보데이터시스템</b>이 시장 전체 공매도 통계를 회원 로그인 뒤에 두고 있어요. 공개 API도, CORS를 열어 둔 경로도 없습니다.</p>
+          <div class="off-rows" aria-hidden="true"><span><b>비중</b>—</span><span><b>공매도 거래량</b>—</span><span><b>잔고</b>—</span></div>
+          <p class="off-foot">공식 화면 <a href="https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201020506" target="_blank" rel="noopener noreferrer">KRX 공매도 통계 ↗</a> · 회원 로그인 필요</p>
+        </article>
+
+        <article class="off-card">
+          <div class="off-head"><h3>미국 월별 신용잔고</h3><span class="badge off">비활성화</span></div>
+          <p class="off-reason"><b>FINRA Margin Statistics</b>는 월 1회 엑셀·PDF로만 공표되고 공개 API가 없어요. 브라우저가 직접 받아올 수 있는 실시간 경로가 없습니다.</p>
+          <div class="off-rows" aria-hidden="true"><span><b>신용잔고</b>—</span><span><b>전월 대비</b>—</span><span><b>Free Credit</b>—</span></div>
+          <p class="off-foot">공식 자료 <a href="https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics" target="_blank" rel="noopener noreferrer">FINRA Margin Statistics ↗</a> · 월간 정적 파일</p>
+        </article>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
         <h2><span class="mark" aria-hidden="true"></span>데이터 출처</h2>
-        <p>항목별 출처와 기준일시</p>
+        <p>항목별 경로와 방식</p>
       </div>
       <div class="sources">
         <div class="tbl-wrap">
           <table class="tbl" id="tblSources">
-            <thead><tr><th scope="col">항목</th><th scope="col">출처</th><th scope="col">기준일시</th></tr></thead>
-            <tbody></tbody>
+            <caption>무료 · 키 없음 · 브라우저 직접 로드</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">출처</th><th scope="col">방식</th><th scope="col">상태</th></tr></thead>
+            <tbody>
+              <tr><td>S&amp;P500 · 나스닥100</td><td>TradingView (FOREXCOM CFD)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
+              <tr><td>VIX</td><td>TradingView (Capital.com)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
+              <tr><td>원/달러</td><td>TradingView (FX_IDC) + ExchangeRate-API</td><td>위젯 + 브라우저 fetch (CORS *)</td><td><span class="badge live">실시간</span> <span class="badge daily">기준환율 일 1회</span></td></tr>
+              <tr><td>WTI · 브렌트</td><td>TradingView (TVC)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
+              <tr><td>미 10년물 · 한 10년물</td><td>TradingView (OTC Bonds)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
+              <tr><td>미국 일별 공매도 비중</td><td>FINRA CNMS 일별 파일</td><td>브라우저 fetch + 합산</td><td><span class="badge live">일 1회</span></td></tr>
+              <tr class="dim"><td>코스피 · 코스닥</td><td>KRX (TradingView 위젯 차단)</td><td>—</td><td><span class="badge off">비활성화</span></td></tr>
+              <tr class="dim"><td>국내 예탁금 · 신용 · 미수</td><td>금융투자협회 FreeSIS</td><td>—</td><td><span class="badge off">비활성화</span></td></tr>
+              <tr class="dim"><td>국내 공매도 비율</td><td>KRX 정보데이터시스템</td><td>—</td><td><span class="badge off">비활성화</span></td></tr>
+              <tr class="dim"><td>미국 월별 신용잔고</td><td>FINRA Margin Statistics</td><td>—</td><td><span class="badge off">비활성화</span></td></tr>
+            </tbody>
           </table>
         </div>
-        <p class="tbl-note">
-          수집 스크립트는 <b>macro-work/collect.py</b>, 페이지 빌드는 <b>macro-work/build.py</b>가 맡습니다.
-          값이 비어 있는 항목은 그날 데이터가 아직 공표되지 않았거나 수집에 실패한 경우입니다.
-        </p>
       </div>
     </section>
   </main>
@@ -533,355 +694,385 @@
           </svg>
           Puffio
         </div>
-        <p class="foot-note">
-          코스피·코스닥·해외지수·환율·유가·금리는 <strong>Yahoo Finance</strong>와 <strong>네이버 증권</strong>,
-          국내 예탁금·신용융자·미수금은 <strong>금융투자협회 FreeSIS</strong>, 미국 신용잔고와 공매도는
-          <strong>FINRA</strong> 공개 자료에서 받았습니다. 지수는 지연·휴장에 따라 값이 조금 다를 수 있고,
-          이 페이지는 <strong>참고용 정보 정리</strong>이며 투자 판단의 책임은 이용자에게 있습니다.
-        </p>
+        <p class="foot-note">지수·환율·금리·유가는 <strong>TradingView</strong>가 제공하는 무료 임베드 위젯에서, 원/달러 기준환율은 <strong>ExchangeRate-API</strong> 무료 엔드포인트에서, 미국 일별 공매도는 <strong>FINRA</strong> 공개 파일에서 브라우저가 직접 받아옵니다. 값은 각 시장 사정에 따라 지연될 수 있고, 이 페이지는 <strong>참고용 정보 정리</strong>이며 투자 판단의 책임은 이용자에게 있습니다.</p>
       </div>
-      <div class="updated">마지막 업데이트 <strong id="footUpdated">-</strong></div>
+      <div class="updated">마지막 새로고침 <strong id="footUpdated">-</strong></div>
     </div>
   </footer>
 </div>
 
 <script>
-window.PUFFIO_MACRO = {"generated_at":"2026-12-11T18:24:17+09:00","items":{"kospi":{"id":"kospi","name":"코스피","symbol":"^KS11","market":"KRX","tz":"KST","value":5064.32,"change":-286.77,"change_pct":-5.36,"dec":2,"unit":"pt","as_of":"2026-12-11T15:32:30+09:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/^KS11","series":[{"d":"2026-12-04","c":5241.55},{"d":"2026-12-07","c":5223.94},{"d":"2026-12-08","c":5328.41},{"d":"2026-12-09","c":5260.88},{"d":"2026-12-10","c":5351.09},{"d":"2026-12-11","c":5064.32}]},"kosdaq":{"id":"kosdaq","name":"코스닥","symbol":"^KQ11","market":"KRX","tz":"KST","value":707.88,"change":-25.9,"change_pct":-3.53,"dec":2,"unit":"pt","as_of":"2026-12-11T15:33:00+09:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/^KQ11","series":[{"d":"2026-12-04","c":711.39},{"d":"2026-12-07","c":707.27},{"d":"2026-12-08","c":729.53},{"d":"2026-12-09","c":724.63},{"d":"2026-12-10","c":733.78},{"d":"2026-12-11","c":707.88}]},"sp500":{"id":"sp500","name":"S&P 500","symbol":"^GSPC","market":"US","tz":"ET","value":7046.57,"change":-211.5,"change_pct":-2.91,"dec":2,"unit":"pt","as_of":"2026-12-10T16:26:47-05:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/^GSPC","series":[{"d":"2026-12-03","c":7405.98},{"d":"2026-12-04","c":7297.07},{"d":"2026-12-07","c":7222.54},{"d":"2026-12-08","c":7257.08},{"d":"2026-12-09","c":7258.07},{"d":"2026-12-10","c":7046.57}]},"nasdaq":{"id":"nasdaq","name":"나스닥","symbol":"^IXIC","market":"US","tz":"ET","value":23334.34,"change":-729.04,"change_pct":-3.03,"dec":2,"unit":"pt","as_of":"2026-12-10T17:15:59-05:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/^IXIC","series":[{"d":"2026-12-03","c":24773.02},{"d":"2026-12-04","c":24186.78},{"d":"2026-12-07","c":23826.04},{"d":"2026-12-08","c":24026.11},{"d":"2026-12-09","c":24063.38},{"d":"2026-12-10","c":23334.34}]},"usdkrw":{"id":"usdkrw","name":"원/달러","symbol":"KRW=X","market":"FX","tz":"KST","value":1325.54,"change":8.44,"change_pct":0.64,"dec":2,"unit":"원","as_of":"2026-12-11T09:24:07+00:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/KRW=X","series":[{"d":"2026-12-04","c":1316.39},{"d":"2026-12-07","c":1315.91},{"d":"2026-12-08","c":1311.71},{"d":"2026-12-09","c":1317.26},{"d":"2026-12-10","c":1317.1},{"d":"2026-12-11","c":1325.54}]},"vix":{"id":"vix","name":"VIX 공포지수","symbol":"^VIX","market":"US","tz":"CT","value":27.57,"change":1.34,"change_pct":5.11,"dec":2,"unit":"pt","as_of":"2026-12-11T03:09:01-06:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/^VIX","series":[{"d":"2026-12-04","c":21.67},{"d":"2026-12-07","c":23.26},{"d":"2026-12-08","c":21.83},{"d":"2026-12-09","c":20.73},{"d":"2026-12-10","c":26.23},{"d":"2026-12-11","c":27.57}]},"wti":{"id":"wti","name":"WTI 원유","symbol":"CL=F","market":"US","tz":"ET","value":77.87,"change":-4.04,"change_pct":-4.93,"dec":2,"unit":"$","as_of":"2026-12-11T04:14:05-05:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/CL=F","series":[{"d":"2026-12-04","c":83.15},{"d":"2026-12-07","c":81.59},{"d":"2026-12-08","c":82.29},{"d":"2026-12-09","c":82.01},{"d":"2026-12-10","c":81.91},{"d":"2026-12-11","c":77.87}]},"brent":{"id":"brent","name":"브렌트유","symbol":"BZ=F","market":"US","tz":"ET","value":84.08,"change":-6.1,"change_pct":-6.76,"dec":2,"unit":"$","as_of":"2026-12-11T04:13:36-05:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/BZ=F","series":[{"d":"2026-12-04","c":91.63},{"d":"2026-12-07","c":89.89},{"d":"2026-12-08","c":90.75},{"d":"2026-12-09","c":89.7},{"d":"2026-12-10","c":90.18},{"d":"2026-12-11","c":84.08}]},"kr10y":{"id":"kr10y","name":"한국 국고채 10년","symbol":"KR10YT=RR","market":"KR","tz":"KST","value":3.645,"change":-0.075,"change_pct":-2.02,"dec":3,"unit":"%","as_of":"2026-12-11T16:18:50+09:00","source":"네이버 증권 해외금리","source_url":"https://stock.naver.com/market/marketindex","series":[{"d":"2026-12-04","c":3.93},{"d":"2026-12-07","c":3.896},{"d":"2026-12-08","c":3.819},{"d":"2026-12-09","c":3.751},{"d":"2026-12-10","c":3.72},{"d":"2026-12-11","c":3.645}]},"us10y":{"id":"us10y","name":"미국 국채 10년","symbol":"US10YT=RR","market":"US","tz":"ET","value":4.891,"change":-0.038,"change_pct":-0.77,"dec":3,"unit":"%","as_of":"2026-12-11T04:19:44-05:00","source":"네이버 증권 해외금리","source_url":"https://stock.naver.com/market/marketindex","series":[{"d":"2026-12-04","c":5.022},{"d":"2026-12-07","c":5.004},{"d":"2026-12-08","c":5.004},{"d":"2026-12-09","c":4.937},{"d":"2026-12-10","c":4.911},{"d":"2026-12-11","c":4.891}],"cross_check":{"source":"Yahoo Finance ^TNX","value":4.929}}},"kr_funds_naver":{"source":"네이버 증권 증시자금동향","source_url":"https://stock.naver.com/market/stock/kr/deposit","unit":"억원","rows":[{"date":"2026-12-09","deposit":903080,"credit_loan":244528},{"date":"2026-12-08","deposit":913259,"credit_loan":243928},{"date":"2026-12-07","deposit":924240,"credit_loan":241463},{"date":"2026-12-04","deposit":915777,"credit_loan":241953},{"date":"2026-12-03","deposit":904695,"credit_loan":241618},{"date":"2026-12-02","deposit":917153,"credit_loan":241023}],"as_of":"2026-12-09"},"kr_credit_kofia":{"_note":"금융투자협회 FreeSIS(종합통계포털) 화면에서 직접 읽은 값. 단위 백만원. 셸에서 freesis.kofia.or.kr 로 바로 접속이 막혀( TCP 차단 ) 브라우저로 조회했다. 갱신 방법은 macro-work/README.md 참고.","source":"금융투자협회 FreeSIS · 주식 > 증시자금 > 증시자금추이 / 주식 > 신용공여현황 > 신용공여 잔고 추이","source_url":"https://freesis.kofia.or.kr/","unit":"백만원","fetched_at":"2026-12-11T18:30:00+09:00","funds":[{"date":"2026-12-10","deposit":92315702,"unpaid":854615,"forced_sale":3806,"forced_pct":0.4},{"date":"2026-12-09","deposit":90307982,"unpaid":951914,"forced_sale":20616,"forced_pct":2.1},{"date":"2026-12-08","deposit":91325878,"unpaid":970518,"forced_sale":3590,"forced_pct":0.4},{"date":"2026-12-07","deposit":92424029,"unpaid":867954,"forced_sale":1971,"forced_pct":0.2},{"date":"2026-12-04","deposit":91577728,"unpaid":881301,"forced_sale":2442,"forced_pct":0.3},{"date":"2026-12-03","deposit":90469544,"unpaid":849322,"forced_sale":3656,"forced_pct":0.4}],"credit":[{"date":"2026-12-10","loan_total":24982051,"loan_kospi":18968629,"loan_kosdaq":6013422,"short_total":36661},{"date":"2026-12-09","loan_total":24907200,"loan_kospi":18910645,"loan_kosdaq":5996555,"short_total":35484},{"date":"2026-12-08","loan_total":24846105,"loan_kospi":18860839,"loan_kosdaq":5985266,"short_total":34864},{"date":"2026-12-07","loan_total":24611509,"loan_kospi":18715673,"loan_kosdaq":5895836,"short_total":44134},{"date":"2026-12-04","loan_total":24607820,"loan_kospi":18717338,"loan_kosdaq":5890483,"short_total":36522},{"date":"2026-12-03","loan_total":24567568,"loan_kospi":18735354,"loan_kosdaq":5832214,"short_total":34124}],"last_checked":"2026-12-11 18:30 KST — 증시자금추이·신용공여 잔고 추이 모두 2026-12-10(목) 결제일치가 새로 공표되어 반영(08:45 조회 때는 아직 12-09까지였음). 최신: 투자자예탁금 92조 3,157억원(전일 대비 +2조 78억, +2.22%), 위탁매매 미수금 8,546억원(반대매매 3,806백만원·비중 0.4%), 신용거래융자 24조 9,821억원(유가증권 18조 9,686억·코스닥 6조 13억, 전일 대비 +748억), 신용거래대주 367억원.","rows":[{"date":"2026-12-10","deposit":92315702,"unpaid":854615,"forced_sale":3806,"forced_pct":0.4,"loan_total":24982051,"loan_kospi":18968629,"loan_kosdaq":6013422,"short_total":36661},{"date":"2026-12-09","deposit":90307982,"unpaid":951914,"forced_sale":20616,"forced_pct":2.1,"loan_total":24907200,"loan_kospi":18910645,"loan_kosdaq":5996555,"short_total":35484},{"date":"2026-12-08","deposit":91325878,"unpaid":970518,"forced_sale":3590,"forced_pct":0.4,"loan_total":24846105,"loan_kospi":18860839,"loan_kosdaq":5985266,"short_total":34864},{"date":"2026-12-07","deposit":92424029,"unpaid":867954,"forced_sale":1971,"forced_pct":0.2,"loan_total":24611509,"loan_kospi":18715673,"loan_kosdaq":5895836,"short_total":44134},{"date":"2026-12-04","deposit":91577728,"unpaid":881301,"forced_sale":2442,"forced_pct":0.3,"loan_total":24607820,"loan_kospi":18717338,"loan_kosdaq":5890483,"short_total":36522},{"date":"2026-12-03","deposit":90469544,"unpaid":849322,"forced_sale":3656,"forced_pct":0.4,"loan_total":24567568,"loan_kospi":18735354,"loan_kosdaq":5832214,"short_total":34124}],"as_of":"2026-12-10"},"us_margin":{"source":"FINRA Margin Statistics (Rule 4521)","source_url":"https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics","unit":"백만 달러","rows":[{"month":"Nov-26","debit":1360714,"free_cash":214410,"free_margin":212700,"mom":-87646,"yoy":146393,"yoy_month":"Nov-25"},{"month":"Oct-26","debit":1448360,"free_cash":210290,"free_margin":212890,"mom":-31694},{"month":"Sep-26","debit":1480054,"free_cash":215328,"free_margin":218581,"mom":26222},{"month":"Aug-26","debit":1453832,"free_cash":207641,"free_margin":217499,"mom":36607},{"month":"Jul-26","debit":1417225,"free_cash":205132,"free_margin":217305,"mom":-84847},{"month":"Jun-26","debit":1502072,"free_cash":217441,"free_margin":223412,"mom":86515},{"month":"May-26","debit":1415557,"free_cash":206600,"free_margin":217256,"mom":111276},{"month":"Apr-26","debit":1304281,"free_cash":217836,"free_margin":215445,"mom":83359},{"month":"Mar-26","debit":1220922,"free_cash":221860,"free_margin":205600,"mom":-32270},{"month":"Feb-26","debit":1253192,"free_cash":205060,"free_margin":200047,"mom":-25850},{"month":"Jan-26","debit":1279042,"free_cash":203700,"free_margin":196911,"mom":53445},{"month":"Dec-25","debit":1225597,"free_cash":211720,"free_margin":199762,"mom":11276},{"month":"Nov-25","debit":1214321,"free_cash":202131,"free_margin":194418,"mom":null}],"as_of":"Nov-26","note":"FINRA는 기준월 다음 달 셋째 주에 공표한다. 값은 고객 증권계좌 신용잔고(Debit Balances)와 미수금 성격의 Free Credit Balances."},"short_us":{"source":"FINRA Daily Short Sale Volume (CNMS)","source_url":"https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data","rows":[{"date":"2026-12-10","ratio":50.39,"short_vol":4127857066,"total_vol":8192148643,"symbols":12349},{"date":"2026-12-09","ratio":49.47,"short_vol":3936210228,"total_vol":7956149631,"symbols":12324},{"date":"2026-12-08","ratio":50.09,"short_vol":3926841180,"total_vol":7839944224,"symbols":12354},{"date":"2026-12-07","ratio":48.65,"short_vol":3716072123,"total_vol":7638654770,"symbols":12374},{"date":"2026-12-04","ratio":49.3,"short_vol":3873194675,"total_vol":7855708393,"symbols":12368},{"date":"2026-12-03","ratio":50.13,"short_vol":4553448591,"total_vol":9083740005,"symbols":12365}],"as_of":"2026-12-10","note":"합산 방식: 그날 CNMS 파일의 종목별 ShortVolume 합 ÷ TotalVolume 합. 호가 유동성 공급을 위한 마켓메이커 공매도가 포함돼 '하락 베팅' 비중과는 다르다."},"short_kr":{"status":"unavailable","reason":"KRX 정보데이터시스템이 2026-12 기준 로그인(회원)을 요구해 시장 전체 공매도 통계를 공개 경로로 받을 수 없다. 네이버 증권도 종목별 공매도만 제공한다.","source_url":"https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201020506","checked_at":"2026-12-11 18:24"},"errors":[],"summary":{"lines":["코스피 5,064.32 (-5.36%), 코스닥 707.88 (-3.53%).","원/달러 1,325.54원 (+0.64%).","VIX 27.57, 변동성은 경계 구간.","미국 10년물 4.891%, 한국 국고채 10년물 3.645%.","국내 신용거래융자 24.98조원, 전일보다 749억원 증가.","위탁매매 미수금 8,546억원, 반대매매 비중 0.4%로 낮은 수준.","미국 증권계좌 신용잔고 1.36조 달러(2026년 11월) · 전월 -88십억 달러 · 1년 전 +146십억 달러.","미국 공매도 체결 비중(합산) 50.39%(2026-12-10)."],"tone":"down","headline":"코스피 -5.36%"}};
-</script>
-<script>
 (function () {
   "use strict";
-  var D = window.PUFFIO_MACRO || {};
-  var ITEMS = D.items || {};
+  var root = document.documentElement;
 
   function $(id) { return document.getElementById(id); }
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
   function num(v, dec) {
     if (v == null || isNaN(v)) return "-";
     return Number(v).toLocaleString("ko-KR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
   }
   function sign(v, dec) {
     if (v == null || isNaN(v)) return "-";
-    var s = num(Math.abs(v), dec);
-    return (v > 0 ? "+" : (v < 0 ? "−" : "")) + s;
+    return (v > 0 ? "+" : (v < 0 ? "\u2212" : "")) + num(Math.abs(v), dec);
   }
   function cls(v) { return v > 0 ? "up" : (v < 0 ? "down" : "flat"); }
-  function arrow(v) { return v > 0 ? "▲" : (v < 0 ? "▼" : "■"); }
-
-  var MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
-  function krMonth(label) {
-    if (!label || label.indexOf("-") === -1) return label || "-";
-    return "20" + label.slice(4) + "년 " + MON[label.slice(0, 3)] + "월";
-  }
+  function themeNow() { return root.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
 
   function kstStamp(iso) {
     if (!iso) return "-";
     var d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace("T", " ");
-    var parts = new Intl.DateTimeFormat("ko-KR", {
+    var f = new Intl.DateTimeFormat("ko-KR", {
       timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit",
       hour: "2-digit", minute: "2-digit", hour12: false
     }).formatToParts(d);
     var o = {};
-    parts.forEach(function (p) { o[p.type] = p.value; });
-    return o.month + "." + o.day + " " + o.hour + ":" + o.minute + " KST";
+    f.forEach(function (p) { o[p.type] = p.value; });
+    return o.month + "." + o.day + " " + o.hour + ":" + o.minute;
   }
-  function stampLocal(iso, tz) {
-    if (!iso) return "-";
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace("T", " ");
-    var m = /([+-])(\d{2}):(\d{2})$/.exec(iso);
-    if (!tz || tz === "KST" || !m) return kstStamp(iso);
-    var sign = m[1] === "-" ? -1 : 1;
-    var shift = sign * (Number(m[2]) * 60 + Number(m[3])) * 60000;
-    var t = new Date(d.getTime() + shift);
-    function p2(n) { return (n < 10 ? "0" : "") + n; }
-    return p2(t.getUTCMonth() + 1) + "." + p2(t.getUTCDate()) + " " +
-      p2(t.getUTCHours()) + ":" + p2(t.getUTCMinutes()) + " " + tz;
-  }
-  function kstDate(iso) {
-    if (!iso) return "-";
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return String(iso).slice(0, 10);
-    var parts = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
-    var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
-    return o.year + "-" + o.month + "-" + o.day;
+  function kstClock(d) {
+    var f = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).formatToParts(d || new Date());
+    var o = {};
+    f.forEach(function (p) { o[p.type] = p.value; });
+    return o.hour + ":" + o.minute + ":" + o.second;
   }
 
-  /* --- sparkline ------------------------------------------------------- */
-  function spark(series, up) {
-    if (!series || series.length < 2) return "";
-    var vals = series.map(function (p) { return p.c; });
-    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-    var span = max - min || 1;
-    var W = 300, H = 42, pad = 3;
-    var pts = vals.map(function (v, i) {
-      var x = pad + (W - pad * 2) * (i / (vals.length - 1));
-      var y = H - pad - (H - pad * 2) * ((v - min) / span);
-      return [x, y];
-    });
-    var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
-    var area = line + " L" + pts[pts.length - 1][0].toFixed(1) + " " + H + " L" + pts[0][0].toFixed(1) + " " + H + " Z";
-    var color = up ? "var(--up)" : "var(--down)";
-    var gid = "sg" + Math.random().toString(36).slice(2, 8);
-    return '<svg class="spark" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="' + color + '" stop-opacity=".22"/>' +
-      '<stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
-      '<path d="' + area + '" fill="url(#' + gid + ')"/>' +
-      '<path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="' + pts[pts.length - 1][0].toFixed(1) + '" cy="' + pts[pts.length - 1][1].toFixed(1) + '" r="2.6" fill="' + color + '"/>' +
-      '</svg>';
+  function chip(key, state, text) {
+    var el = document.querySelector('[data-chip="' + key + '"]');
+    if (!el) return;
+    el.className = "live-chip " + (state || "");
+    var b = el.querySelector("b");
+    if (b) b.textContent = text;
   }
 
-  var MKT = { KRX: "KRX", US: "US", FX: "FX" };
+  window.PUFFIO = {
+    $: $, pad: pad, num: num, sign: sign, cls: cls,
+    themeNow: themeNow, kstStamp: kstStamp, kstClock: kstClock, chip: chip
+  };
 
-  function quoteCard(id) {
-    var it = ITEMS[id];
-    if (!it) return "";
-    var c = cls(it.change_pct);
-    return '<article class="quote">' +
-      '<div class="q-top"><h3 class="q-name">' + esc(it.name) + '</h3>' +
-      '<span class="q-mkt">' + esc(MKT[it.market] || it.market) + '</span></div>' +
-      '<div class="q-val"><b class="' + c + '">' + num(it.value, it.dec) +
-      (it.unit === "%" ? "<small style=\"font-size:14px;font-weight:700\">%</small>" : "") + '</b>' +
-      '<span class="' + c + '">' + arrow(it.change_pct) + " " + sign(it.change, it.dec) +
-      " (" + sign(it.change_pct, 2) + "%)</span></div>" +
-      spark(it.series, (it.change_pct || 0) >= 0) +
-      '<p class="q-foot"><b>' + esc(it.source) + '</b> · ' + esc(stampLocal(it.as_of, it.tz)) + '</p>' +
-      '</article>';
-  }
-
-  /* --- stats ----------------------------------------------------------- */
-  function statTile(label, value, sub, subCls) {
-    return '<div class="stat"><dt>' + esc(label) + '</dt><dd>' + value +
-      (sub ? '<small class="' + (subCls || "flat") + '">' + sub + '</small>' : "") + '</dd></div>';
-  }
-
-  function renderStats() {
-    var html = "";
-    ["kospi", "kosdaq", "usdkrw", "vix"].forEach(function (k) {
-      var it = ITEMS[k];
-      if (!it) return;
-      html += statTile(it.name, num(it.value, it.dec),
-        arrow(it.change_pct) + " " + sign(it.change_pct, 2) + "%", cls(it.change_pct));
-    });
-    $("stats").innerHTML = html;
-  }
-
-  /* --- summary --------------------------------------------------------- */
-  function renderSummary() {
-    var s = D.summary || {};
-    $("sumHeadline").textContent = s.headline || "요약 없음";
-    var tone = $("sumTone");
-    tone.className = "chip " + (s.tone === "up" ? "up" : (s.tone === "down" ? "down" : ""));
-    $("sumLines").innerHTML = (s.lines || []).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
-    $("sumFoot").textContent = "위 문장은 아래 카드·표의 숫자를 그대로 옮겨 자동 생성했습니다. 기준 " +
-      (ITEMS.kospi ? kstDate(ITEMS.kospi.as_of) + " " + kstStamp(ITEMS.kospi.as_of).split(" ")[1] : "-") + ".";
-  }
-
-  /* --- rates table ----------------------------------------------------- */
-  function renderRates() {
-    var ids = ["wti", "brent", "us10y", "kr10y"];
-    var dates = [];
-    ids.forEach(function (id) {
-      (ITEMS[id] && ITEMS[id].series || []).forEach(function (p) {
-        if (dates.indexOf(p.d) === -1) dates.push(p.d);
-      });
-    });
-    dates.sort();
-    dates = dates.slice(-5);
-    var body = dates.map(function (d) {
-      var cells = ids.map(function (id) {
-        var it = ITEMS[id];
-        var p = it && (it.series || []).filter(function (x) { return x.d === d; })[0];
-        if (!p) return '<td class="mut">-</td>';
-        var dec = it.dec;
-        return "<td>" + num(p.c, dec) + "</td>";
-      }).join("");
-      return "<tr><td>" + d.slice(5).replace("-", ".") + "</td>" + cells + "</tr>";
-    }).join("");
-    $("tblRates").querySelector("tbody").innerHTML = body;
-  }
-
-  /* --- domestic funds -------------------------------------------------- */
-  function renderFunds() {
-    var k = D.kr_credit_kofia || {};
-    var rows = k.rows || [];
-    if (!rows.length) {
-      $("fundsNote").textContent = "금융투자협회 데이터를 아직 받지 못했습니다(data/kofia.json 확인).";
-      return;
-    }
-    var r0 = rows[0], r1 = rows[1] || {};
-    var diffLoan = (r0.loan_total && r1.loan_total) ? r0.loan_total - r1.loan_total : null;
-    $("statsFunds").innerHTML =
-      statTile("투자자예탁금", (r0.deposit / 1e6).toFixed(2) + '<span class="unit">조</span>',
-        sign(diffLoan == null ? null : (r0.deposit - r1.deposit) / 1e2, 0) + "억 (전일)", cls(r0.deposit - (r1.deposit || r0.deposit))) +
-      statTile("신용거래융자", (r0.loan_total / 1e6).toFixed(2) + '<span class="unit">조</span>',
-        sign(diffLoan == null ? null : diffLoan / 1e2, 0) + "억 (전일)", cls(diffLoan)) +
-      statTile("위탁매매 미수금", (r0.unpaid / 1e2).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + '<span class="unit">억</span>',
-        "반대매매 " + r0.forced_pct + "%", (r0.forced_pct || 0) >= 1 ? "up" : "flat");
-
-    var body = rows.slice(0, 5).map(function (r, i) {
-      var d = (r.deposit / 1e6).toFixed(2);
-      var l = (r.loan_total / 1e6).toFixed(2);
-      var u = Math.round(r.unpaid / 1e2).toLocaleString("ko-KR");
-      return "<tr" + (i === 0 ? ' class="now"' : "") + ">" +
-        "<td>" + r.date.slice(5).replace("-", ".") + "</td>" +
-        "<td>" + d + "</td>" +
-        "<td>" + l + "</td>" +
-        "<td>" + u + "</td>" +
-        "<td class=\"hide-sm\">" + Math.round(r.forced_sale / 1e2).toLocaleString("ko-KR") + " <span class=\"mut\">(" + r.forced_pct + "%)</span></td>" +
-        "</tr>";
-    }).join("");
-    $("tblFunds").querySelector("tbody").innerHTML = body;
-    $("fundsAsOf").textContent = r0.date + " 기준 · 단위 조원/억원";
-    $("fundsNote").innerHTML = "출처 <b>금융투자협회 FreeSIS</b> 증시자금추이·신용공여 잔고 추이(결제일 기준). " +
-      "신용융자는 신용거래융자 전체(유가증권 " + (r0.loan_kospi / 1e6).toFixed(2) + "조 · 코스닥 " + (r0.loan_kosdaq / 1e6).toFixed(2) + "조)이고, " +
-      "네이버 증시자금동향의 신용잔고(" +
-      (function () {
-        var n = (D.kr_funds_naver || {}).rows || [];
-        return n.length ? (n[0].credit_loan / 1e4).toFixed(2) + "조" : "-";
-      })() + ")와는 집계 기준이 달라 값이 다릅니다. " +
-      "위탁매매 미수금은 2023년 11월부터 정의가 바뀐 계열입니다. 좁은 화면에서는 반대매매 열이 접힙니다.";
-  }
-
-  /* --- US margin ------------------------------------------------------- */
-  function renderUS() {
-    var m = D.us_margin || {};
-    var rows = m.rows || [];
-    if (!rows.length) {
-      $("usNote").textContent = "FINRA 표를 받지 못했습니다.";
-      return;
-    }
-    var r0 = rows[0];
-    $("statsUS").innerHTML =
-      statTile("신용잔고", (r0.debit / 1e6).toFixed(2) + '<span class="unit">조$</span>', krMonth(r0.month) + " 기준", "flat") +
-      statTile("전월 대비", (r0.mom == null ? "-" : sign(r0.mom / 1e3, 0)) + '<span class="unit">십억$</span>', "직전월 " + krMonth(rows[1].month), cls(r0.mom)) +
-      statTile("전년 대비", (r0.yoy == null ? "-" : sign(r0.yoy / 1e3, 0)) + '<span class="unit">십억$</span>', (r0.yoy_month ? krMonth(r0.yoy_month) : "-") + " 대비", cls(r0.yoy));
-
-    var body = rows.slice(0, 6).map(function (r, i) {
-      return "<tr" + (i === 0 ? ' class="now"' : "") + ">" +
-        "<td>" + krMonth(r.month) + "</td>" +
-        "<td>" + (r.debit / 1e3).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "</td>" +
-        "<td class=\"" + cls(r.mom) + "\">" + (r.mom == null ? "-" : sign(r.mom / 1e3, 0)) + "</td>" +
-        "<td class=\"hide-sm\">" + (r.free_cash / 1e3).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "</td>" +
-        "<td class=\"hide-sm\">" + (r.free_margin / 1e3).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "</td>" +
-        "</tr>";
-    }).join("");
-    $("tblUS").querySelector("tbody").innerHTML = body;
-    $("usAsOf").textContent = krMonth(r0.month) + " 기준";
-    $("usNote").innerHTML = "출처 <b>FINRA Margin Statistics</b>(Rule 4521). " + esc(m.note || "") +
-      " 공표 주기 때문에 한국 신용잔고보다 <b>한 달 이상 늦습니다</b>. 좁은 화면에서는 Free Credit 열이 접힙니다.";
-  }
-
-  /* --- short selling --------------------------------------------------- */
-  function renderShort() {
-    var s = D.short_us || {};
-    var rows = s.rows || [];
-    if (rows.length) {
-      var r0 = rows[0], r1 = rows[1] || {};
-      $("shortUSVal").textContent = num(r0.ratio, 2) + "%";
-      var d = (r1.ratio != null) ? r0.ratio - r1.ratio : null;
-      $("shortUSChg").textContent = d == null ? "" : (arrow(d) + " " + sign(d, 2) + "p (전일)");
-      $("shortUSChg").className = cls(d);
-      $("shortUSAsOf").textContent = r0.date + " 기준";
-      $("tblShortUS").querySelector("tbody").innerHTML = rows.slice(0, 5).map(function (r, i) {
-        return "<tr" + (i === 0 ? ' class="now"' : "") + ">" +
-          "<td>" + r.date.slice(5).replace("-", ".") + "</td>" +
-          "<td>" + num(r.ratio, 2) + "%</td>" +
-          "<td class=\"hide-sm\">" + (r.short_vol / 1e6).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "M</td>" +
-          "<td>" + (r.total_vol / 1e6).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "M</td>" +
-          "</tr>";
-      }).join("");
-      $("shortUSNote").innerHTML = "출처 <b>FINRA Daily Short Sale Volume</b>(CNMS). " + esc(s.note || "") +
-        " 좁은 화면에서는 체결량 열이 접힙니다.";
-    }
-    var k = D.short_kr || {};
-    $("shortKRText").innerHTML = esc(k.reason || "확인하지 못했습니다.") +
-      (k.source_url ? ' <a href="' + esc(k.source_url) + '" target="_blank" rel="noopener noreferrer">KRX 정보데이터시스템 ↗</a>' : "");
-    $("shortKRChecked").textContent = k.checked_at || "-";
-  }
-
-  /* --- sources --------------------------------------------------------- */
-  function renderSources() {
-    var rows = [];
-    ["kospi", "kosdaq", "sp500", "nasdaq", "usdkrw", "vix", "wti", "brent", "us10y", "kr10y"].forEach(function (id) {
-      var it = ITEMS[id];
-      if (!it) return;
-      rows.push({ k: it.name, s: it.source + (it.symbol ? " · " + it.symbol : ""), u: it.source_url, t: stampLocal(it.as_of, it.tz) });
-    });
-    var k = D.kr_credit_kofia || {};
-    if (k.rows && k.rows.length) {
-      rows.push({ k: "국내 신용·미수", s: "금융투자협회 FreeSIS", u: k.source_url, t: k.rows[0].date + " (결제일 기준)" });
-    }
-    var m = D.us_margin || {};
-    if (m.rows && m.rows.length) {
-      rows.push({ k: "미국 신용잔고", s: "FINRA Margin Statistics", u: m.source_url, t: krMonth(m.rows[0].month) + " 기준월" });
-    }
-    var sh = D.short_us || {};
-    if (sh.rows && sh.rows.length) {
-      rows.push({ k: "미국 공매도 비중", s: "FINRA Daily Short Sale Volume", u: sh.source_url, t: sh.rows[0].date });
-    }
-    $("tblSources").querySelector("tbody").innerHTML = rows.map(function (r) {
-      var src = r.u
-        ? '<a href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.s) + ' ↗</a>'
-        : esc(r.s);
-      return "<tr><td>" + esc(r.k) + "</td><td>" + src + "</td><td>" + esc(r.t) + "</td></tr>";
-    }).join("");
-  }
-
-  /* --- meta ------------------------------------------------------------ */
-  function renderMeta() {
-    if (D.generated_at) {
-      $("metaGenerated").textContent = kstStamp(D.generated_at);
-    }
-    var set = {};
-    Object.keys(ITEMS).forEach(function (k) { set[ITEMS[k].source] = 1; });
-    if ((D.kr_credit_kofia || {}).rows) set["금융투자협회 FreeSIS"] = 1;
-    if ((D.us_margin || {}).rows) set["FINRA"] = 1;
-    if ((D.short_us || {}).rows) set["FINRA"] = 1;
-    $("metaSources").textContent = Object.keys(set).length + "곳";
-    $("footUpdated").textContent = D.generated_at ? kstDate(D.generated_at) + " " + kstStamp(D.generated_at).split(" ")[1].replace("KST", "").trim() : "-";
-  }
-
-  /* --- theme ----------------------------------------------------------- */
-  var root = document.documentElement;
-  var themeBtn = $("themeBtn");
-  var themeLabel = $("themeLabel");
+  /* ── theme toggle ─────────────────────────────────────────── */
+  var btn = $("themeBtn");
+  var label = $("themeLabel");
   function applyTheme(mode) {
     root.setAttribute("data-theme", mode);
-    themeLabel.textContent = mode === "dark" ? "다크" : "라이트";
-    themeBtn.setAttribute("aria-label", mode === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+    if (label) label.textContent = mode === "dark" ? "다크" : "라이트";
+    if (btn) btn.setAttribute("aria-label", mode === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", mode === "dark" ? "#131218" : "#fbfaf7");
   }
   var saved = null;
   try { saved = window.localStorage.getItem("puffio-theme"); } catch (e) { saved = null; }
-  if (!saved) saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  if (!saved) saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   applyTheme(saved);
-  themeBtn.addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { window.localStorage.setItem("puffio-theme", next); } catch (e) {}
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var next = themeNow() === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { window.localStorage.setItem("puffio-theme", next); } catch (e) {}
+      document.dispatchEvent(new CustomEvent("puffio:theme", { detail: next }));
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var P = window.PUFFIO;
+  var hosts = [];
+
+  /* TradingView 공식 임베드 로더 — 위젯 컨테이너를 비우고 스크립트를 다시 넣는다.
+     테마를 바꾸면 호출한 쪽에서 다시 mount 해 색을 맞춘다. */
+  function mount(id, file, cfgFn) {
+    var host = P.$(id);
+    if (!host) return;
+    if (hosts.indexOf(id) === -1) hosts.push(id);
+    host.innerHTML = "";
+    var ph = document.createElement("div");
+    ph.className = "tv-loading";
+    ph.textContent = "TradingView 위젯 불러오는 중…";
+    host.appendChild(ph);
+    var box = document.createElement("div");
+    box.className = "tradingview-widget-container";
+    var inner = document.createElement("div");
+    inner.className = "tradingview-widget-container__widget";
+    box.appendChild(inner);
+    var s = document.createElement("script");
+    s.type = "text/javascript";
+    s.async = true;
+    s.src = "https://s3.tradingview.com/external-embedding/" + file;
+    s.textContent = JSON.stringify(cfgFn(P.themeNow()));
+    box.appendChild(s);
+    host.appendChild(box);
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (host.querySelector("iframe")) {
+        clearInterval(timer);
+        if (ph.parentNode) ph.parentNode.removeChild(ph);
+      } else if (tries > 60) {
+        clearInterval(timer);
+      }
+    }, 500);
+  }
+
+  function loaded(id) {
+    var host = P.$(id);
+    return !!(host && host.querySelector("iframe"));
+  }
+
+  window.PUFFIO_TV = { mount: mount, loaded: loaded, hosts: hosts };
+})();
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+  var P = window.PUFFIO, TV = window.PUFFIO_TV;
+
+  /* ── TradingView 위젯 (테마 바뀌면 다시 그린다) ─────────────── */
+  var TAPE = [
+    { proName: "FOREXCOM:SPXUSD", title: "S&P 500" },
+    { proName: "FOREXCOM:NSXUSD", title: "나스닥 100" },
+    { proName: "CAPITALCOM:VIX", title: "VIX" },
+    { proName: "FX_IDC:USDKRW", title: "원/달러" },
+    { proName: "TVC:USOIL", title: "WTI" },
+    { proName: "TVC:UKOIL", title: "브렌트" },
+    { proName: "OTCB:US10Y", title: "미 10년" },
+    { proName: "OTCB:KR10Y", title: "한 10년" }
+  ];
+
+  function tapeCfg(theme) {
+    return {
+      symbols: TAPE,
+      showSymbolLogo: true,
+      isTransparent: true,
+      displayMode: "adaptive",
+      colorTheme: theme,
+      locale: "ko"
+    };
+  }
+
+  function overviewCfg(theme) {
+    return {
+      width: "100%",
+      height: window.innerWidth < 720 ? 520 : 440,
+      tabs: [
+        { title: "지수·변동성", originalTitle: "지수·변동성", symbols: [
+          { s: "FOREXCOM:SPXUSD", d: "S&P 500" },
+          { s: "FOREXCOM:NSXUSD", d: "나스닥 100" },
+          { s: "CAPITALCOM:VIX", d: "VIX" }
+        ] },
+        { title: "환율·유가", originalTitle: "환율·유가", symbols: [
+          { s: "FX_IDC:USDKRW", d: "원/달러" },
+          { s: "TVC:USOIL", d: "WTI" },
+          { s: "TVC:UKOIL", d: "브렌트" }
+        ] },
+        { title: "금리", originalTitle: "금리", symbols: [
+          { s: "OTCB:US10Y", d: "미 국채 10년" },
+          { s: "OTCB:KR10Y", d: "국고 10년" }
+        ] }
+      ],
+      showSymbolLogo: true,
+      isTransparent: true,
+      colorTheme: theme,
+      locale: "ko",
+      dateRange: "1D",
+      fontSize: "12",
+      showChart: true,
+      showFloatingTooltip: true,
+      chartOnly: false
+    };
+  }
+
+  function drawWidgets() {
+    TV.mount("tvTape", "embed-widget-ticker-tape.js", tapeCfg);
+    TV.mount("tvOverview", "embed-widget-market-overview.js", overviewCfg);
+  }
+  drawWidgets();
+  document.addEventListener("puffio:theme", function () {
+    drawWidgets();
+    checkWidgets();
   });
 
-  /* --- render ---------------------------------------------------------- */
-  renderMeta();
-  renderStats();
-  renderSummary();
-  $("quotesA").innerHTML = ["kospi", "kosdaq", "sp500", "nasdaq", "usdkrw", "vix"].map(quoteCard).join("");
-  $("quotesB").innerHTML = ["wti", "brent", "us10y", "kr10y"].map(quoteCard).join("");
-  $("noteA").innerHTML = "지수 등락률은 <b>직전 거래일 종가</b> 대비입니다. 국내 지수는 KRX 정규장 마감 기준, 미국 지수는 해당 거래일 종가 기준입니다.";
-  renderRates();
-  renderFunds();
-  renderUS();
-  renderShort();
-  renderSources();
+  var tvStart = Date.now();
+  function checkWidgets() {
+    if (TV.loaded("tvTape") && TV.loaded("tvOverview")) {
+      P.chip("tv", "ok", "연결됨");
+      return;
+    }
+    if (Date.now() - tvStart > 25000) {
+      P.chip("tv", "err", "일부 로딩 실패");
+      return;
+    }
+    setTimeout(checkWidgets, 1200);
+  }
+  setTimeout(checkWidgets, 1200);
+
+  /* ── 원/달러 기준환율 (open.er-api.com) ────────────────────── */
+  function loadFX() {
+    P.chip("fx", "wait", "불러오는 중");
+    var t0 = Date.now();
+    fetch("https://open.er-api.com/v6/latest/USD", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        if (d.result !== "success") throw new Error("API " + (d["error-type"] || d.result));
+        var krw = d.rates && d.rates.KRW;
+        if (!krw) throw new Error("KRW 없음");
+        var v = P.$("fxValue");
+        v.className = "big";
+        v.innerHTML = P.num(krw, 2) + '<span class="unit">원</span>';
+        var sub = P.$("fxSub");
+        sub.className = "sub flat";
+        sub.textContent = "1달러 = " + P.num(krw, 2) + "원 · " + (Date.now() - t0) + "ms 만에 응답";
+        P.$("fxUpdated").textContent = P.kstStamp(d.time_last_update_utc) + " KST";
+        P.$("fxNext").textContent = P.kstStamp(d.time_next_update_utc) + " KST";
+        P.chip("fx", "ok", "연결됨");
+      })
+      .catch(function (e) {
+        var v = P.$("fxValue");
+        v.className = "big";
+        v.textContent = "—";
+        var sub = P.$("fxSub");
+        sub.className = "sub wait";
+        sub.textContent = "지금은 받지 못했어요 (" + e.message + "). 새로고침을 눌러 주세요.";
+        P.chip("fx", "err", "실패");
+      });
+  }
+
+  /* ── 미국 일별 공매도 체결 비중 (FINRA CNMS) ───────────────── */
+  var shortRows = [];
+  var shortBusy = false;
+
+  function kstParts(shift) {
+    var d = new Date(Date.now() + 9 * 3600 * 1000 - shift * 86400000);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), dow: d.getUTCDay() };
+  }
+  function ymd(p) { return "" + p.y + P.pad(p.m) + P.pad(p.d); }
+  function fmtFileDate(s) {
+    if (!s || s.length !== 8) return s || "-";
+    return s.slice(4, 6) + "." + s.slice(6, 8);
+  }
+  function fullDate(s) {
+    if (!s || s.length !== 8) return s || "-";
+    return s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8);
+  }
+
+  function parseCNMS(text) {
+    var lines = text.split("\n"), s = 0, t = 0, n = 0, date = null;
+    for (var i = 0; i < lines.length; i++) {
+      var L = lines[i];
+      if (!L || !/^\d{8}\|/.test(L)) continue;
+      var c = L.split("|");
+      if (c.length < 5) continue;
+      var sv = parseFloat(c[2]), tv = parseFloat(c[4]);
+      if (!isFinite(sv) || !isFinite(tv)) continue;
+      s += sv; t += tv; n++;
+      if (!date) date = c[0];
+    }
+    return { date: date, short: s, total: t, ratio: t ? (s / t) * 100 : null, symbols: n };
+  }
+
+  function renderShort() {
+    if (!shortRows.length) return;
+    var r0 = shortRows[0], r1 = shortRows[1];
+    var v = P.$("shValue");
+    v.className = "big";
+    v.innerHTML = P.num(r0.ratio, 2) + '<span class="unit">%</span>';
+
+    var d = r1 ? r0.ratio - r1.ratio : null;
+    var sub = P.$("shSub");
+    sub.className = "sub " + (d == null ? "wait" : P.cls(d));
+    sub.textContent = (d == null
+      ? "직전 영업일 비교 준비 중"
+      : (d > 0 ? "▲ " : d < 0 ? "▼ " : "■ ") + P.num(Math.abs(d), 2) + "p (전일)") +
+      " · " + fullDate(r0.date) + " 기준";
+
+    var tb = P.$("tblShort").querySelector("tbody");
+    tb.innerHTML = shortRows.slice(0, 5).map(function (r, i) {
+      return "<tr" + (i === 0 ? ' class="now"' : "") + ">" +
+        "<td>" + fmtFileDate(r.date) + "</td>" +
+        "<td>" + P.num(r.ratio, 2) + "%</td>" +
+        '<td class="hide-sm">' + P.num(r.short / 1e9, 2) + "</td>" +
+        "<td>" + P.num(r.total / 1e9, 2) + "</td>" +
+        "</tr>";
+    }).join("");
+    P.chip("sh", "ok", "연결됨");
+  }
+
+  function loadShort(reset) {
+    if (shortBusy) return;
+    shortBusy = true;
+    if (reset) shortRows = [];
+    var tb = P.$("tblShort").querySelector("tbody");
+    if (!shortRows.length) {
+      tb.innerHTML = '<tr><td colspan="4" class="mut">불러오는 중…</td></tr>';
+      P.$("shValue").className = "big loading";
+      P.$("shValue").textContent = "—";
+      P.$("shSub").className = "sub wait";
+      P.$("shSub").textContent = "최근 영업일 파일을 찾는 중…";
+    }
+    P.chip("sh", "wait", "파일 찾는 중");
+
+    var cands = [], shift, p;
+    for (shift = 0; shift <= 9 && cands.length < 6; shift++) {
+      p = kstParts(shift);
+      if (p.dow === 0 || p.dow === 6) continue;
+      cands.push(p);
+    }
+
+    var i = 0;
+    function step() {
+      if (i >= cands.length || shortRows.length >= 5) {
+        shortBusy = false;
+        if (!shortRows.length) {
+          P.$("shSub").className = "sub wait";
+          P.$("shSub").textContent = "최근 파일을 받지 못했어요. 잠시 뒤 다시 시도합니다.";
+          tb.innerHTML = '<tr><td colspan="4" class="mut">데이터 없음</td></tr>';
+          P.chip("sh", "err", "실패");
+        }
+        return;
+      }
+      var url = "https://cdn.finra.org/equity/regsho/daily/CNMSshvol" + ymd(cands[i]) + ".txt";
+      fetch(url, { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then(function (txt) {
+          var row = parseCNMS(txt);
+          if (row.ratio == null) throw new Error("빈 파일");
+          shortRows.push(row);
+          renderShort();
+          i++;
+          step();
+        })
+        .catch(function () { i++; step(); });
+    }
+    step();
+  }
+
+  /* ── 새로고침 · 시각 표시 ─────────────────────────────────── */
+  function stamp() {
+    var t = P.kstClock();
+    P.$("liveStamp").textContent = t + " KST";
+    P.$("footUpdated").textContent = t;
+    return t;
+  }
+  function refreshAll() {
+    loadFX();
+    loadShort(true);
+    stamp();
+  }
+  var btn = P.$("refreshBtn");
+  if (btn) btn.addEventListener("click", refreshAll);
+
+  refreshAll();
+  setInterval(refreshAll, 300000);
 })();
+</script>
+<script>
+window.PUFFIO_MACRO = {"generated_at":"2026-12-11T18:24:17+09:00","items":{"kospi":{"id":"kospi","name":"코스피","symbol":"^KS11","market":"KRX","tz":"KST","value":5064.32,"change":-286.77,"change_pct":-5.36,"dec":2,"unit":"pt","as_of":"2026-12-11T15:32:30+09:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/^KS11","series":[{"d":"2026-12-04","c":5241.55},{"d":"2026-12-07","c":5223.94},{"d":"2026-12-08","c":5328.41},{"d":"2026-12-09","c":5260.88},{"d":"2026-12-10","c":5351.09},{"d":"2026-12-11","c":5064.32}]},"kosdaq":{"id":"kosdaq","name":"코스닥","symbol":"^KQ11","market":"KRX","tz":"KST","value":707.88,"change":-25.9,"change_pct":-3.53,"dec":2,"unit":"pt","as_of":"2026-12-11T15:33:00+09:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/^KQ11","series":[{"d":"2026-12-04","c":711.39},{"d":"2026-12-07","c":707.27},{"d":"2026-12-08","c":729.53},{"d":"2026-12-09","c":724.63},{"d":"2026-12-10","c":733.78},{"d":"2026-12-11","c":707.88}]},"sp500":{"id":"sp500","name":"S&P 500","symbol":"^GSPC","market":"US","tz":"ET","value":7046.57,"change":-211.5,"change_pct":-2.91,"dec":2,"unit":"pt","as_of":"2026-12-10T16:26:47-05:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/^GSPC","series":[{"d":"2026-12-03","c":7405.98},{"d":"2026-12-04","c":7297.07},{"d":"2026-12-07","c":7222.54},{"d":"2026-12-08","c":7257.08},{"d":"2026-12-09","c":7258.07},{"d":"2026-12-10","c":7046.57}]},"nasdaq":{"id":"nasdaq","name":"나스닥","symbol":"^IXIC","market":"US","tz":"ET","value":23334.34,"change":-729.04,"change_pct":-3.03,"dec":2,"unit":"pt","as_of":"2026-12-10T17:15:59-05:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/^IXIC","series":[{"d":"2026-12-03","c":24773.02},{"d":"2026-12-04","c":24186.78},{"d":"2026-12-07","c":23826.04},{"d":"2026-12-08","c":24026.11},{"d":"2026-12-09","c":24063.38},{"d":"2026-12-10","c":23334.34}]},"usdkrw":{"id":"usdkrw","name":"원/달러","symbol":"KRW=X","market":"FX","tz":"KST","value":1325.54,"change":8.44,"change_pct":0.64,"dec":2,"unit":"원","as_of":"2026-12-11T09:24:07+00:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/KRW=X","series":[{"d":"2026-12-04","c":1316.39},{"d":"2026-12-07","c":1315.91},{"d":"2026-12-08","c":1311.71},{"d":"2026-12-09","c":1317.26},{"d":"2026-12-10","c":1317.1},{"d":"2026-12-11","c":1325.54}]},"vix":{"id":"vix","name":"VIX 공포지수","symbol":"^VIX","market":"US","tz":"CT","value":27.57,"change":1.34,"change_pct":5.11,"dec":2,"unit":"pt","as_of":"2026-12-11T03:09:01-06:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/^VIX","series":[{"d":"2026-12-04","c":21.67},{"d":"2026-12-07","c":23.26},{"d":"2026-12-08","c":21.83},{"d":"2026-12-09","c":20.73},{"d":"2026-12-10","c":26.23},{"d":"2026-12-11","c":27.57}]},"wti":{"id":"wti","name":"WTI 원유","symbol":"CL=F","market":"US","tz":"ET","value":77.87,"change":-4.04,"change_pct":-4.93,"dec":2,"unit":"$","as_of":"2026-12-11T04:14:05-05:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/CL=F","series":[{"d":"2026-12-04","c":83.15},{"d":"2026-12-07","c":81.59},{"d":"2026-12-08","c":82.29},{"d":"2026-12-09","c":82.01},{"d":"2026-12-10","c":81.91},{"d":"2026-12-11","c":77.87}]},"brent":{"id":"brent","name":"브렌트유","symbol":"BZ=F","market":"US","tz":"ET","value":84.08,"change":-6.1,"change_pct":-6.76,"dec":2,"unit":"$","as_of":"2026-12-11T04:13:36-05:00","source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/BZ=F","series":[{"d":"2026-12-04","c":91.63},{"d":"2026-12-07","c":89.89},{"d":"2026-12-08","c":90.75},{"d":"2026-12-09","c":89.7},{"d":"2026-12-10","c":90.18},{"d":"2026-12-11","c":84.08}]},"kr10y":{"id":"kr10y","name":"한국 국고채 10년","symbol":"KR10YT=RR","market":"KR","tz":"KST","value":3.645,"change":-0.075,"change_pct":-2.02,"dec":3,"unit":"%","as_of":"2026-12-11T16:18:50+09:00","source":"네이버 증권 해외금리","source_url":"https://stock.naver.com/market/marketindex","series":[{"d":"2026-12-04","c":3.93},{"d":"2026-12-07","c":3.896},{"d":"2026-12-08","c":3.819},{"d":"2026-12-09","c":3.751},{"d":"2026-12-10","c":3.72},{"d":"2026-12-11","c":3.645}]},"us10y":{"id":"us10y","name":"미국 국채 10년","symbol":"US10YT=RR","market":"US","tz":"ET","value":4.891,"change":-0.038,"change_pct":-0.77,"dec":3,"unit":"%","as_of":"2026-12-11T04:19:44-05:00","source":"네이버 증권 해외금리","source_url":"https://stock.naver.com/market/marketindex","series":[{"d":"2026-12-04","c":5.022},{"d":"2026-12-07","c":5.004},{"d":"2026-12-08","c":5.004},{"d":"2026-12-09","c":4.937},{"d":"2026-12-10","c":4.911},{"d":"2026-12-11","c":4.891}],"cross_check":{"source":"Yahoo Finance ^TNX","value":4.929}}},"kr_funds_naver":{"source":"네이버 증권 증시자금동향","source_url":"https://stock.naver.com/market/stock/kr/deposit","unit":"억원","rows":[{"date":"2026-12-09","deposit":903080,"credit_loan":244528},{"date":"2026-12-08","deposit":913259,"credit_loan":243928},{"date":"2026-12-07","deposit":924240,"credit_loan":241463},{"date":"2026-12-04","deposit":915777,"credit_loan":241953},{"date":"2026-12-03","deposit":904695,"credit_loan":241618},{"date":"2026-12-02","deposit":917153,"credit_loan":241023}],"as_of":"2026-12-09"},"kr_credit_kofia":{"_note":"금융투자협회 FreeSIS(종합통계포털) 화면에서 직접 읽은 값. 단위 백만원. 셸에서 freesis.kofia.or.kr 로 바로 접속이 막혀( TCP 차단 ) 브라우저로 조회했다. 갱신 방법은 macro-work/README.md 참고.","source":"금융투자협회 FreeSIS · 주식 > 증시자금 > 증시자금추이 / 주식 > 신용공여현황 > 신용공여 잔고 추이","source_url":"https://freesis.kofia.or.kr/","unit":"백만원","fetched_at":"2026-12-11T18:30:00+09:00","funds":[{"date":"2026-12-10","deposit":92315702,"unpaid":854615,"forced_sale":3806,"forced_pct":0.4},{"date":"2026-12-09","deposit":90307982,"unpaid":951914,"forced_sale":20616,"forced_pct":2.1},{"date":"2026-12-08","deposit":91325878,"unpaid":970518,"forced_sale":3590,"forced_pct":0.4},{"date":"2026-12-07","deposit":92424029,"unpaid":867954,"forced_sale":1971,"forced_pct":0.2},{"date":"2026-12-04","deposit":91577728,"unpaid":881301,"forced_sale":2442,"forced_pct":0.3},{"date":"2026-12-03","deposit":90469544,"unpaid":849322,"forced_sale":3656,"forced_pct":0.4}],"credit":[{"date":"2026-12-10","loan_total":24982051,"loan_kospi":18968629,"loan_kosdaq":6013422,"short_total":36661},{"date":"2026-12-09","loan_total":24907200,"loan_kospi":18910645,"loan_kosdaq":5996555,"short_total":35484},{"date":"2026-12-08","loan_total":24846105,"loan_kospi":18860839,"loan_kosdaq":5985266,"short_total":34864},{"date":"2026-12-07","loan_total":24611509,"loan_kospi":18715673,"loan_kosdaq":5895836,"short_total":44134},{"date":"2026-12-04","loan_total":24607820,"loan_kospi":18717338,"loan_kosdaq":5890483,"short_total":36522},{"date":"2026-12-03","loan_total":24567568,"loan_kospi":18735354,"loan_kosdaq":5832214,"short_total":34124}],"last_checked":"2026-12-11 18:30 KST — 증시자금추이·신용공여 잔고 추이 모두 2026-12-10(목) 결제일치가 새로 공표되어 반영(08:45 조회 때는 아직 12-09까지였음). 최신: 투자자예탁금 92조 3,157억원(전일 대비 +2조 78억, +2.22%), 위탁매매 미수금 8,546억원(반대매매 3,806백만원·비중 0.4%), 신용거래융자 24조 9,821억원(유가증권 18조 9,686억·코스닥 6조 13억, 전일 대비 +748억), 신용거래대주 367억원.","rows":[{"date":"2026-12-10","deposit":92315702,"unpaid":854615,"forced_sale":3806,"forced_pct":0.4,"loan_total":24982051,"loan_kospi":18968629,"loan_kosdaq":6013422,"short_total":36661},{"date":"2026-12-09","deposit":90307982,"unpaid":951914,"forced_sale":20616,"forced_pct":2.1,"loan_total":24907200,"loan_kospi":18910645,"loan_kosdaq":5996555,"short_total":35484},{"date":"2026-12-08","deposit":91325878,"unpaid":970518,"forced_sale":3590,"forced_pct":0.4,"loan_total":24846105,"loan_kospi":18860839,"loan_kosdaq":5985266,"short_total":34864},{"date":"2026-12-07","deposit":92424029,"unpaid":867954,"forced_sale":1971,"forced_pct":0.2,"loan_total":24611509,"loan_kospi":18715673,"loan_kosdaq":5895836,"short_total":44134},{"date":"2026-12-04","deposit":91577728,"unpaid":881301,"forced_sale":2442,"forced_pct":0.3,"loan_total":24607820,"loan_kospi":18717338,"loan_kosdaq":5890483,"short_total":36522},{"date":"2026-12-03","deposit":90469544,"unpaid":849322,"forced_sale":3656,"forced_pct":0.4,"loan_total":24567568,"loan_kospi":18735354,"loan_kosdaq":5832214,"short_total":34124}],"as_of":"2026-12-10"},"us_margin":{"source":"FINRA Margin Statistics (Rule 4521)","source_url":"https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics","unit":"백만 달러","rows":[{"month":"Nov-26","debit":1360714,"free_cash":214410,"free_margin":212700,"mom":-87646,"yoy":146393,"yoy_month":"Nov-25"},{"month":"Oct-26","debit":1448360,"free_cash":210290,"free_margin":212890,"mom":-31694},{"month":"Sep-26","debit":1480054,"free_cash":215328,"free_margin":218581,"mom":26222},{"month":"Aug-26","debit":1453832,"free_cash":207641,"free_margin":217499,"mom":36607},{"month":"Jul-26","debit":1417225,"free_cash":205132,"free_margin":217305,"mom":-84847},{"month":"Jun-26","debit":1502072,"free_cash":217441,"free_margin":223412,"mom":86515},{"month":"May-26","debit":1415557,"free_cash":206600,"free_margin":217256,"mom":111276},{"month":"Apr-26","debit":1304281,"free_cash":217836,"free_margin":215445,"mom":83359},{"month":"Mar-26","debit":1220922,"free_cash":221860,"free_margin":205600,"mom":-32270},{"month":"Feb-26","debit":1253192,"free_cash":205060,"free_margin":200047,"mom":-25850},{"month":"Jan-26","debit":1279042,"free_cash":203700,"free_margin":196911,"mom":53445},{"month":"Dec-25","debit":1225597,"free_cash":211720,"free_margin":199762,"mom":11276},{"month":"Nov-25","debit":1214321,"free_cash":202131,"free_margin":194418,"mom":null}],"as_of":"Nov-26","note":"FINRA는 기준월 다음 달 셋째 주에 공표한다. 값은 고객 증권계좌 신용잔고(Debit Balances)와 미수금 성격의 Free Credit Balances."},"short_us":{"source":"FINRA Daily Short Sale Volume (CNMS)","source_url":"https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data","rows":[{"date":"2026-12-10","ratio":50.39,"short_vol":4127857066,"total_vol":8192148643,"symbols":12349},{"date":"2026-12-09","ratio":49.47,"short_vol":3936210228,"total_vol":7956149631,"symbols":12324},{"date":"2026-12-08","ratio":50.09,"short_vol":3926841180,"total_vol":7839944224,"symbols":12354},{"date":"2026-12-07","ratio":48.65,"short_vol":3716072123,"total_vol":7638654770,"symbols":12374},{"date":"2026-12-04","ratio":49.3,"short_vol":3873194675,"total_vol":7855708393,"symbols":12368},{"date":"2026-12-03","ratio":50.13,"short_vol":4553448591,"total_vol":9083740005,"symbols":12365}],"as_of":"2026-12-10","note":"합산 방식: 그날 CNMS 파일의 종목별 ShortVolume 합 ÷ TotalVolume 합. 호가 유동성 공급을 위한 마켓메이커 공매도가 포함돼 '하락 베팅' 비중과는 다르다."},"short_kr":{"status":"unavailable","reason":"KRX 정보데이터시스템이 2026-12 기준 로그인(회원)을 요구해 시장 전체 공매도 통계를 공개 경로로 받을 수 없다. 네이버 증권도 종목별 공매도만 제공한다.","source_url":"https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201020506","checked_at":"2026-12-11 18:24"},"errors":[],"summary":{"lines":["코스피 5,064.32 (-5.36%), 코스닥 707.88 (-3.53%).","원/달러 1,325.54원 (+0.64%).","VIX 27.57, 변동성은 경계 구간.","미국 10년물 4.891%, 한국 국고채 10년물 3.645%.","국내 신용거래융자 24.98조원, 전일보다 749억원 증가.","위탁매매 미수금 8,546억원, 반대매매 비중 0.4%로 낮은 수준.","미국 증권계좌 신용잔고 1.36조 달러(2026년 11월) · 전월 -88십억 달러 · 1년 전 +146십억 달러.","미국 공매도 체결 비중(합산) 50.39%(2026-12-10)."],"tone":"down","headline":"코스피 -5.36%"}};
 </script>
 </body>
 </html>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puffio · CDS 프리미엄 · AI 인프라 신용 스트레스</title>
-<meta name="description" content="CoreWeave·Oracle·SoftBank·SpaceX의 5년물 CDS 프리미엄과 CDX IG·HY 벤치마크를 공개 스왑 테이프(DTCC·SEC) 기준으로 모았습니다. 단일 이름은 2026.12.10 장중, 지수는 12.09 확정 기준. 거래가 없던 날은 마지막 체결일(As of)을 함께 표시.">
+<title>Puffio · CDS 프리미엄 (비활성화 안내)</title>
+<meta name="description" content="5년물 CDS 프리미엄은 기관용 유료 데이터이고 공개 테이프도 CORS 차단·일 1회 집계라 비활성화했습니다. 사유와 출처 안내.">
 <meta name="theme-color" content="#fbfaf7">
-<meta property="og:title" content="Puffio · CDS 프리미엄 · AI 인프라 신용 스트레스">
-<meta property="og:description" content="AI 인프라의 약한 고리 4곳과 빅테크·반도체·전력 11곳의 5Y CDS. 모든 숫자에 기준일과 출처.">
+<meta property="og:title" content="Puffio · CDS 프리미엄 (비활성화 안내)">
+<meta property="og:description" content="5년물 CDS 프리미엄은 기관용 유료 데이터이고 공개 테이프도 CORS 차단·일 1회 집계라 비활성화했습니다. 사유와 출처 안내.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3.5 26.5 7.2v7.6c0 6.2-4.3 11.2-10.5 13.4C9.8 26 5.5 21 5.5 14.8V7.2Z' fill='%236d5af6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.5 24a5.5 5.5 0 0 1-.6-10.97A7.2 7.2 0 0 1 22.4 12.4 5.8 5.8 0 0 1 22 24H9.5Z' fill='%238b7cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
@@ -24,37 +24,73 @@
   })();
 </script>
 <style>
-  :root{
-    --bg:#fbfaf7;--surface:#ffffff;--surface-2:#f4f2ec;
-    --text:#1b1a17;--muted:#6e6a62;--line:#e9e5dc;--line-strong:#dcd7cc;
-    --accent:#6d5af6;--accent-soft:#efeaff;
-    --up:#d33a3a;--up-bg:#fdeceb;--down:#2563c9;--down-bg:#eaf1fd;
+:root{
+    --bg:#fbfaf7;
+    --surface:#ffffff;
+    --surface-2:#f4f2ec;
+    --text:#1b1a17;
+    --muted:#6e6a62;
+    --line:#e9e5dc;
+    --line-strong:#dcd7cc;
+    --accent:#6d5af6;
+    --accent-soft:#efeaff;
+    --up:#d33a3a;
+    --up-bg:#fdeceb;
+    --down:#2563c9;
+    --down-bg:#eaf1fd;
+    --warn:#b06e0c;
+    --warn-bg:#fdf0dd;
+    --ok:#1c8a6d;
+    --ok-bg:#e4f6ef;
     --shadow:0 1px 2px rgba(27,26,23,.05), 0 18px 40px -28px rgba(27,26,23,.35);
     --shadow-hover:0 2px 4px rgba(27,26,23,.06), 0 26px 50px -30px rgba(27,26,23,.45);
     --radius:22px;
   }
   html[data-theme="dark"]{
-    --bg:#131218;--surface:#1b1a22;--surface-2:#23212b;
-    --text:#f2f0ea;--muted:#a49fb0;--line:#2d2b37;--line-strong:#3a3745;
-    --accent:#a79bff;--accent-soft:#272242;
-    --up:#ff7b7b;--up-bg:#3a1f22;--down:#7fa9ff;--down-bg:#1a2440;
+    --bg:#131218;
+    --surface:#1b1a22;
+    --surface-2:#23212b;
+    --text:#f2f0ea;
+    --muted:#a49fb0;
+    --line:#2d2b37;
+    --line-strong:#3a3745;
+    --accent:#a79bff;
+    --accent-soft:#272242;
+    --up:#ff7b7b;
+    --up-bg:#3a1f22;
+    --down:#8db3ff;
+    --down-bg:#17233c;
+    --warn:#e4b062;
+    --warn-bg:#33260f;
+    --ok:#78d5b8;
+    --ok-bg:#173029;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -28px rgba(0,0,0,.9);
     --shadow-hover:0 2px 6px rgba(0,0,0,.35), 0 26px 50px -28px rgba(0,0,0,1);
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
-    margin:0;background:var(--bg);color:var(--text);
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
     font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,-apple-system,sans-serif;
-    line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;min-height:100vh;
+    line-height:1.55;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    overflow-x:hidden;
   }
   body::before{
-    content:"";position:fixed;inset:-20% -10% auto -10%;height:80vh;
+    content:"";
+    position:fixed;
+    inset:-20% -10% auto -10%;
+    height:80vh;
     background:
       radial-gradient(38% 55% at 18% 12%, rgba(139,124,255,.20), transparent 70%),
       radial-gradient(34% 48% at 78% 6%, rgba(99,224,192,.18), transparent 72%),
       radial-gradient(30% 44% at 55% 0%, rgba(255,190,150,.14), transparent 70%);
-    pointer-events:none;z-index:0;
+    pointer-events:none;
+    z-index:0;
   }
   html[data-theme="dark"] body::before{
     background:
@@ -66,7 +102,6 @@
   .wrap{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
   .skip{position:absolute;left:-9999px;top:0}
   .skip:focus{left:12px;top:12px;z-index:50;background:var(--surface);padding:10px 14px;border-radius:10px;border:1px solid var(--line)}
-  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
   /* header */
   .site-header{padding:18px 0 0}
@@ -80,10 +115,12 @@
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
     border-radius:999px;padding:8px 13px 8px 11px;font:inherit;font-size:12.5px;font-weight:600;
     cursor:pointer;box-shadow:var(--shadow);transition:color .18s,border-color .18s,transform .18s;
+    flex:0 0 auto;
   }
   .theme-btn:hover{color:var(--text);border-color:var(--line-strong);transform:translateY(-1px)}
   .theme-btn svg{width:15px;height:15px}
 
+  /* top navigation */
   .topnav-row{padding-top:14px}
   .topnav{display:flex;flex-wrap:wrap;gap:6px}
   .topnav a{
@@ -101,339 +138,352 @@
   .eyebrow{
     display:inline-flex;align-items:center;gap:8px;
     font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 12px;
+    color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:6px 12px;
   }
-  .hero h1{margin:16px 0 0;font-size:clamp(30px,5vw,46px);line-height:1.14;letter-spacing:-.045em;font-weight:800}
+  .hero h1{
+    margin:16px 0 0;
+    font-size:clamp(29px,5vw,46px);
+    line-height:1.14;
+    letter-spacing:-.045em;
+    font-weight:800;
+    word-break:keep-all;
+  }
   .hero h1 .soft{color:var(--muted)}
-  .hero p.lead{margin:14px 0 0;max-width:700px;font-size:15.5px;color:var(--muted)}
+  .hero p.lead{margin:14px 0 0;max-width:720px;font-size:15.5px;color:var(--muted);word-break:keep-all}
   .hero p.lead strong{color:var(--text);font-weight:700}
-  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;font-size:12.5px;color:var(--muted)}
+  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;font-size:12.5px;color:var(--muted);word-break:keep-all}
   .hero-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--line-strong)}
   .hero-meta strong{color:var(--text);font-weight:700}
 
   /* stats */
   .stats{
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
     margin:24px 0 0;box-shadow:var(--shadow);
   }
-  .stat{background:var(--surface);padding:14px 16px}
+  .stat{background:var(--surface);padding:14px 16px;min-width:0}
   .stat dt{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
-  .stat dd{margin:2px 0 0;font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums}
-  .stat dd small{display:block;margin-top:3px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0;line-height:1.4}
-  .stat .up{color:var(--up)}.stat .down{color:var(--down)}
-  .stat-note{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+  .stat dd{margin:2px 0 0;font-size:23px;font-weight:800;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat dd .unit{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .stat dd small{display:block;margin-top:2px;font-size:11.5px;font-weight:700;letter-spacing:0}
+  .stat dd small.up{color:var(--up)}
+  .stat dd small.down{color:var(--down)}
+  .stat dd small.flat{color:var(--muted)}
 
-  /* snapshot banner */
-  .snap{
-    display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
-    margin:20px 0 0;padding:13px 16px;border-radius:16px;
-    background:var(--accent-soft);border:1px solid transparent;font-size:12.5px;color:var(--text);
+  .stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+  /* summary */
+  .summary{
+    margin:20px 0 0;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);
   }
-  .snap .tag{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--surface);color:var(--accent);border-radius:999px;padding:3px 9px}
-  .snap b{font-weight:800;letter-spacing:-.02em}
-  .snap span.mut{color:var(--muted)}
-  .snap-jump{
-    margin-left:auto;display:inline-flex;align-items:center;gap:5px;
-    font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--accent);
-    background:var(--surface);border:1px solid transparent;border-radius:999px;padding:5px 11px;
-    text-decoration:none;white-space:nowrap;transition:border-color .16s;
+  .summary-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+  .chip{
+    display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.04em;
+    border-radius:999px;padding:4px 10px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;
   }
-  .snap-jump:hover{border-color:var(--accent)}
+  .chip.up{background:var(--up-bg);color:var(--up)}
+  .chip.down{background:var(--down-bg);color:var(--down)}
+  .summary-head b{font-size:16px;font-weight:800;letter-spacing:-.03em;word-break:keep-all}
+  .summary ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+  .summary li{position:relative;padding-left:15px;font-size:13px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .summary li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--line-strong)}
+  .summary li b{color:var(--text);font-weight:700}
+  .summary-foot{margin:12px 0 0;font-size:11.5px;color:var(--muted)}
 
   /* sections */
   main{padding-bottom:10px}
-  .section{padding-top:34px}
-  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .section{padding-top:30px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
   .section-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
-  .section-head h2 .mark{width:8px;height:8px;border-radius:3px;background:var(--accent)}
-  .section-head p{margin:0;font-size:12.5px;color:var(--muted);text-align:right}
-  .section-lede{margin:0 0 14px;font-size:13px;color:var(--muted);max-width:760px}
-  .section-lede a{color:var(--text);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  .section-head h2 .mark{width:8px;height:8px;border-radius:3px;background:var(--accent);flex:0 0 auto}
+  .section-head p{margin:0;font-size:12.5px;color:var(--muted);text-align:right;word-break:keep-all}
 
-  /* day cards (ARK) */
-  .day-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-  .day-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-  .day-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:14px 16px;border-bottom:1px solid var(--line)}
-  .day-date{display:flex;align-items:baseline;gap:7px;font-size:16px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-  .day-date span{font-size:12px;font-weight:700;color:var(--muted)}
-  .day-tag{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 8px;align-self:center}
-  .day-totals{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-  .day-totals .t{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-  .day-totals .dot{width:6px;height:6px;border-radius:2px;display:inline-block}
-  .day-totals .dot.buy{background:var(--up)}
-  .day-totals .dot.sell{background:var(--down)}
-  .day-totals .net{padding:2px 9px;border-radius:999px;background:var(--surface-2)}
-  .day-totals .net.up{color:var(--up)}
-  .day-totals .net.down{color:var(--down)}
-  .day-totals .net.flat{color:var(--muted)}
-  .mini-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
-  .mini-table thead th{
-    text-align:left;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;
-    padding:8px 16px;background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap;
+  /* quote cards */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .quote{
+    display:flex;flex-direction:column;gap:9px;min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:15px 16px 12px;box-shadow:var(--shadow);
+    transition:box-shadow .18s,transform .18s,border-color .18s;
   }
-  .mini-table th.num,.mini-table td.num{text-align:right}
-  .mini-table tbody td{padding:9px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
-  .mini-table tbody tr:last-child td{border-bottom:0}
-  .mini-table tbody tr:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
-  .mini-table col.c-tk{width:32%}
-  .mini-table col.c-fd{width:14%}
-  .mini-table col.c-dir{width:14%}
-  .mini-table col.c-am{width:22%}
-  .mini-table col.c-pos{width:18%}
-  .tk{font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-  .fund{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-  .dir{
-    display:inline-flex;align-items:center;justify-content:center;min-width:42px;
-    font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;letter-spacing:-.01em;
+  .quote:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px);border-color:var(--line-strong)}
+  .q-top{display:flex;align-items:center;gap:7px;min-width:0}
+  .q-name{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .q-mkt{
+    margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--muted);
+    background:var(--surface-2);border-radius:999px;padding:2px 7px;flex:0 0 auto;
   }
-  .dir.buy{color:var(--up);background:var(--up-bg)}
-  .dir.sell{color:var(--down);background:var(--down-bg)}
-  .num{font-variant-numeric:tabular-nums}
-  .num.mut{color:var(--muted);font-weight:700}
-  .pos-tag{display:inline-block;white-space:nowrap;font-size:9px;font-weight:800;color:var(--down);background:var(--down-bg);border-radius:5px;padding:1.5px 5px;margin-left:5px;vertical-align:1px}
-  .pos-tag.new{color:var(--up);background:var(--up-bg)}
+  .q-val{display:block}
+  .q-val b{font-size:26px;font-weight:800;letter-spacing:-.045em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .q-val span{display:block;margin-top:3px;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+  .up{color:var(--up)}
+  .down{color:var(--down)}
+  .flat{color:var(--muted)}
+  .spark{display:block;width:100%;height:42px;margin:2px 0 0}
+  .q-foot{margin:auto 0 0;padding-top:4px;font-size:10.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .q-foot b{color:var(--text);font-weight:700}
 
-  /* moves box */
-  .moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
-  .move-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
-  .move-card h3{margin:0 0 8px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
-  .move-card h3 .dot{width:7px;height:7px;border-radius:2px}
-  .move-card h3 .dot.new{background:var(--up)}
-  .move-card h3 .dot.out{background:var(--down)}
-  .move-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
-  .move-card li{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:13px}
-  .move-card li b{font-variant-numeric:tabular-nums}
-  .move-card li .f{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:1px 6px}
-  .move-card li .d{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:auto}
-
-  /* congress */
-  .cong-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .cong-list{margin:0;padding:0}
-  .cg{padding:12px 16px;border-bottom:1px solid var(--line)}
-  .cg:last-child{border-bottom:0}
-  .cg:hover{background:color-mix(in srgb,var(--accent) 4%,transparent)}
-  .cg-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 9px}
-  .ci-name{font-size:14.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
-  a.ci-name:hover{color:var(--accent)}
-  .ci-party{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px}
-  .ci-party.rep{color:#b3341f;background:#fdeceb}
-  html[data-theme="dark"] .ci-party.rep{color:#ff9a8a;background:#3a1f22}
-  .ci-party.dem{color:#1f52a8;background:#eaf1fd}
-  html[data-theme="dark"] .ci-party.dem{color:#93b6ff;background:#1a2440}
-  .ci-pub{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-  .cg-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin-top:6px;padding-left:2px}
-  .ci-asset{font-size:13px;font-weight:600;min-width:0}
-  .ci-asset b{font-weight:800;font-variant-numeric:tabular-nums;margin-right:4px}
-  .ci-size{font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--surface-2);border-radius:7px;padding:2px 7px}
-  .ci-price{font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-  .ci-meta{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .cong-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:11px 16px;border-top:1px solid var(--line);background:var(--surface-2);font-size:11.5px;color:var(--muted)}
-  .cong-foot b{color:var(--text);font-weight:700}
-
-  .person-card{
-    display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-start;
-    margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;
-    padding:16px;box-shadow:var(--shadow);
+  /* tables */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 16px 14px}
+  .panel + .panel{margin-top:12px}
+  .panel h3{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .panel h3 .hint{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  table.tbl caption{caption-side:top;text-align:left;font-size:11.5px;color:var(--muted);padding-bottom:6px}
+  table.tbl th{
+    text-align:right;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.01em;
+    padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap;
   }
-  .pc-photo{width:46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex:0 0 auto}
-  .pc-body{flex:1 1 260px;min-width:0}
-  .pc-name{font-size:15px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .pc-name small{font-size:11px;font-weight:700;color:var(--muted)}
-  .pc-line{margin:5px 0 0;font-size:12.5px;color:var(--muted)}
-  .pc-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
-  .pc-stat{font-size:11.5px;font-weight:700;background:var(--surface-2);border-radius:8px;padding:4px 9px;font-variant-numeric:tabular-nums}
-  .pc-stat b{color:var(--text);font-weight:800}
+  table.tbl th:first-child,table.tbl td:first-child{text-align:left;padding-left:2px}
+  table.tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  table.tbl td.k{font-weight:700}
+  table.tbl tr.now td{background:var(--accent-soft)}
+  table.tbl tr.now td:first-child{border-radius:8px 0 0 8px}
+  table.tbl tr.now td:last-child{border-radius:0 8px 8px 0}
+  table.tbl .neg{color:var(--down)}
+  table.tbl .pos{color:var(--up)}
+  table.tbl .mut{color:var(--muted)}
+  .tbl-note{margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .two .panel{margin-top:0}
 
-  /* X */
-  .x-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-  .x-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
-  .x-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .x-badge{font-size:10px;font-weight:900;letter-spacing:.06em;background:var(--text);color:var(--bg);border-radius:6px;padding:2px 6px}
-  .x-date{font-weight:800;color:var(--text)}
-  .x-local{font-size:11px}
-  .x-link{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
-  .x-link:hover{border-color:var(--accent)}
-  .x-quote{margin:11px 0 0;font-size:14px;line-height:1.7;letter-spacing:-.015em}
-  .x-gist{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
-  .x-orig{margin-top:10px;font-size:11.5px;color:var(--muted)}
-  .x-orig summary{cursor:pointer;font-weight:700;color:var(--accent)}
-  .x-orig p{margin:6px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);padding-left:10px;border-left:2px solid var(--line-strong)}
+  /* unavailable */
+  .na{background:var(--warn-bg);border:1px solid transparent;border-radius:14px;padding:14px 15px}
+  .na h4{margin:0 0 6px;font-size:13.5px;font-weight:800;color:var(--warn)}
+  .na p{margin:0;font-size:12px;color:var(--text);line-height:1.65;word-break:keep-all}
+  .na a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
-  /* Form 4 */
-  .f4-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .f4-list{margin:0;padding:0}
-  .f4-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;padding:11px 16px;border-bottom:1px solid var(--line)}
-  .f4-row:last-child{border-bottom:0}
-  .f4-row:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
-  .f4-l{display:flex;align-items:baseline;gap:7px;min-width:0;grid-column:1;grid-row:1}
-  .f4-l .tk{white-space:nowrap}
-  .f4-co{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .f4-r{text-align:right;white-space:nowrap;grid-column:2;grid-row:1}
-  .f4-r b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
-  .qty{display:block;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
-  .qty.buy{color:var(--up)}
-  .qty.sell{color:var(--down)}
-  .f4-m{grid-column:1 / -1;grid-row:2;font-size:11px;color:var(--muted);margin-top:1px}
-  .f4-sub{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-size:13px;font-weight:800;letter-spacing:-.02em}
-  .f4-sub::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--up)}
-  .f4-sub.sell::before{background:var(--down)}
-  .f4-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:11px 16px;border-top:1px solid var(--line);background:var(--surface-2);font-size:11.5px;color:var(--muted)}
-
-  /* tips */
-  .tips{margin-top:40px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-  .tips h2{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.03em}
-  .tips p.sub{margin:0 0 16px;font-size:12.5px;color:var(--muted)}
-  .tips ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-  .tips li{background:var(--surface-2);border-radius:14px;padding:14px 15px}
-  .tips li > b{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:-.01em;margin-bottom:4px}
-  .tips li > b span{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:10.5px;font-weight:800}
-  .tips li p{margin:0;font-size:12.5px;color:var(--muted)}
-  .tips li p b{color:var(--text);font-weight:700}
-  .tips a{color:var(--text);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  /* sources */
+  .sources{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+  .sources table.tbl td, .sources table.tbl th{font-size:11.5px;white-space:normal}
+  .sources table.tbl td:first-child{font-weight:700;white-space:nowrap}
 
   /* footer */
   .site-footer{margin-top:40px;padding:26px 0 44px;border-top:1px solid var(--line)}
   .site-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
   .foot-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.03em}
   .foot-brand svg{width:22px;height:22px}
-  .foot-note{max-width:640px;font-size:11.5px;color:var(--muted);line-height:1.7}
+  .foot-note{max-width:640px;font-size:11.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
   .foot-note strong{color:var(--text);font-weight:700}
-  .foot-note a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line-strong)}
   .updated{font-size:11.5px;color:var(--muted);white-space:nowrap}
 
+  @media (min-width:901px){
+    #quotesA{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #quotesB{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (max-width:860px){
+    .two{grid-template-columns:1fr}
+  }
   @media (max-width:720px){
     .wrap{padding:0 16px}
     .topnav{gap:4px}
     .topnav a{padding:6px 9px;font-size:11.5px;gap:5px}
     .hero{padding-top:34px}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .stat dd{font-size:19px}
     .section-head{align-items:flex-start;flex-direction:column;gap:2px}
     .section-head p{text-align:left}
-    .snap-jump{margin-left:0}
-    .day-head{padding:12px 14px}
-    .mini-table{font-size:12px}
-    .mini-table thead th{padding:7px 12px;font-size:10px}
-    .mini-table tbody td{padding:8px 12px}
-    .mini-table col.c-tk{width:30%}
-    .mini-table col.c-fd{width:15%}
-    .mini-table col.c-dir{width:17%}
-    .mini-table col.c-am{width:21%}
-    .mini-table col.c-pos{width:17%}
-    .cg-row{gap:4px 7px}
-    .cg{padding:11px 14px}
-    .f4-row{padding:10px 14px}
-    .f4-r b{font-size:13px}
-    .ci-meta{flex-basis:100%;margin-left:0}
-    .day-totals{font-size:11px}
+    .quotes{grid-template-columns:1fr 1fr;gap:10px}
+    .quote{padding:13px 13px 11px;border-radius:16px}
+    .q-val b{font-size:21px}
+    .spark{height:36px}
+    .panel{padding:14px 12px 12px;border-radius:16px}
+    table.tbl{font-size:11.5px}
+    table.tbl th{padding:5px 4px;font-size:10.5px}
+    table.tbl td{padding:6px 4px}
+    .summary{padding:16px 15px}
   }
-  @media (min-width:760px){
-    .f4-row{grid-template-columns:210px minmax(0,1fr) auto;align-items:center}
-    .f4-m{grid-column:2;grid-row:1;margin-top:0}
-    .f4-r{grid-column:3;grid-row:1}
+  @media (max-width:560px){
+    .stats.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats.three .stat:last-child{grid-column:1 / -1}
+    table.tbl{font-size:11px}
+    table.tbl th{padding:5px 3px;font-size:10px}
+    table.tbl td{padding:6px 3px}
+    table.tbl .hide-sm{display:none}
+    .sources table.tbl td, .sources table.tbl th{padding:5px 3px;font-size:10.5px}
   }
-  @media (min-width:900px){
-    .day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .x-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .x-card:first-child{grid-column:1 / -1}
+  @media (max-width:420px){
+    .quotes{grid-template-columns:1fr}
+    .q-val b{font-size:23px}
   }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<style>
-  /* ---- CDS page ---- */
-  .bench{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
-  .bench-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
-  .bench-card .bn{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
-  .bench-card .bv{margin-top:3px;font-size:23px;font-weight:800;letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums}
-  .bench-card .bv small{font-size:11px;font-weight:700;color:var(--muted);margin-left:3px;letter-spacing:0}
-  .bench-card .bd{margin-top:3px;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-  .bench-card .be{margin-top:5px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .bench-card .bd b{font-weight:800}
-  .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
 
-  .wl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .wl-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:11px;min-width:0}
-  .wl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .wl-name{font-size:16px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-  .wl-tag{font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:2px 6px}
-  .wl-sub{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
-  .wl-bp{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .wl-bp b{display:block;font-size:28px;font-weight:800;letter-spacing:-.05em;line-height:1.02}
-  .wl-bp span{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.02em}
-  .wl-row2{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-  .wl-asof{font-size:10.5px;font-weight:800;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:3px 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .wl-d{display:inline-flex;align-items:center;gap:4px;font-size:11px;border-radius:6px;padding:3px 7px;background:var(--surface-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .wl-d i{font-style:normal;font-weight:600;color:var(--muted);font-size:10px}
-  .wl-d b{font-weight:800}
-  .wl-note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
-  .wl-rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .wl-rate b{color:var(--text);font-weight:800}
-  .rate-pill{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;letter-spacing:.01em;white-space:nowrap}
-  .wl-meta{border-top:1px solid var(--line);padding-top:9px;font-size:11px;color:var(--muted);line-height:1.65;font-variant-numeric:tabular-nums}
-  .wl-src{display:block;margin-top:2px;font-size:10px;font-weight:700;color:var(--muted);opacity:.85}
+  /* ── live status ───────────────────────────────────────────── */
+  .live-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .live-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11.5px;font-weight:600;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;box-shadow:var(--shadow);white-space:nowrap;
+  }
+  .live-chip i{display:block;width:7px;height:7px;border-radius:50%;background:var(--line-strong);flex:0 0 auto}
+  .live-chip b{color:var(--text);font-weight:800}
+  .live-chip.ok i{background:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+  .live-chip.err i{background:var(--up);box-shadow:0 0 0 3px var(--up-bg)}
+  .live-chip.wait i{background:var(--warn);box-shadow:0 0 0 3px var(--warn-bg);animation:livePulse 1.3s ease-in-out infinite}
+  @keyframes livePulse{50%{opacity:.3}}
 
-  .rowlist{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-  .rl-head,.rl-row{display:grid;grid-template-columns:minmax(0,1fr) 78px 132px 58px;gap:8px;align-items:center;padding:10px 16px}
-  .rl-head{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;background:var(--surface-2);border-bottom:1px solid var(--line)}
-  .rl-head .r,.rl-bp,.rl-asof{text-align:right}
-  .rl-row{border-bottom:1px solid var(--line)}
-  .rl-row:last-child{border-bottom:0}
-  .rl-row:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
-  .rl-name{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px}
-  .rl-name b{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
-  .rl-name small{font-size:10.5px;color:var(--muted);font-weight:600}
-  .rl-name em{flex-basis:100%;font-style:normal;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .rl-bp{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
-  .rl-bp small{font-size:9.5px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
-  .rl-chg{display:flex;justify-content:flex-end;align-items:center;gap:5px;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
-  .rl-chg .lbl{display:none}
-  .rl-asof{font-size:10.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10px;font-weight:800;letter-spacing:.02em;
+    border-radius:999px;padding:3px 9px;white-space:nowrap;
+  }
+  .badge.live{background:var(--ok-bg);color:var(--ok)}
+  .badge.daily{background:var(--accent-soft);color:var(--accent)}
+  .badge.off{background:var(--warn-bg);color:var(--warn)}
 
-  .trend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .trend-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:15px 16px 10px;box-shadow:var(--shadow);min-width:0}
-  .trend-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
-  .trend-top b{font-size:14px;font-weight:800;letter-spacing:-.02em}
-  .trend-top span{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-  .trend-card svg{display:block;width:100%;height:auto;overflow:visible}
-  .trend-card .gl{stroke:var(--line);stroke-width:1}
-  .trend-card .ax{fill:var(--muted);font-size:9px;font-weight:700;font-variant-numeric:tabular-nums}
-  .trend-card .line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-  .trend-card .pt{fill:var(--accent);opacity:.55}
-  .trend-card .last{fill:var(--accent)}
-  .trend-card .lastlab{fill:var(--text);font-size:10px;font-weight:800}
-  .trend-note{margin:6px 0 2px;font-size:10.5px;color:var(--muted);line-height:1.55}
+  /* ── tradingview frames ────────────────────────────────────── */
+  .tv-frame{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:8px;overflow:hidden;
+  }
+  .tv-host{width:100%;overflow:hidden;min-height:40px}
+  .tv-host iframe{max-width:100%!important}
+  .tv-loading{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:inherit;padding:26px 0;color:var(--muted);
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+  }
+  .tv-loading::before{
+    content:"";width:13px;height:13px;border-radius:50%;
+    border:2px solid var(--line-strong);border-top-color:var(--accent);
+    animation:tvSpin .9s linear infinite;
+  }
+  @keyframes tvSpin{to{transform:rotate(360deg)}}
+  #tvTape{min-height:64px}
+  #tvOverview{min-height:430px}
+  .tv-state{
+    margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;word-break:keep-all;
+  }
+  .tv-state b{color:var(--text);font-weight:700}
 
-  .subhead{margin:26px 0 8px;font-size:13.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
-  .subhead::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--line-strong)}
-  .foot-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--muted)}
-  .foot-list a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line-strong)}
-  .warn-note{margin-top:14px;padding:13px 16px;border-radius:14px;border:1px dashed var(--line-strong);background:var(--surface-2);font-size:11.5px;color:var(--muted);line-height:1.65}
-  .warn-note b{color:var(--text)}
+  /* ── direct-fetch live cards ───────────────────────────────── */
+  .live-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .live-card{padding:18px 18px 16px}
+  .live-card h3{margin:0 0 12px}
+  .big{
+    display:block;font-size:34px;font-weight:800;letter-spacing:-.045em;
+    line-height:1.1;font-variant-numeric:tabular-nums;
+  }
+  .big .unit{font-size:14px;font-weight:700;color:var(--muted);margin-left:3px;letter-spacing:0}
+  .big.loading{color:var(--line-strong)}
+  .sub{margin-top:7px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  .sub.wait{color:var(--muted);font-weight:600}
+  .kv{display:grid;gap:7px;margin:14px 0 0;padding:13px 0 0;border-top:1px solid var(--line);font-size:12px}
+  .kv>div{display:flex;justify-content:space-between;gap:14px;min-width:0}
+  .kv dt{color:var(--muted);font-weight:600;flex:0 0 auto}
+  .kv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
+  .kv dd a{text-decoration:underline;text-underline-offset:2px}
+  .card-note{margin:12px 0 0;font-size:11px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  .card-note b{color:var(--text);font-weight:700}
+  .card-note a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .mini-tbl{margin-top:13px}
+  .card-actions{display:flex;gap:8px;margin-top:14px}
+  .mini-btn{
+    font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;cursor:pointer;transition:color .16s,border-color .16s;
+  }
+  .mini-btn:hover{color:var(--text);border-color:var(--line-strong)}
 
+  tr.dim td{color:var(--muted)}
+  tr.dim td:first-child{font-weight:600}
+  .sources table.tbl td .badge{font-size:9.5px;padding:2px 7px}
+  .sources table.tbl th:last-child,.sources table.tbl td:last-child{text-align:right}
+
+  /* ── disabled items ────────────────────────────────────────── */
+  .off-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .off-card{
+    background:var(--surface-2);border:1px dashed var(--line-strong);
+    border-radius:18px;padding:16px 16px 14px;color:var(--muted);
+  }
+  .off-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .off-head h3{margin:0;font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.025em;word-break:keep-all}
+  .off-reason{margin:9px 0 0;font-size:12px;line-height:1.68;word-break:keep-all}
+  .off-reason b{color:var(--text);font-weight:700}
+  .off-rows{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+    background:var(--line);border-radius:10px;overflow:hidden;margin:13px 0 0;
+  }
+  .off-rows span{
+    background:var(--surface);padding:9px 8px;text-align:center;
+    font-size:12px;font-variant-numeric:tabular-nums;color:var(--line-strong);
+  }
+  .off-rows span b{
+    display:block;font-size:10px;font-weight:700;letter-spacing:.01em;
+    color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .off-foot{margin:13px 0 0;font-size:11px;line-height:1.7;word-break:keep-all}
+  .off-foot a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .off-single{grid-template-columns:1fr}
+
+  /* ── full-page notice ─────────────────────────────────────── */
+  .notice{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:28px 26px 24px;box-shadow:var(--shadow);
+  }
+  .notice-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .notice-top h2{margin:0;font-size:clamp(20px,3.4vw,26px);font-weight:800;letter-spacing:-.035em}
+  .notice-lead{margin:12px 0 0;font-size:13.5px;color:var(--muted);line-height:1.75;word-break:keep-all}
+  .notice-lead b{color:var(--text);font-weight:700}
+  .reason-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:2px;border-top:1px solid var(--line)}
+  .reason-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .reason-list .rk{
+    flex:0 0 auto;min-width:26px;height:26px;border-radius:9px;background:var(--surface-2);
+    color:var(--muted);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .reason-list .rt{min-width:0}
+  .reason-list .rt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+  .reason-list .rt p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .notice-links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .link-btn{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    font-size:12px;font-weight:700;color:var(--text);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;transition:border-color .16s,transform .16s;
+  }
+  .link-btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .notice-foot{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .notice-foot b{color:var(--text);font-weight:700}
+
+  .aside-note{
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--accent-soft);border-radius:14px;padding:13px 15px;margin-top:14px;
+    font-size:12px;color:var(--text);line-height:1.7;word-break:keep-all;
+  }
+  .aside-note .ico{flex:0 0 auto;font-size:14px;line-height:1.4}
+  .aside-note a{color:var(--text);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+  @media (min-width:861px){
+    .off-grid > .off-card:last-child:nth-child(odd){grid-column:1 / -1}
+  }
   @media (max-width:860px){
-    .bench{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .wl-grid{grid-template-columns:minmax(0,1fr)}
-    .trend-grid{grid-template-columns:minmax(0,1fr)}
+    .live-grid{grid-template-columns:1fr}
+    .off-grid{grid-template-columns:1fr}
+    #tvOverview{min-height:470px}
   }
-  @media (max-width:600px){
-    .hero-meta .dot{display:none}
-    .rl-head{display:none}
-    .rl-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name bp" "chg asof";gap:3px 10px;padding:11px 14px}
-    .rl-name{grid-area:name}
-    .rl-bp{grid-area:bp;font-size:15px}
-    .rl-chg{grid-area:chg;justify-content:flex-start;gap:4px}
-    .rl-chg .lbl{display:inline;font-size:10px;font-weight:600;color:var(--muted);margin-right:1px}
-    .rl-asof{grid-area:asof;align-self:center}
-    .wl-card{padding:15px 15px}
-    .wl-bp b{font-size:25px}
-    .bench-card{padding:12px 13px}
-    .bench-card .bv{font-size:20px}
+  @media (max-width:560px){
+    .big{font-size:29px}
+    .off-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .off-rows span:nth-child(3){grid-column:1 / -1}
+    .notice{padding:22px 17px 20px;border-radius:20px}
+    .live-card{padding:16px 15px 14px}
+    .tv-frame{padding:6px;border-radius:16px}
+    .live-chip{font-size:11px;padding:5px 10px}
   }
 </style>
 </head>
 <body>
-<a class="skip" href="#weakSection">약한 고리 기업으로 건너뛰기</a>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -450,7 +500,7 @@
       </svg>
       <span>
         <span class="brand-name">Puffio</span>
-        <span class="brand-sub">Credit Stress</span>
+        <span class="brand-sub">CDS Premium</span>
       </span>
     </a>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">
@@ -478,229 +528,68 @@
 
 <div class="wrap">
   <section class="hero">
-    <span class="eyebrow">CDS PREMIUM · AI CREDIT STRESS</span>
-    <h1>AI 인프라의 약한 고리,<br><span class="soft">신용부도스왑 가격으로.</span></h1>
-    <p class="lead">CoreWeave·Oracle·SoftBank·SpaceX처럼 AI 설비 투자를 빚으로 버티는 기업의 <strong>5년물 CDS 프리미엄</strong>과 시장 전체 신용 벤치마크(CDX IG·HY)를 한 화면에 모았어요. 숫자는 모두 <strong>공개 스왑 테이프의 실제 체결</strong>이고, 거래가 없던 날은 마지막 체결일(<strong>As of</strong>)을 함께 적었습니다. 추정·보간한 값은 없어요.</p>
+    <span class="eyebrow">PAUSED · PAID DATA</span>
+    <h1>CDS 프리미엄도<br><span class="soft">잠시 내려 뒀어요.</span></h1>
+    <p class="lead">
+      5년물 CDS 호가는 <strong>기관용 유료 데이터</strong>이고, 공개 테이프는 하루 1회 집계에
+      브라우저에서 직접 부를 수도 없어요. 무료 실시간 연동이 안 되는 이상 숫자만 남겨 두지 않았습니다.
+    </p>
     <div class="hero-meta">
-      <span>단일 이름 테이프 <strong>2026.12.10 (목) 미국장 18:00 ET 집계</strong></span>
+      <span>화면 상태 <strong>비활성화</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>지수 마감 <strong>2026.12.09 (수)</strong></span>
+      <span>무료 실시간 API <strong>없음</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>수집 <strong>2026.12.11 (금) 08:50 KST</strong></span>
-    </div>
-
-    <dl class="stats" aria-label="핵심 요약">
-      <div class="stat"><dt>CDX NA IG 5Y</dt><dd>59.1 <small>bp · 1일 −0.6 bp<br>1년 구간 77백분위</small></dd></div>
-      <div class="stat"><dt>CDX NA HY 5Y</dt><dd>105.20 <small>pt ≈ 366 bp · 1일 −0.8 bp<br>1개월 +19 bp</small></dd></div>
-      <div class="stat"><dt>CoreWeave 5Y</dt><dd class="up">1,132 <small>bp · 1주 −35 bp<br>12.10 20.5 bp 1건은 이상치</small></dd></div>
-      <div class="stat"><dt>Oracle 5Y</dt><dd class="up">392 <small>bp · 1개월 +86 bp<br>169거래일 최고</small></dd></div>
-    </dl>
-    <p class="stat-note">CDX·iTraxx는 2031-12-20 만기 온더런 5년물의 <b>일별 체결 중앙값</b>이에요. HY는 가격(pt)으로 거래돼 등가 스프레드(≈366 bp)를 같이 적었습니다. Meta·Apple의 12.10 값은 현지 18:00 ET 집계(장중·잠정)이고, 12.10 확정 테이프는 <b>오늘 12.11(금) 21:35 KST</b>에 공표돼요. 지수는 12.09(수) 확정 마감입니다.</p>
-
-    <div class="snap">
-      <span class="tag">정적 스냅샷</span>
-      <b>단일 이름 2026.12.10(목) 장중 · 지수 2026.12.09(수) 마감 기준이에요.</b>
-      <span class="mut">12.11(금) 08:50 재확인 — 12.10 장중 체결로 Meta 108 bp·Apple 44.5 bp가 새로 들어왔고, CoreWeave는 5Y 1건이 20.5 bp로 찍혔지만 ICE 결산(12-09 1,084 bp)과 정반대라 이상치로 보고 12-08 1,132.4 bp를 유지해요. 지수는 12.09 확정 마감(IG 59.1·HY 105.20 pt)이 반영됐습니다.</span>
-      <a class="snap-jump" href="#weakSection">약한 고리 4곳 ↓</a>
+      <span>공개 테이프 <strong>일 1회</strong></span>
     </div>
   </section>
-
-  <main>
-    <section class="section" id="benchSection">
-      <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>시장 신용 벤치마크</h2>
-        <p>2026-12-09 · 온더런 5Y · 출처 irates.today(CFTC Part 43)</p>
+  <main id="main">
+    <section class="section">
+      <div class="notice">
+        <div class="notice-top">
+          <h2>비활성화됨 · 무료 실시간 API 미지원</h2>
+          <span class="badge off">무료 실시간 API 미지원</span>
+        </div>
+        <p class="notice-lead">
+          CDS는 장외 파생상품이라 호가가 공개 시세처럼 흐르지 않아요. 결산·호가는 <b>Markit·ICE·Bloomberg 같은 기관용 데이터</b>이고,
+          무료로 열린 것은 <b>DTCC 공개 테이프 하루치 집계</b>뿐입니다.
+        </p>
+        <ul class="reason-list">
+          <li>
+            <span class="rk" aria-hidden="true">1</span>
+            <div class="rt">
+              <b>5년물 CDS 실시간 호가</b>
+              <p>Markit·ICE·Bloomberg 등 기관용 유료 데이터예요. 개인용 공개 호가 API가 없습니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rk" aria-hidden="true">2</span>
+            <div class="rt">
+              <b>DTCC 공개 테이프(irates.today 등)</b>
+              <p>하루 1회 집계로 올라오고, 그 사이트들은 CORS를 열지 않아 브라우저가 직접 받을 수 없어요. 서버 없이는 실시간 표시가 불가능합니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rk" aria-hidden="true">3</span>
+            <div class="rt">
+              <b>단일 체결 이상치</b>
+              <p>테이프에는 전일 결산과 정반대인 단일 체결이 섞여 들어와요(예: CoreWeave 5년물 20.5bp vs 12-09 ICE 결산 1,084bp). 사람이 걸러 내야 하는 값이라 자동 표시에 맞지 않았습니다.</p>
+            </div>
+          </li>
+        </ul>
+        <div class="notice-links">
+          <a class="link-btn" href="https://irates.today/names.html" target="_blank" rel="noopener noreferrer">irates.today 단일 이름 ↗</a>
+          <a class="link-btn" href="https://irates.today/credit.html" target="_blank" rel="noopener noreferrer">CDX 지수 ↗</a>
+          <a class="link-btn" href="https://www.dtcc.com/repository-otc-data" target="_blank" rel="noopener noreferrer">DTCC 공개 데이터 ↗</a>
+        </div>
+        <div class="aside-note">
+          <span class="ico" aria-hidden="true">🛡️</span>
+          <div>시장 분위기는 <a href="/">매크로 대시보드</a>의 지수·VIX·금리 위젯으로 볼 수 있어요. 그쪽은 무료 실시간입니다.</div>
+        </div>
+        <p class="notice-foot">
+          <b>다시 살리는 조건</b> — 무료 호가 API가 열리거나, 공개 테이프를 CORS 허용으로 중계하는 무료 경로가 생기면 그때 표를 되살릴 수 있어요.
+          그전까지는 숫자 대신 사유를 남겨 두는 쪽을 택했습니다.
+        </p>
       </div>
-      <p class="section-lede">AI 체인만 따로 묶은 <b>공개 인덱스는 없어요</b>. 그래서 시장 전체 온도는 CDX로, 체인은 개별 이름으로 봅니다. 12.09는 IG 59.1 bp(1일 −0.6·1주 −0.1·1개월 −0.5 bp), HY는 가격 105.20 pt로 등가 366 bp(1주 +9.3·1개월 +19 bp), Crossover는 257.8 bp(1일 −1.9·1주 −7.8). 같은 날 FOMC가 만장일치로 25 bp 인상(4.00~4.25%)했는데도 지수는 거의 제자리였고, 체결은 1,383건으로 20일 평균(1,477건)을 밑돌았습니다 — 지수는 조용한데 단일 이름만 따로 움직이는 장면이 10월과 반복되고 있어요.</p>
-      <div class="bench">
-        <div class="bench-card">
-          <div class="bn">CDX.NA.IG 5Y</div>
-          <div class="bv">59.1<small>bp</small></div>
-          <div class="bd">1일 <b class="down">−0.6</b>
-            · 1주 <b class="down">−0.1</b>
-            · 1개월 <b class="down">−0.5</b> bp</div>
-          <div class="be">1년 구간 77백분위 · 442건 / $35.71bn</div>
-        </div>
-
-        <div class="bench-card">
-          <div class="bn">CDX.NA.HY 5Y</div>
-          <div class="bv">105.20<small>pt</small></div>
-          <div class="bd">1일 <b class="up">+0.03</b>
-            · 1주 <b class="down">−0.39</b>
-            · 1개월 <b class="down">−0.86</b> pt</div>
-          <div class="be">≈ 366 bp (12-04 360.7) · 391건 / $8.16bn</div>
-        </div>
-
-        <div class="bench-card">
-          <div class="bn">iTraxx Europe Main 5Y</div>
-          <div class="bv">59.1<small>bp</small></div>
-          <div class="bd">1일 <b class="flat">0</b>
-            · 1주 <b class="down">−0.8</b>
-            · 1개월 <b class="down">−0.4</b> bp</div>
-          <div class="be">227건 / €14.71bn</div>
-        </div>
-
-        <div class="bench-card">
-          <div class="bn">iTraxx Crossover 5Y</div>
-          <div class="bv">257.8<small>bp</small></div>
-          <div class="bd">1일 <b class="down">−1.9</b>
-            · 1주 <b class="down">−7.8</b>
-            · 1개월 <b class="down">−12.6</b> bp</div>
-          <div class="be">177건 / €3.32bn</div>
-        </div>
-      </div>
-      <p class="stat-note">IG·iTraxx Main은 스프레드(bp)로, HY·Crossover는 가격(pt = 100 ± upfront)으로 거래돼요. 그래서 IG·Main·Crossover의 변화는 bp, HY는 pt로 적었어요. HY 등가 스프레드(≈366 bp)는 500 bp 쿠폰·40% 회수율·SOFR 할인 가정으로 푼 값입니다(출처 계산).</p>
-    </section>
-
-    <section class="section" id="weakSection">
-      <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>약한 고리 · 스트레스 티어</h2>
-        <p>부채·자금조달 부담이 큰 4곳 · 5Y CDS</p>
-      </div>
-      <p class="section-lede">같은 테이프에서도 이 네 곳은 절대 수준이 다릅니다. CoreWeave·SpaceX는 <b>500 bp 쿠폰(하이일드 관례)</b>으로, Oracle·SoftBank는 등급 대비 넓게 거래돼요. 등급은 S&amp;P 장기 발행자 등급, '시장 내재'는 스프레드를 등급 그리드에 매핑한 참고값입니다.</p>
-      <div class="wl-grid">
-      <article class="wl-card">
-        <div class="wl-top">
-          <div>
-            <div class="wl-name">CoreWeave <span class="wl-tag">CRWV</span></div>
-            <div class="wl-sub">Neocloud · GPU 임대</div>
-          </div>
-          <div class="wl-bp"><b>1,132</b><span>bp · 5Y</span></div>
-        </div>
-        <div class="wl-row2"><span class="wl-asof">As of 2026-12-08</span><span class="wl-d"><i>1주</i><b class="down">−35</b></span><span class="wl-d"><i>1개월</i><b class="up">+6</b></span><span class="wl-d"><i>3개월</i><b class="up">+356</b></span></div>
-        <p class="wl-note">12-10 테이프에 5Y 1건이 <b>20.5 bp</b>로 찍혔지만 시장 값이 아니에요. 같은 시기 ICE 결산은 1,084 bp(12-09)였고 12-10 보도도 ‘확대’였어요. 전 만기 7건·$22m 중 5Y가 1건뿐이라 직전 값을 유지합니다. 12-08 체결 2건(전 만기 11건) 장중 집계, 12-09은 5Y 체결 없음(전 만기 8건·$13m). 12-04 1,207.8 → 12-07 1,102.6(하루 −105) → 12-08 1,132.4 bp, 자체 131거래일 중 상위 4%.</p>
-        <div class="wl-rate"><span class="rate-pill">S&P B+</span><span>전망 positive(날짜 미공개) · 시장 내재 <b>CCC-</b>(그리드 하단)</span></div>
-        <div class="wl-meta">당일 5Y 2건(전 만기 11건) · 20거래일 94건 / $253m<br>12-10 테이프 5Y 1건 20.5 bp(전 만기 7건·$22m) · ICE 1,084 bp (12-09) · 주식 $46.70 (12-09)<span class="wl-src">irates.today · DTCC SEC 스왑 테이프 (ICE 교차: qihan.ai)</span></div>
-      </article>
-
-      <article class="wl-card">
-        <div class="wl-top">
-          <div>
-            <div class="wl-name">Oracle <span class="wl-tag">ORCL</span></div>
-            <div class="wl-sub">Hyperscaler · 클라우드</div>
-          </div>
-          <div class="wl-bp"><b>392</b><span>bp · 5Y</span></div>
-        </div>
-        <div class="wl-row2"><span class="wl-asof">As of 2026-12-04</span><span class="wl-d"><i>1주</i><b class="up">+26</b></span><span class="wl-d"><i>1개월</i><b class="up">+86</b></span><span class="wl-d"><i>3개월</i><b class="up">+196</b></span></div>
-        <p class="wl-note">자체 169거래일 체결 중 최고. 12-07~12-10 모두 5Y 체결이 없어요(12-09은 전 만기 6건·$21m). ICE 결산은 12-08 379 → 12-09 378 bp이고, 12-10 미국장에서 확대 보도가 나왔어요. FT는 12-09 “400 bp를 넘었다”고 보도 — 벤더·시점이 달라 한 행의 변화율로 섞지 않았습니다. 2분기 실적 12-14.</p>
-        <div class="wl-rate"><span class="rate-pill">S&P BBB-</span><span>2026-07-09 BBB→BBB- 강등 · 시장 내재 <b>B</b>(5노치 아래, 하이일드처럼 거래)</span></div>
-        <div class="wl-meta">당일 5Y 2건(전 만기 8건) · 20거래일 121건 / $533m<br>주식(단일종목 스왑 테이프 중앙값) $96.25 (12-08) · ICE 378 bp (12-09)<span class="wl-src">irates.today · DTCC SEC 스왑 테이프 (ICE 교차: qihan.ai)</span></div>
-      </article>
-
-      <article class="wl-card">
-        <div class="wl-top">
-          <div>
-            <div class="wl-name">SoftBank <span class="wl-tag">9984.T</span></div>
-            <div class="wl-sub">Neocloud · AI 투자</div>
-          </div>
-          <div class="wl-bp"><b>516</b><span>bp · 5Y</span></div>
-        </div>
-        <div class="wl-row2"><span class="wl-asof">As of 2026-11-26</span><span class="wl-d"><i>1개월</i><b class="up">+19.4%</b></span><span class="wl-d"><i>비교</i><b class="down">432 bp (10/20)</b></span></div>
-        <p class="wl-note">12.11 재확인에도 보조 출처 갱신 없음(12-03 종가·12-04 보도까지). DTCC 테이프 5Y 마지막 체결은 357 bp(10/20)로 159 bp 차이 — 두 수치를 섞어 변화율을 계산하면 안 됩니다.</p>
-        <div class="wl-rate"><span class="rate-pill">S&P BB+</span><span>2026-07-16부터 stable · 시장 내재 <b>B-</b></span></div>
-        <div class="wl-meta">테이프 마지막 체결 357 bp (2026-10-20, 2건) · 20거래일 35건 / $14,121m<br>출처 Seoul Economic Daily · Yahoo Finance(Bloomberg)<span class="wl-src">therejustaintnoway.com · Investing.com 계열 †</span></div>
-      </article>
-
-      <article class="wl-card">
-        <div class="wl-top">
-          <div>
-            <div class="wl-name">SpaceX <span class="wl-tag">SPCX</span></div>
-            <div class="wl-sub">Sponsor · xAI 포함</div>
-          </div>
-          <div class="wl-bp"><b>272</b><span>bp · 5Y</span></div>
-        </div>
-        <div class="wl-row2"><span class="wl-asof">As of 2026-12-04</span><span class="wl-d"><i>1주</i><b class="up">+4</b></span><span class="wl-d"><i>1개월</i><b class="down">−2</b></span></div>
-        <p class="wl-note">xAI는 별도 CDS가 없고 SpaceX 안에 들어 있어요. 12-07~12-10에는 5Y 체결이 없어 12-04 값 유지. Investing.com 12-03 265.39 bp로 같은 방향(완화)이고, 11-26 289.61 bp가 2026년 고점.</p>
-        <div class="wl-rate"><span class="rate-pill">S&P BBB</span><span>2026-06-18 부여, stable · 시장 내재 <b>B+</b>(하이일드처럼 거래)</span></div>
-        <div class="wl-meta">당일 5Y 4건 · 20거래일 39건 / $180m<br>Investing.com 265.39 bp (2026-12-03) · 1개월 −0.7%<span class="wl-src">irates.today 테이프 + therejustaintnoway.com 교차</span></div>
-      </article>
-      </div>
-      <div class="warn-note"><b>CoreWeave 12.10 이상치.</b> 12-10 테이프의 5Y 체결 1건이 <b>20.5 bp</b>로 찍혔어요. 전 만기 7건·$22m 중 1건이고, 12-09 ICE 결산은 1,084 bp, 회사채 YTM은 15.8%(12-08), 12-10 보도도 “확대”라서 시장 값으로 보지 않았습니다(카드 값은 12-08 1,132 bp 유지). <b>SoftBank 행 주의.</b> 516 bp는 2026-11-26 외신 보도치(Investing.com 계열)이고, DTCC 테이프의 마지막 체결은 357 bp(2026-10-20)예요. 서로 다른 벤더 값을 섞어 변화율을 계산하지 않았고, 1개월 비교(+19.4%)는 보도치가 제시한 432 bp(10/20) 대비 값 그대로입니다(† 벤더 혼합). 12.11 재확인 시점에도 보조 출처가 12.03 종가·12.04 보도에서 멈춰 있어요.</div>
-    </section>
-
-    <section class="section" id="bigSection">
-      <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>빅테크 · 반도체 · 인프라</h2>
-        <p>5Y CDS 절대 수준 순 · 20거래일 거래량은 이름 아래</p>
-      </div>
-      <p class="section-lede">테이프에 5년물 체결이 있는 날의 값이에요. 거래가 없는 날은 마지막 체결일을 그대로 두었기 때문에 <b>기준일이 행마다 다릅니다</b>. 1주·1개월 변화도 각 행의 기준일을 끝점으로 한 값이에요.</p>
-      <div class="rowlist">
-<div class="rl-head"><span>기업</span><span class="r">5Y CDS</span><span class="r">1주 · 1개월</span><span class="r">기준일</span></div>
-<div class="rl-row"><div class="rl-name"><b>Broadcom</b><small>AVGO · 반도체</small><em>20거래일 89건 · $377m</em></div><div class="rl-bp">180<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d down">−10</span><span class="lbl">1개월</span><span class="d down">−5</span></div><div class="rl-asof">12-03</div></div>
-<div class="rl-row"><div class="rl-name"><b>AMD</b><small>AMD · 반도체</small><em>20거래일 38건 · $152m</em></div><div class="rl-bp">143<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d down">−14</span><span class="lbl">1개월</span><span class="d up">+2</span></div><div class="rl-asof">12-09</div></div>
-<div class="rl-row"><div class="rl-name"><b>Intel</b><small>INTC · 반도체</small><em>20거래일 26건 · $99m</em></div><div class="rl-bp">139<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d down">−8</span><span class="lbl">1개월</span><span class="d down">−8</span></div><div class="rl-asof">12-03</div></div>
-<div class="rl-row"><div class="rl-name"><b>Nvidia</b><small>NVDA · 반도체</small><em>20거래일 128건 · $574m</em></div><div class="rl-bp">138<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d down">−10</span><span class="lbl">1개월</span><span class="d down">−2</span></div><div class="rl-asof">12-09</div></div>
-<div class="rl-row"><div class="rl-name"><b>Meta</b><small>META · 하이퍼스케일러</small><em>20거래일 80건 · $360m</em></div><div class="rl-bp">108<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d down">−6</span><span class="lbl">1개월</span><span class="d flat">0</span></div><div class="rl-asof">12-10</div></div>
-<div class="rl-row"><div class="rl-name"><b>Dell</b><small>DELL · 엔터프라이즈 HW</small><em>20거래일 19건 · $65m</em></div><div class="rl-bp">102<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d up">+30</span><span class="lbl">1개월</span><span class="d up">+30</span></div><div class="rl-asof">12-09</div></div>
-<div class="rl-row"><div class="rl-name"><b>Amazon</b><small>AMZN · 하이퍼스케일러</small><em>20거래일 71건 · $301m</em></div><div class="rl-bp">92<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d down">−8</span><span class="lbl">1개월</span><span class="d down">−8</span></div><div class="rl-asof">12-04</div></div>
-<div class="rl-row"><div class="rl-name"><b>Alphabet</b><small>GOOGL · 하이퍼스케일러</small><em>20거래일 97건 · $389m</em></div><div class="rl-bp">92<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d up">+6</span><span class="lbl">1개월</span><span class="d up">+6</span></div><div class="rl-asof">12-04</div></div>
-<div class="rl-row"><div class="rl-name"><b>IBM</b><small>IBM · 엔터프라이즈 HW</small><em>20거래일 9건 · $44m</em></div><div class="rl-bp">68<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d flat">0</span><span class="lbl">1개월</span><span class="d down">−6</span></div><div class="rl-asof">12-01</div></div>
-<div class="rl-row"><div class="rl-name"><b>Microsoft</b><small>MSFT · 하이퍼스케일러</small><em>20거래일 32건 · $122m</em></div><div class="rl-bp">52<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d down">−2</span><span class="lbl">1개월</span><span class="d down">−4</span></div><div class="rl-asof">11-24</div></div>
-<div class="rl-row"><div class="rl-name"><b>Southern Co</b><small>SO · 전력</small><em>20거래일 12건 · $52m</em></div><div class="rl-bp">30<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d up">+14</span><span class="lbl">1개월</span><span class="d up">+14</span></div><div class="rl-asof">12-03</div></div>
-</div>
-
-      <div class="warn-note"><b>최근 신용 이벤트.</b> ① <b>연준</b> — 12.09 FOMC가 만장일치로 25 bp 인상해 4.00~4.25%(2025년 10월 이후 최고)로 올렸고, 2027년 두 차례 추가 인상을 시사했어요. 조달 비용이 네오클라우드에 직접 부담입니다.<br>② <b>Nscale</b> — 12.10 $45B 웨스트버지니아 Anthropic 데이터센터(Monarch) 착공을 중단했어요. “자금이 아직 확보되지 않았다”는 이유로 CoreWeave −5%·Nebius −9%·IREN이 동반 하락.<br>③ <b>엔비디아</b> — 12.09 제출한 10-Q에 네오클라우드 파트너의 자금조달·부지·전력 확보 어려움을 리스크로 명시했고, 시장은 CoreWeave 경고로 읽었어요(SEC·DOJ·상무부·주 당국 조사, 내부통제 중대 취약점, PwC 감사의견 “더는 신뢰할 수 없음”도 함께). S&amp;P는 11.25 AA를 CreditWatch negative에 올려둔 상태.<br>④ <b>오라클</b> — 프로젝트 주피터(뉴멕시코) $18B 대출을 댄 20여 개 은행이 지분 매각을 타진 중(12.07 Semafor). HSBC는 $300m을 mid-80s에 팔았고 ING $500m·소시에테제네랄 $300m를 마케팅. 9월 임대료 개시 지연 가능성 통지(force majeure)가 배경이고, 2분기 실적은 12.14.<br>⑤ <b>블룸버그 인텔리전스</b>가 12.10 네오클라우드·데이터센터 2027~30년 지출 전망을 크게 낮췄어요.</div>
-
-      <div class="subhead">참고 · 같은 테이프의 다른 이름</div>
-      <div class="rowlist">
-<div class="rl-head"><span>기업</span><span class="r">5Y CDS</span><span class="r">1주 · 1개월</span><span class="r">기준일</span></div>
-<div class="rl-row"><div class="rl-name"><b>Equinix</b><small>EQIX · 데이터센터 · upfront</small><em>20거래일 체결 없음</em></div><div class="rl-bp">907*<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d flat">0</span><span class="lbl">1개월</span><span class="d flat">0</span></div><div class="rl-asof">10-27</div></div>
-<div class="rl-row"><div class="rl-name"><b>NRG</b><small>NRG · 전력</small><em>20거래일 6건 · $15m</em></div><div class="rl-bp">140<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d flat">0</span><span class="lbl">1개월</span><span class="d flat">0</span></div><div class="rl-asof">11-03</div></div>
-<div class="rl-row"><div class="rl-name"><b>HP / HPE</b><small>HPE · 엔터프라이즈 HW</small><em>20거래일 9건 · $32m</em></div><div class="rl-bp">103<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d flat">0</span><span class="lbl">1개월</span><span class="d down">−8</span></div><div class="rl-asof">11-16</div></div>
-<div class="rl-row"><div class="rl-name"><b>Vistra</b><small>VST · 전력</small><em>20거래일 14건 · $52m</em></div><div class="rl-bp">81<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d flat">0</span><span class="lbl">1개월</span><span class="d flat">0</span></div><div class="rl-asof">12-01</div></div>
-<div class="rl-row"><div class="rl-name"><b>Apple</b><small>AAPL · 하이퍼스케일러</small><em>20거래일 4건 · $11m</em></div><div class="rl-bp">44.5<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d up">+2.5</span><span class="lbl">1개월</span><span class="d down">−1</span></div><div class="rl-asof">12-10</div></div>
-<div class="rl-row"><div class="rl-name"><b>Cisco</b><small>CSCO · 엔터프라이즈 HW</small><em>20거래일 3건 · $14m</em></div><div class="rl-bp">43<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d flat">0</span><span class="lbl">1개월</span><span class="d down">−4.5</span></div><div class="rl-asof">12-03</div></div>
-<div class="rl-row"><div class="rl-name"><b>Dominion</b><small>D · 전력</small><em>20거래일 2건 · $10m</em></div><div class="rl-bp">38<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d down">−4</span><span class="lbl">1개월</span><span class="d down">−4</span></div><div class="rl-asof">12-08</div></div>
-<div class="rl-row"><div class="rl-name"><b>Duke</b><small>DUK · 전력</small><em>20거래일 체결 없음</em></div><div class="rl-bp">31<small>bp</small></div><div class="rl-chg"><span class="lbl">1주</span><span class="d flat">0</span><span class="lbl">1개월</span><span class="d flat">0</span></div><div class="rl-asof">11-05</div></div>
-</div>
-      <p class="stat-note">* Equinix 907 bp는 2026-10-27 <b>upfront 호가에서 환산한 1건</b>이라 시장으로 보기 어렵습니다. Digital Realty는 40거래일 안에 5년물 체결이 없어 표에서 뺐어요. <b>Dell</b>은 12.09 102.5 bp로 11.26 72.5 bp 대비 +30 bp(자체 69거래일 상위 4%)를 유지했고, <b>Nvidia</b>는 138 bp(12.09, 1주 −10 bp)로 11.27 장중 147.27 bp 고점에서 내려왔어요. 반대로 <b>Meta</b>는 12.10 108 bp로 12.09 102 bp에서 하루 +6 bp(나스닥 −3% 날), <b>AMD</b>는 143 bp(12.09, 1주 −14 bp)예요. 참고 표(OTHER)의 20거래일 건수는 12.10 집계 기준입니다.</p>
-    </section>
-
-    <section class="section" id="trendSection">
-      <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>최근 40거래일 추이</h2>
-        <p>5Y CDS · 체결이 있던 날만 이어서</p>
-      </div>
-      <div class="trend-grid">
-        <div class="trend-card">
-          <div class="trend-top"><b>CoreWeave</b><span>최고 1,319.9 · 최저 935.0 bp</span></div>
-          <svg viewBox="0 0 380 178" role="img" aria-label="5년물 CDS 최근 40거래일 추이"><line x1="40" y1="27.4" x2="368" y2="27.4" class="gl"/><text x="34" y="30.4" class="ax" text-anchor="end">1,320</text><line x1="40" y1="83.0" x2="368" y2="83.0" class="gl"/><text x="34" y="86.0" class="ax" text-anchor="end">1,127</text><line x1="40" y1="138.6" x2="368" y2="138.6" class="gl"/><text x="34" y="141.6" class="ax" text-anchor="end">935</text><polyline points="40.0,130.5 45.9,87.9 51.7,111.4 57.6,138.6 75.1,96.0 81.0,76.5 92.7,82.5 98.6,85.8 122.0,122.4 157.1,89.5 163.0,93.1 168.9,88.7 198.1,84.1 204.0,83.3 221.6,135.2 250.9,96.1 256.7,82.7 280.1,92.2 286.0,27.4 327.0,71.5 332.9,69.9 338.7,86.8 344.6,59.8 362.1,90.2 368.0,81.6" class="line"/><circle cx="40.0" cy="130.5" r="1.9" class="pt"/><circle cx="45.9" cy="87.9" r="1.9" class="pt"/><circle cx="51.7" cy="111.4" r="1.9" class="pt"/><circle cx="57.6" cy="138.6" r="1.9" class="pt"/><circle cx="75.1" cy="96.0" r="1.9" class="pt"/><circle cx="81.0" cy="76.5" r="1.9" class="pt"/><circle cx="92.7" cy="82.5" r="1.9" class="pt"/><circle cx="98.6" cy="85.8" r="1.9" class="pt"/><circle cx="122.0" cy="122.4" r="1.9" class="pt"/><circle cx="157.1" cy="89.5" r="1.9" class="pt"/><circle cx="163.0" cy="93.1" r="1.9" class="pt"/><circle cx="168.9" cy="88.7" r="1.9" class="pt"/><circle cx="198.1" cy="84.1" r="1.9" class="pt"/><circle cx="204.0" cy="83.3" r="1.9" class="pt"/><circle cx="221.6" cy="135.2" r="1.9" class="pt"/><circle cx="250.9" cy="96.1" r="1.9" class="pt"/><circle cx="256.7" cy="82.7" r="1.9" class="pt"/><circle cx="280.1" cy="92.2" r="1.9" class="pt"/><circle cx="286.0" cy="27.4" r="1.9" class="pt"/><circle cx="327.0" cy="71.5" r="1.9" class="pt"/><circle cx="332.9" cy="69.9" r="1.9" class="pt"/><circle cx="338.7" cy="86.8" r="1.9" class="pt"/><circle cx="344.6" cy="59.8" r="1.9" class="pt"/><circle cx="362.1" cy="90.2" r="1.9" class="pt"/><circle cx="368.0" cy="81.6" r="1.9" class="pt"/><circle cx="368.0" cy="81.6" r="3.4" class="last"/><text x="362.0" y="73.6" class="lastlab" text-anchor="end">1,132.4</text><text x="40" y="170" class="ax" text-anchor="start">10.13</text><text x="368" y="170" class="ax" text-anchor="end">12.08</text></svg>
-          <p class="trend-note">10.13~12.08 · 5Y 체결 25일. 11.24 고점 1,319.9 → 12.04 1,207.8 → 12.07 1,102.6(하루 −105 bp) → 12.08 1,132.4 bp. 12.09은 5Y 체결이 없고, 12.10의 20.5 bp 1건은 축을 망가뜨려 그리지 않았어요(이상치).</p>
-        </div>
-        <div class="trend-card">
-          <div class="trend-top"><b>Oracle</b><span>최고 391.5 · 최저 264.0 bp</span></div>
-          <svg viewBox="0 0 380 178" role="img" aria-label="5년물 CDS 최근 40거래일 추이"><line x1="40" y1="27.4" x2="368" y2="27.4" class="gl"/><text x="34" y="30.4" class="ax" text-anchor="end">392</text><line x1="40" y1="83.0" x2="368" y2="83.0" class="gl"/><text x="34" y="86.0" class="ax" text-anchor="end">328</text><line x1="40" y1="138.6" x2="368" y2="138.6" class="gl"/><text x="34" y="141.6" class="ax" text-anchor="end">264</text><polyline points="40.0,138.6 52.6,105.5 84.2,70.1 90.5,91.9 96.8,95.0 134.6,128.2 147.2,113.3 172.5,107.2 178.8,113.8 185.1,102.9 191.4,102.9 210.3,105.9 216.6,105.5 229.2,123.8 235.5,111.6 267.1,90.6 298.6,92.4 304.9,50.5 342.8,54.0 368.0,27.4" class="line"/><circle cx="40.0" cy="138.6" r="1.9" class="pt"/><circle cx="52.6" cy="105.5" r="1.9" class="pt"/><circle cx="84.2" cy="70.1" r="1.9" class="pt"/><circle cx="90.5" cy="91.9" r="1.9" class="pt"/><circle cx="96.8" cy="95.0" r="1.9" class="pt"/><circle cx="134.6" cy="128.2" r="1.9" class="pt"/><circle cx="147.2" cy="113.3" r="1.9" class="pt"/><circle cx="172.5" cy="107.2" r="1.9" class="pt"/><circle cx="178.8" cy="113.8" r="1.9" class="pt"/><circle cx="185.1" cy="102.9" r="1.9" class="pt"/><circle cx="191.4" cy="102.9" r="1.9" class="pt"/><circle cx="210.3" cy="105.9" r="1.9" class="pt"/><circle cx="216.6" cy="105.5" r="1.9" class="pt"/><circle cx="229.2" cy="123.8" r="1.9" class="pt"/><circle cx="235.5" cy="111.6" r="1.9" class="pt"/><circle cx="267.1" cy="90.6" r="1.9" class="pt"/><circle cx="298.6" cy="92.4" r="1.9" class="pt"/><circle cx="304.9" cy="50.5" r="1.9" class="pt"/><circle cx="342.8" cy="54.0" r="1.9" class="pt"/><circle cx="368.0" cy="27.4" r="1.9" class="pt"/><circle cx="368.0" cy="27.4" r="3.4" class="last"/><text x="362.0" y="19.4" class="lastlab" text-anchor="end">391.5</text><text x="40" y="170" class="ax" text-anchor="start">10.13</text><text x="368" y="170" class="ax" text-anchor="end">12.04</text></svg>
-          <p class="trend-note">10.13~12.04 · 5Y 체결 20일. 10.28 276.0 bp 저점 뒤 11월 내내 우상향, 12.04 391.5 bp로 169거래일 최고. 이후 12.07~12.10은 5Y 체결이 없어 선이 12.04에서 멈춰 있어요.</p>
-        </div>
-      </div>
-      <p class="stat-note">선은 체결일끼리 이은 것이라 거래가 없던 날은 비어 있어요. 점 하나가 그날의 5년물 체결 중앙값이고, 하루 1~4건씩이라 하루 움직임은 '시장'이 아니라 '한 체결'일 수 있습니다.</p>
-    </section>
-
-    <section class="tips" id="readSection">
-      <h2>이 페이지 읽는 법</h2>
-      <p class="sub">숫자가 무엇을 뜻하고 어디서 왔는지 먼저 확인해 주세요.</p>
-      <ul>
-        <li>
-          <b><span>1</span>100 bp = 연 1.0%</b>
-          <p><b>100 bp는 $1,000만 채권을 1년 보증하는 데 $10만</b>이에요. CoreWeave 1,132 bp면 같은 보증에 연 $113.2만입니다.</p>
-        </li>
-        <li>
-          <b><span>2</span>체결이 없으면 직전 값</b>
-          <p>단일 기업 CDS는 하루 1~4건씩만 거래돼요. 그래서 <b>기준일(As of)</b>을 꼭 같이 봐야 하고, 오래된 기준일은 그만큼 시장을 덜 반영합니다.</p>
-        </li>
-        <li>
-          <b><span>3</span>테이프는 호가가 아니에요</b>
-          <p>값은 <b>보고된 거래의 일별 중앙값</b>이지 마크나 호가가 아니에요. DTCC 공개분은 미국 SDR 보고분(미국인과 그 상대방)만 담고, 명목금액은 블록 상한으로 잘려 있어요.</p>
-        </li>
-        <li>
-          <b><span>4</span>벤더마다 숫자가 달라요</b>
-          <p>같은 날짜에도 Oracle이 테이프 <b>392 bp</b>(12/04), Reuters·Markit <b>384.87 bp</b>(12/04 장중), Newspim·ICE 결산 추정 <b>396.25 bp</b>(12/04), ICE 결산 <b>378 bp</b>(12/09), Investing.com <b>365 bp</b>(12/03)로 달라요. FT는 12/09 “400 bp를 넘었다”고 썼는데 그날 테이프엔 5Y 체결이 없었어요. Nvidia도 테이프 <b>138 bp</b>(12/09)와 S&amp;P Global Market Intelligence <b>135.675 bp</b>(12/08), CoreWeave도 테이프 <b>1,132 bp</b>(12/08)와 ICE 결산 <b>1,084 bp</b>(12/09)가 벌어집니다. 12/10 테이프의 CoreWeave <b>20.5 bp</b>처럼 한 건만 튀는 값은 시장이 아니라 이상치로 봐요. 한 행의 변화율은 <b>같은 출처·같은 기준일</b> 값으로만 계산했고, 섞은 경우는 †로 표시했어요.</p>
-        </li>
-        <li>
-          <b><span>5</span>등급과 시장 내재 등급</b>
-          <p>등급은 S&amp;P 장기 발행자 등급이고, '시장 내재'는 스프레드를 Groundbreaker 'Mark to Swap'의 등급별 중앙값 그리드에 매핑한 참고값이에요. <b>공식 등급도, 부도 예측도 아닙니다.</b></p>
-        </li>
-      </ul>
     </section>
   </main>
 
@@ -713,19 +602,9 @@
           </svg>
           Puffio
         </div>
-        <p class="foot-note">
-          단일 이름·인덱스 값은 <strong>irates.today</strong>가 DTCC의 SEC·CFTC 공개 스왑 테이프에서 집계한 값(단일 이름 2026-12-10 장중·잠정, 지수 2026-12-09 기준)을, SoftBank·SpaceX 보도치와 S&amp;P 등급은 <strong>therejustaintnoway.com(ai-cds)</strong>가 Investing.com·Seoul Economic Daily·Bloomberg·S&amp;P Global에서 정리한 값을, '시장 내재' 등급은 같은 페이지가 Groundbreaker 'Mark to Swap' 그리드에 각 행의 스프레드를 매핑한 값을 옮겼습니다. 테이프 값은 거래 보고에 기반해 지연·정정될 수 있고, 이 페이지는 <strong>투자 판단의 참고용</strong>이며 매수·매도 신호가 아닙니다.
-        </p>
-        <ul class="foot-list">
-          <li>· <a href="https://irates.today/names.html" target="_blank" rel="noopener noreferrer">irates.today · AI capex chain names ↗</a></li>
-          <li>· <a href="https://irates.today/credit.html" target="_blank" rel="noopener noreferrer">irates.today · Credit index board ↗</a></li>
-          <li>· <a href="https://irates.today/capex.html" target="_blank" rel="noopener noreferrer">irates.today · AI capex (단일 이름·GPU 임대) ↗</a></li>
-          <li>· <a href="https://irates.today/name/coreweave.html" target="_blank" rel="noopener noreferrer">irates.today · CoreWeave 일별 기록 ↗</a></li>
-          <li>· <a href="https://irates.today/name/oracle.html" target="_blank" rel="noopener noreferrer">irates.today · Oracle 일별 기록 ↗</a></li>
-          <li>· <a href="https://www.therejustaintnoway.com/ai-cds" target="_blank" rel="noopener noreferrer">therejustaintnoway.com · AI CDS ↗</a></li>
-        </ul>
+        <p class="foot-note">CDS 프리미엄은 <strong>기관용 유료 데이터</strong>라 무료 실시간 연동이 없어 비활성화한 화면입니다. 공개 테이프 수치는 하루 1회 집계이며 단일 체결 이상치가 섞일 수 있어 참고용으로만 봐 주세요.</p>
       </div>
-      <div class="updated">테이프 기준 <strong>2026-12-10</strong>(장중)<br>지수 2026-12-09 · 수집 2026.12.11</div>
+      <div class="updated">마지막 새로고침 <strong id="footUpdated">-</strong></div>
     </div>
   </footer>
 </div>
@@ -734,30 +613,86 @@
 (function () {
   "use strict";
   var root = document.documentElement;
-  var themeBtn = document.getElementById("themeBtn");
-  var themeLabel = document.getElementById("themeLabel");
-  if (!themeBtn) return;
 
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function num(v, dec) {
+    if (v == null || isNaN(v)) return "-";
+    return Number(v).toLocaleString("ko-KR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  function sign(v, dec) {
+    if (v == null || isNaN(v)) return "-";
+    return (v > 0 ? "+" : (v < 0 ? "\u2212" : "")) + num(Math.abs(v), dec);
+  }
+  function cls(v) { return v > 0 ? "up" : (v < 0 ? "down" : "flat"); }
+  function themeNow() { return root.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
+
+  function kstStamp(iso) {
+    if (!iso) return "-";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace("T", " ");
+    var f = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(d);
+    var o = {};
+    f.forEach(function (p) { o[p.type] = p.value; });
+    return o.month + "." + o.day + " " + o.hour + ":" + o.minute;
+  }
+  function kstClock(d) {
+    var f = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).formatToParts(d || new Date());
+    var o = {};
+    f.forEach(function (p) { o[p.type] = p.value; });
+    return o.hour + ":" + o.minute + ":" + o.second;
+  }
+
+  function chip(key, state, text) {
+    var el = document.querySelector('[data-chip="' + key + '"]');
+    if (!el) return;
+    el.className = "live-chip " + (state || "");
+    var b = el.querySelector("b");
+    if (b) b.textContent = text;
+  }
+
+  window.PUFFIO = {
+    $: $, pad: pad, num: num, sign: sign, cls: cls,
+    themeNow: themeNow, kstStamp: kstStamp, kstClock: kstClock, chip: chip
+  };
+
+  /* ── theme toggle ─────────────────────────────────────────── */
+  var btn = $("themeBtn");
+  var label = $("themeLabel");
   function applyTheme(mode) {
     root.setAttribute("data-theme", mode);
-    themeLabel.textContent = mode === "dark" ? "다크" : "라이트";
-    themeBtn.setAttribute("aria-label", mode === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+    if (label) label.textContent = mode === "dark" ? "다크" : "라이트";
+    if (btn) btn.setAttribute("aria-label", mode === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", mode === "dark" ? "#131218" : "#fbfaf7");
   }
-
   var saved = null;
   try { saved = window.localStorage.getItem("puffio-theme"); } catch (e) { saved = null; }
-  if (!saved) {
-    saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
+  if (!saved) saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   applyTheme(saved);
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var next = themeNow() === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { window.localStorage.setItem("puffio-theme", next); } catch (e) {}
+      document.dispatchEvent(new CustomEvent("puffio:theme", { detail: next }));
+    });
+  }
+})();
+</script>
+<script>
 
-  themeBtn.addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { window.localStorage.setItem("puffio-theme", next); } catch (e) {}
-  });
+(function () {
+  "use strict";
+  var P = window.PUFFIO;
+  function stamp() { P.$("footUpdated").textContent = P.kstClock(); }
+  stamp();
+  setInterval(stamp, 60000);
 })();
 </script>
 </body>

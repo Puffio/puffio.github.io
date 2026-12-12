@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puffio · 국장 외국인 순매수 · 거래원 동향</title>
-<meta name="description" content="2026년 12월 11일 정규장 마감(오후 3시 30분) 기준 코스피·코스닥 외국인 순매수 상위 종목과, 삼성전자·SK하이닉스의 거래원(창구) 동향·외국계 추정합을 한 페이지에 정리했습니다.">
+<title>Puffio · 수급 (비활성화 안내)</title>
+<meta name="description" content="코스피·코스닥 외국인 순매수 순위와 거래원 동향은 무료 실시간 API가 없어 비활성화했습니다. 사유와 공식 링크 안내.">
 <meta name="theme-color" content="#fbfaf7">
-<meta property="og:title" content="Puffio · 국장 외국인 순매수 · 거래원 동향">
-<meta property="og:description" content="코스피·코스닥 외국인 순매수 상위 20종목과 삼성전자·SK하이닉스 거래원 동향, 2026.12.11 15:30 정규장 마감 기준.">
+<meta property="og:title" content="Puffio · 수급 (비활성화 안내)">
+<meta property="og:description" content="코스피·코스닥 외국인 순매수 순위와 거래원 동향은 무료 실시간 API가 없어 비활성화했습니다. 사유와 공식 링크 안내.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.5 24a5.5 5.5 0 0 1-.6-10.97A7.2 7.2 0 0 1 22.4 12.4 5.8 5.8 0 0 1 22 24H9.5Z' fill='%238b7cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -24,7 +24,7 @@
   })();
 </script>
 <style>
-  :root{
+:root{
     --bg:#fbfaf7;
     --surface:#ffffff;
     --surface-2:#f4f2ec;
@@ -38,6 +38,10 @@
     --up-bg:#fdeceb;
     --down:#2563c9;
     --down-bg:#eaf1fd;
+    --warn:#b06e0c;
+    --warn-bg:#fdf0dd;
+    --ok:#1c8a6d;
+    --ok-bg:#e4f6ef;
     --shadow:0 1px 2px rgba(27,26,23,.05), 0 18px 40px -28px rgba(27,26,23,.35);
     --shadow-hover:0 2px 4px rgba(27,26,23,.06), 0 26px 50px -30px rgba(27,26,23,.45);
     --radius:22px;
@@ -54,8 +58,12 @@
     --accent-soft:#272242;
     --up:#ff7b7b;
     --up-bg:#3a1f22;
-    --down:#7fa9ff;
-    --down-bg:#1a2440;
+    --down:#8db3ff;
+    --down-bg:#17233c;
+    --warn:#e4b062;
+    --warn-bg:#33260f;
+    --ok:#78d5b8;
+    --ok-bg:#173029;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 40px -28px rgba(0,0,0,.9);
     --shadow-hover:0 2px 6px rgba(0,0,0,.35), 0 26px 50px -28px rgba(0,0,0,1);
   }
@@ -70,6 +78,7 @@
     letter-spacing:-.01em;
     -webkit-font-smoothing:antialiased;
     min-height:100vh;
+    overflow-x:hidden;
   }
   body::before{
     content:"";
@@ -106,6 +115,7 @@
     background:var(--surface);border:1px solid var(--line);color:var(--muted);
     border-radius:999px;padding:8px 13px 8px 11px;font:inherit;font-size:12.5px;font-weight:600;
     cursor:pointer;box-shadow:var(--shadow);transition:color .18s,border-color .18s,transform .18s;
+    flex:0 0 auto;
   }
   .theme-btn:hover{color:var(--text);border-color:var(--line-strong);transform:translateY(-1px)}
   .theme-btn svg{width:15px;height:15px}
@@ -133,15 +143,16 @@
   }
   .hero h1{
     margin:16px 0 0;
-    font-size:clamp(30px,5vw,46px);
+    font-size:clamp(29px,5vw,46px);
     line-height:1.14;
     letter-spacing:-.045em;
     font-weight:800;
+    word-break:keep-all;
   }
   .hero h1 .soft{color:var(--muted)}
-  .hero p.lead{margin:14px 0 0;max-width:680px;font-size:15.5px;color:var(--muted)}
+  .hero p.lead{margin:14px 0 0;max-width:720px;font-size:15.5px;color:var(--muted);word-break:keep-all}
   .hero p.lead strong{color:var(--text);font-weight:700}
-  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;font-size:12.5px;color:var(--muted)}
+  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;font-size:12.5px;color:var(--muted);word-break:keep-all}
   .hero-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--line-strong)}
   .hero-meta strong{color:var(--text);font-weight:700}
 
@@ -152,244 +163,327 @@
     border:1px solid var(--line);border-radius:16px;overflow:hidden;
     margin:24px 0 0;box-shadow:var(--shadow);
   }
-  .stat{background:var(--surface);padding:14px 16px}
+  .stat{background:var(--surface);padding:14px 16px;min-width:0}
   .stat dt{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
   .stat dd{margin:2px 0 0;font-size:23px;font-weight:800;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums}
   .stat dd .unit{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
   .stat dd small{display:block;margin-top:2px;font-size:11.5px;font-weight:700;letter-spacing:0}
-  .stat .up{color:var(--up)}
-  .stat .down{color:var(--down)}
-  .stat-note{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+  .stat dd small.up{color:var(--up)}
+  .stat dd small.down{color:var(--down)}
+  .stat dd small.flat{color:var(--muted)}
 
-  /* source banner */
-  .snap{
-    display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
-    margin:20px 0 0;padding:13px 16px;border-radius:16px;
-    background:var(--accent-soft);border:1px solid transparent;
-    font-size:12.5px;color:var(--text);
-  }
-  .snap .tag{
-    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-    background:var(--surface);color:var(--accent);border-radius:999px;padding:3px 9px;
-  }
-  .snap b{font-weight:800;letter-spacing:-.02em}
-  .snap span.mut{color:var(--muted)}
+  .stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 
-  /* controls */
-  .controls{position:sticky;top:0;z-index:10;padding:18px 0 14px;margin-top:14px;background:linear-gradient(to bottom,var(--bg) 62%,transparent)}
-  .control-inner{
-    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
-    background:var(--surface);border:1px solid var(--line);border-radius:18px;
-    padding:10px;box-shadow:var(--shadow);
+  /* summary */
+  .summary{
+    margin:20px 0 0;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);
   }
-  .search{position:relative;flex:1 1 220px;min-width:180px}
-  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
-  .search input{
-    width:100%;border:0;background:var(--surface-2);color:var(--text);
-    border-radius:12px;padding:11px 12px 11px 36px;font:inherit;font-size:14px;
-    outline:none;border:1px solid transparent;transition:border-color .18s,background .18s;
+  .summary-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+  .chip{
+    display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.04em;
+    border-radius:999px;padding:4px 10px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;
   }
-  .search input::placeholder{color:var(--muted)}
-  .search input:focus{border-color:var(--accent);background:var(--surface)}
-  .seg{display:inline-flex;background:var(--surface-2);border-radius:12px;padding:3px;gap:2px}
-  .seg button{
-    border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;
-    padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:background .16s,color .16s,box-shadow .16s;
-  }
-  .seg button:hover{color:var(--text)}
-  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(27,26,23,.10)}
-  .result-count{font-size:12.5px;color:var(--muted);margin-left:auto;padding-right:6px;white-space:nowrap}
-  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .chip.up{background:var(--up-bg);color:var(--up)}
+  .chip.down{background:var(--down-bg);color:var(--down)}
+  .summary-head b{font-size:16px;font-weight:800;letter-spacing:-.03em;word-break:keep-all}
+  .summary ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+  .summary li{position:relative;padding-left:15px;font-size:13px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .summary li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--line-strong)}
+  .summary li b{color:var(--text);font-weight:700}
+  .summary-foot{margin:12px 0 0;font-size:11.5px;color:var(--muted)}
 
   /* sections */
   main{padding-bottom:10px}
-  .section{padding-top:28px}
+  .section{padding-top:30px}
   .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
   .section-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
-  .section-head h2 .mark{width:8px;height:8px;border-radius:3px;background:var(--accent)}
-  .section-head p{margin:0;font-size:12.5px;color:var(--muted);text-align:right}
+  .section-head h2 .mark{width:8px;height:8px;border-radius:3px;background:var(--accent);flex:0 0 auto}
+  .section-head p{margin:0;font-size:12.5px;color:var(--muted);text-align:right;word-break:keep-all}
 
-  /* table */
-  .table-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .table-wrap{overflow:hidden}
-  table.market-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
-  .market-table col.c-rank{width:62px}
-  .market-table col.c-rate{width:112px}
-  .market-table col.c-amt{width:150px}
-  .market-table th .th-unit{font-weight:600;color:var(--muted);font-size:10.5px;letter-spacing:0}
-  .market-table thead th{
-    text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;
-    padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap;
+  /* quote cards */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .quote{
+    display:flex;flex-direction:column;gap:9px;min-width:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:15px 16px 12px;box-shadow:var(--shadow);
+    transition:box-shadow .18s,transform .18s,border-color .18s;
   }
-  .market-table th.num,.market-table td.num{text-align:right}
-  .market-table tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
-  .market-table tbody tr:last-child td{border-bottom:0}
-  .market-table tbody tr{transition:background .15s}
-  .market-table tbody tr:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
-  .rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:8px;background:var(--surface-2);color:var(--muted);font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
-  tr.top3 .rank{background:var(--accent-soft);color:var(--accent)}
-  .stock{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.35}
-  .stock .sname{font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stock .smeta{display:flex;align-items:baseline;min-width:0;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden}
-  .stock .smeta code{font-family:inherit;font-variant-numeric:tabular-nums;letter-spacing:.01em}
-  .stock .smeta .px{font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
-  .stock .smeta .px::before{content:"·";margin:0 5px;opacity:.75}
-  .num.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .rate{font-weight:800}
-  .rate .arr{font-size:10px;margin-right:1px}
+  .quote:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px);border-color:var(--line-strong)}
+  .q-top{display:flex;align-items:center;gap:7px;min-width:0}
+  .q-name{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .q-mkt{
+    margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--muted);
+    background:var(--surface-2);border-radius:999px;padding:2px 7px;flex:0 0 auto;
+  }
+  .q-val{display:block}
+  .q-val b{font-size:26px;font-weight:800;letter-spacing:-.045em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .q-val span{display:block;margin-top:3px;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
   .up{color:var(--up)}
   .down{color:var(--down)}
   .flat{color:var(--muted)}
-  .amtcell{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-  .amtcell b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .amtbar{display:block;width:100%;max-width:86px;height:4px;border-radius:99px;background:var(--surface-2);overflow:hidden}
-  .amtbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#6fe0bb)}
-  .table-foot{
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;
-    padding:11px 14px;border-top:1px solid var(--line);background:var(--surface-2);
-    font-size:11.5px;color:var(--muted);
-  }
-  .table-foot b{color:var(--text);font-weight:700}
+  .spark{display:block;width:100%;height:42px;margin:2px 0 0}
+  .q-foot{margin:auto 0 0;padding-top:4px;font-size:10.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .q-foot b{color:var(--text);font-weight:700}
 
-  .empty{
-    display:none;text-align:center;padding:54px 20px;border:1px dashed var(--line-strong);border-radius:var(--radius);
-    color:var(--muted);font-size:14px;background:var(--surface);
+  /* tables */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 16px 14px}
+  .panel + .panel{margin-top:12px}
+  .panel h3{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .panel h3 .hint{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  table.tbl caption{caption-side:top;text-align:left;font-size:11.5px;color:var(--muted);padding-bottom:6px}
+  table.tbl th{
+    text-align:right;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.01em;
+    padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap;
   }
-  .empty.show{display:block}
-  .empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:6px;letter-spacing:-.02em}
+  table.tbl th:first-child,table.tbl td:first-child{text-align:left;padding-left:2px}
+  table.tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  table.tbl td.k{font-weight:700}
+  table.tbl tr.now td{background:var(--accent-soft)}
+  table.tbl tr.now td:first-child{border-radius:8px 0 0 8px}
+  table.tbl tr.now td:last-child{border-radius:0 8px 8px 0}
+  table.tbl .neg{color:var(--down)}
+  table.tbl .pos{color:var(--up)}
+  table.tbl .mut{color:var(--muted)}
+  .tbl-note{margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .two .panel{margin-top:0}
 
-  /* trader trend (거래원 동향) */
-  .snap-jump{
-    margin-left:auto;display:inline-flex;align-items:center;gap:5px;
-    font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--accent);
-    background:var(--surface);border:1px solid transparent;border-radius:999px;padding:5px 11px;
-    text-decoration:none;white-space:nowrap;transition:border-color .16s;
-  }
-  .snap-jump:hover{border-color:var(--accent)}
-  #traderSection{scroll-margin-top:100px}
-  .h2-sub{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:0}
-  .trader-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-  .trader-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;
-  }
-  .tc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
-  .tc-id{display:flex;align-items:baseline;gap:7px;min-width:0;flex-wrap:wrap}
-  .tc-name{font-size:17px;font-weight:800;letter-spacing:-.03em}
-  .tc-code{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-  .tc-px{font-size:13px;font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .tc-px .ch{display:block;font-size:11px;font-weight:700;margin-top:1px}
-  .tc-badge{align-self:flex-start;font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
-  .fx-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
-  .fx-sum > div{background:var(--surface-2);padding:8px 10px;min-width:0}
-  .fx-sum dt{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .fx-sum dd{margin:2px 0 0;font-size:13px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .broker-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-  .broker-side{min-width:0}
-  .broker-side h4{margin:0 0 6px;font-size:11.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:6px}
-  .broker-side h4::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--line-strong)}
-  .broker-side.sell h4::before{background:var(--down)}
-  .broker-side.buy h4::before{background:var(--up)}
-  .broker-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
-  .broker-list li{position:relative;display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;border-radius:8px;overflow:hidden;background:var(--surface-2)}
-  .broker-list li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:var(--accent);opacity:.10;pointer-events:none}
-  .broker-list.sell li::before{background:var(--down)}
-  .broker-list.buy li::before{background:var(--up)}
-  .broker-list .r{flex:0 0 12px;font-size:10px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;position:relative}
-  .broker-list .nm{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
-  .broker-list .v{flex:0 0 auto;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;position:relative}
-  .fx-tag{flex:0 0 auto;font-size:8.5px;font-weight:800;letter-spacing:.01em;color:#fff;background:var(--accent);border-radius:4px;padding:1.5px 4px;line-height:1.35;position:relative}
-  html[data-theme="dark"] .fx-tag{color:#191722}
-  .broker-list li.is-fx{outline:1px solid color-mix(in srgb,var(--accent) 38%,transparent);outline-offset:-1px}
-  .fx-list{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-  .fx-list .lbl{font-size:10.5px;font-weight:800;color:var(--muted)}
-  .fx-chip{display:inline-flex;align-items:baseline;gap:5px;font-size:11px;font-weight:700;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .fx-chip b{font-weight:800}
-  .tc-note{margin:0;font-size:10.5px;color:var(--muted);line-height:1.55}
+  /* unavailable */
+  .na{background:var(--warn-bg);border:1px solid transparent;border-radius:14px;padding:14px 15px}
+  .na h4{margin:0 0 6px;font-size:13.5px;font-weight:800;color:var(--warn)}
+  .na p{margin:0;font-size:12px;color:var(--text);line-height:1.65;word-break:keep-all}
+  .na a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
-  /* tips */
-  .tips{margin-top:40px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-  .tips h2{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.03em}
-  .tips p.sub{margin:0 0 16px;font-size:12.5px;color:var(--muted)}
-  .tips ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-  .tips li{background:var(--surface-2);border-radius:14px;padding:14px 15px}
-  .tips li > b{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:-.01em;margin-bottom:4px}
-  .tips li > b span{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:10.5px;font-weight:800}
-  .tips li p{margin:0;font-size:12.5px;color:var(--muted)}
-  .tips li p b{color:var(--text);font-weight:700}
-  .tips a{color:var(--text);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line-strong)}
-  .tips a:hover{border-color:var(--text)}
+  /* sources */
+  .sources{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+  .sources table.tbl td, .sources table.tbl th{font-size:11.5px;white-space:normal}
+  .sources table.tbl td:first-child{font-weight:700;white-space:nowrap}
 
   /* footer */
   .site-footer{margin-top:40px;padding:26px 0 44px;border-top:1px solid var(--line)}
   .site-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
   .foot-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.03em}
   .foot-brand svg{width:22px;height:22px}
-  .foot-note{max-width:620px;font-size:11.5px;color:var(--muted);line-height:1.7}
+  .foot-note{max-width:640px;font-size:11.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
   .foot-note strong{color:var(--text);font-weight:700}
   .updated{font-size:11.5px;color:var(--muted);white-space:nowrap}
 
+  @media (min-width:901px){
+    #quotesA{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #quotesB{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (max-width:860px){
+    .two{grid-template-columns:1fr}
+  }
   @media (max-width:720px){
     .wrap{padding:0 16px}
     .topnav{gap:4px}
     .topnav a{padding:6px 9px;font-size:11.5px;gap:5px}
     .hero{padding-top:34px}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .control-inner{padding:9px;gap:8px}
-    .search{flex-basis:100%}
-    .result-count{margin-left:0;padding:2px 4px}
-    .seg{flex:1 1 auto;justify-content:space-between}
-    .seg button{padding:8px 10px;font-size:12.5px}
     .section-head{align-items:flex-start;flex-direction:column;gap:2px}
     .section-head p{text-align:left}
-    .market-table{font-size:13px}
-    .market-table col.c-rank{width:42px}
-    .market-table col.c-rate{width:74px}
-    .market-table col.c-amt{width:94px}
-    .market-table thead th{padding:9px 6px;font-size:11px}
-    .market-table thead th:first-child{padding-left:12px}
-    .market-table thead th:last-child{padding-right:12px}
-    .market-table tbody td{padding:10px 6px}
-    .market-table tbody td:first-child{padding-left:12px}
-    .market-table tbody td:last-child{padding-right:12px}
-    .market-table th .th-unit{font-size:9.5px;margin-left:2px}
-    .rank{min-width:22px;height:22px;font-size:11px;border-radius:7px}
-    .stock .sname{font-size:13px}
-    .stock .smeta{font-size:10.5px}
-    .amtcell{gap:3px}
-    .amtbar{height:3px}
-    .table-foot{font-size:11px}
-    .snap-jump{margin-left:0}
-    #traderSection{scroll-margin-top:184px}
-    .trader-card{padding:14px;gap:11px}
-    .tc-name{font-size:16px}
-    .h2-sub{font-size:11.5px;display:block;margin-top:2px}
-    .fx-sum dd{font-size:12.5px}
-    .fx-sum > div{padding:7px 8px}
+    .quotes{grid-template-columns:1fr 1fr;gap:10px}
+    .quote{padding:13px 13px 11px;border-radius:16px}
+    .q-val b{font-size:21px}
+    .spark{height:36px}
+    .panel{padding:14px 12px 12px;border-radius:16px}
+    table.tbl{font-size:11.5px}
+    table.tbl th{padding:5px 4px;font-size:10.5px}
+    table.tbl td{padding:6px 4px}
+    .summary{padding:16px 15px}
   }
-  @media (min-width:640px){
-    .broker-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:560px){
+    .stats.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats.three .stat:last-child{grid-column:1 / -1}
+    table.tbl{font-size:11px}
+    table.tbl th{padding:5px 3px;font-size:10px}
+    table.tbl td{padding:6px 3px}
+    table.tbl .hide-sm{display:none}
+    .sources table.tbl td, .sources table.tbl th{padding:5px 3px;font-size:10.5px}
   }
-  @media (min-width:1000px){
-    .trader-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
-  @media (max-width:365px){
-    .stock .smeta code{display:none}
-    .stock .smeta .px::before{content:none}
-  }
-  @media (max-width:340px){
-    .market-table col.c-rank{width:36px}
-    .market-table col.c-rate{width:64px}
-    .market-table col.c-amt{width:84px}
-    .stock .sname{font-size:12.5px}
+  @media (max-width:420px){
+    .quotes{grid-template-columns:1fr}
+    .q-val b{font-size:23px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
+
+  /* ── live status ───────────────────────────────────────────── */
+  .live-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .live-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11.5px;font-weight:600;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;box-shadow:var(--shadow);white-space:nowrap;
+  }
+  .live-chip i{display:block;width:7px;height:7px;border-radius:50%;background:var(--line-strong);flex:0 0 auto}
+  .live-chip b{color:var(--text);font-weight:800}
+  .live-chip.ok i{background:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+  .live-chip.err i{background:var(--up);box-shadow:0 0 0 3px var(--up-bg)}
+  .live-chip.wait i{background:var(--warn);box-shadow:0 0 0 3px var(--warn-bg);animation:livePulse 1.3s ease-in-out infinite}
+  @keyframes livePulse{50%{opacity:.3}}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10px;font-weight:800;letter-spacing:.02em;
+    border-radius:999px;padding:3px 9px;white-space:nowrap;
+  }
+  .badge.live{background:var(--ok-bg);color:var(--ok)}
+  .badge.daily{background:var(--accent-soft);color:var(--accent)}
+  .badge.off{background:var(--warn-bg);color:var(--warn)}
+
+  /* ── tradingview frames ────────────────────────────────────── */
+  .tv-frame{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:8px;overflow:hidden;
+  }
+  .tv-host{width:100%;overflow:hidden;min-height:40px}
+  .tv-host iframe{max-width:100%!important}
+  .tv-loading{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:inherit;padding:26px 0;color:var(--muted);
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+  }
+  .tv-loading::before{
+    content:"";width:13px;height:13px;border-radius:50%;
+    border:2px solid var(--line-strong);border-top-color:var(--accent);
+    animation:tvSpin .9s linear infinite;
+  }
+  @keyframes tvSpin{to{transform:rotate(360deg)}}
+  #tvTape{min-height:64px}
+  #tvOverview{min-height:430px}
+  .tv-state{
+    margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;word-break:keep-all;
+  }
+  .tv-state b{color:var(--text);font-weight:700}
+
+  /* ── direct-fetch live cards ───────────────────────────────── */
+  .live-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .live-card{padding:18px 18px 16px}
+  .live-card h3{margin:0 0 12px}
+  .big{
+    display:block;font-size:34px;font-weight:800;letter-spacing:-.045em;
+    line-height:1.1;font-variant-numeric:tabular-nums;
+  }
+  .big .unit{font-size:14px;font-weight:700;color:var(--muted);margin-left:3px;letter-spacing:0}
+  .big.loading{color:var(--line-strong)}
+  .sub{margin-top:7px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  .sub.wait{color:var(--muted);font-weight:600}
+  .kv{display:grid;gap:7px;margin:14px 0 0;padding:13px 0 0;border-top:1px solid var(--line);font-size:12px}
+  .kv>div{display:flex;justify-content:space-between;gap:14px;min-width:0}
+  .kv dt{color:var(--muted);font-weight:600;flex:0 0 auto}
+  .kv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
+  .kv dd a{text-decoration:underline;text-underline-offset:2px}
+  .card-note{margin:12px 0 0;font-size:11px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  .card-note b{color:var(--text);font-weight:700}
+  .card-note a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .mini-tbl{margin-top:13px}
+  .card-actions{display:flex;gap:8px;margin-top:14px}
+  .mini-btn{
+    font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;cursor:pointer;transition:color .16s,border-color .16s;
+  }
+  .mini-btn:hover{color:var(--text);border-color:var(--line-strong)}
+
+  tr.dim td{color:var(--muted)}
+  tr.dim td:first-child{font-weight:600}
+  .sources table.tbl td .badge{font-size:9.5px;padding:2px 7px}
+  .sources table.tbl th:last-child,.sources table.tbl td:last-child{text-align:right}
+
+  /* ── disabled items ────────────────────────────────────────── */
+  .off-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .off-card{
+    background:var(--surface-2);border:1px dashed var(--line-strong);
+    border-radius:18px;padding:16px 16px 14px;color:var(--muted);
+  }
+  .off-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .off-head h3{margin:0;font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.025em;word-break:keep-all}
+  .off-reason{margin:9px 0 0;font-size:12px;line-height:1.68;word-break:keep-all}
+  .off-reason b{color:var(--text);font-weight:700}
+  .off-rows{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+    background:var(--line);border-radius:10px;overflow:hidden;margin:13px 0 0;
+  }
+  .off-rows span{
+    background:var(--surface);padding:9px 8px;text-align:center;
+    font-size:12px;font-variant-numeric:tabular-nums;color:var(--line-strong);
+  }
+  .off-rows span b{
+    display:block;font-size:10px;font-weight:700;letter-spacing:.01em;
+    color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .off-foot{margin:13px 0 0;font-size:11px;line-height:1.7;word-break:keep-all}
+  .off-foot a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .off-single{grid-template-columns:1fr}
+
+  /* ── full-page notice ─────────────────────────────────────── */
+  .notice{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:28px 26px 24px;box-shadow:var(--shadow);
+  }
+  .notice-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .notice-top h2{margin:0;font-size:clamp(20px,3.4vw,26px);font-weight:800;letter-spacing:-.035em}
+  .notice-lead{margin:12px 0 0;font-size:13.5px;color:var(--muted);line-height:1.75;word-break:keep-all}
+  .notice-lead b{color:var(--text);font-weight:700}
+  .reason-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:2px;border-top:1px solid var(--line)}
+  .reason-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .reason-list .rk{
+    flex:0 0 auto;min-width:26px;height:26px;border-radius:9px;background:var(--surface-2);
+    color:var(--muted);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .reason-list .rt{min-width:0}
+  .reason-list .rt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+  .reason-list .rt p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .notice-links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .link-btn{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    font-size:12px;font-weight:700;color:var(--text);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;transition:border-color .16s,transform .16s;
+  }
+  .link-btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .notice-foot{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .notice-foot b{color:var(--text);font-weight:700}
+
+  .aside-note{
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--accent-soft);border-radius:14px;padding:13px 15px;margin-top:14px;
+    font-size:12px;color:var(--text);line-height:1.7;word-break:keep-all;
+  }
+  .aside-note .ico{flex:0 0 auto;font-size:14px;line-height:1.4}
+  .aside-note a{color:var(--text);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+  @media (min-width:861px){
+    .off-grid > .off-card:last-child:nth-child(odd){grid-column:1 / -1}
+  }
+  @media (max-width:860px){
+    .live-grid{grid-template-columns:1fr}
+    .off-grid{grid-template-columns:1fr}
+    #tvOverview{min-height:470px}
+  }
+  @media (max-width:560px){
+    .big{font-size:29px}
+    .off-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .off-rows span:nth-child(3){grid-column:1 / -1}
+    .notice{padding:22px 17px 20px;border-radius:20px}
+    .live-card{padding:16px 15px 14px}
+    .tv-frame{padding:6px;border-radius:16px}
+    .live-chip{font-size:11px;padding:5px 10px}
+  }
 </style>
 </head>
 <body>
-<a class="skip" href="#list">순위 표로 건너뛰기</a>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -406,7 +500,7 @@
       </svg>
       <span>
         <span class="brand-name">Puffio</span>
-        <span class="brand-sub">Market Snapshot</span>
+        <span class="brand-sub">Supply & Demand</span>
       </span>
     </a>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">
@@ -434,240 +528,70 @@
 
 <div class="wrap">
   <section class="hero">
-    <span class="eyebrow">FOREIGN NET BUYING</span>
-    <h1>외국인이 오늘 담은 종목,<br><span class="soft">코스피·코스닥 순위로.</span></h1>
-    <p class="lead">2026년 12월 11일 정규장 마감(오후 3시 30분) 기준, 외국인이 가장 많이 순매수한 <strong>코스피·코스닥 종목 각 20개</strong>를 모았어요. 종목명 아래 종가와 등락률, 순매수 금액을 같은 표에서 볼 수 있습니다.</p>
+    <span class="eyebrow">PAUSED · NO FREE API</span>
+    <h1>수급 표는<br><span class="soft">잠시 내려 뒀어요.</span></h1>
+    <p class="lead">
+      코스피·코스닥 외국인 순매수 순위와 삼성전자·SK하이닉스 거래원 동향은
+      <strong>무료로 브라우저에서 바로 받을 수 있는 경로가 없어서</strong> 표를 비웠습니다.
+      빈 숫자나 지난 값을 최신인 척 두는 대신, 사유와 공식 링크만 남겼어요.
+    </p>
     <div class="hero-meta">
-      <span>데이터 기준 <strong>2026.12.11 (금) 15:30 정규장 마감</strong></span>
+      <span>화면 상태 <strong>비활성화</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>순매수 집계 <strong>마감 확정 15:30</strong> · 가격 <strong>정규장 종가</strong></span>
+      <span>무료 실시간 API <strong>없음</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>총 <strong id="totalCount">0</strong>종목</span>
-    </div>
-
-    <dl class="stats" aria-label="2026-12-11 마감 시장 요약">
-      <div class="stat"><dt>코스피 (마감)</dt><dd>5,064.32 <small class="down">-286.77 (-5.36%)</small></dd></div>
-      <div class="stat"><dt>코스닥 (마감)</dt><dd>707.88 <small class="down">-25.90 (-3.53%)</small></dd></div>
-      <div class="stat"><dt>코스피 외국인 순매수</dt><dd class="down">-26,910<span class="unit">억원</span></dd></div>
-      <div class="stat"><dt>코스닥 외국인 순매수</dt><dd class="down">-2,442<span class="unit">억원</span></dd></div>
-    </dl>
-    <p class="stat-note">지수는 네이버 증권 정규장 종가, 시장 전체 투자자별 수급은 연합뉴스 [표] 투자자별 매매동향(자료=KRX·연합인포맥스, 오후 3시 35분 기준)의 외국인 순매수입니다. 코스피는 5,139.76(-3.95%)로 하락 출발해 장중 5,192.66까지 반등했지만 오후 들어 다시 밀려 장중 저가(5,064.08)에서 5,064.32(-5.36%)로 마감했고, 코스닥도 721.08까지 올랐다가 707.88(-3.53%)로 저가(702.59) 부근에서 끝났습니다. 외국인은 코스피 -2조 6,910억으로 14:30(-2조 3,154억)보다 순매도를 3,755억 늘렸고, 코스닥은 -2,442억으로 129억 줄였습니다(14:30 -2,570억). 코스피는 개인 +2조 3,549억·기타법인 +8,761억이 받치고 기관 -5,392억이 함께 팔았으며, 코스닥은 개인 +3,897억 대 기관 -1,304억·외국인 -2,442억 구도입니다. 순매수 상위는 코스피에서 한화에어로스페이스(297.7억)·효성중공업(267.8억)·삼성화재(232.8억)·현대글로비스(213.7억)·LS(205.3억)로 방산·전력기기·보험·물류·지주에, 코스닥은 하나마이크론(244.3억)·유진테크(207.4억)·이오테크닉스(173.0억)·솔브레인(166.6억)·테크윙(156.9억)으로 반도체 장비·소재에 몰렸습니다. 반면 삼성전자 -9,261.5억(522.8만주)·SK하이닉스 -9,371.1억(79.5만주)로 이 두 종목에서만 1조 8,600억 넘게 빠져나가, 상위 20종목 순매수 합계(코스피 2,856.0억·코스닥 1,598.1억)와 시장 전체 수급의 부호가 갈렸습니다. 삼성전자는 175,900원(-5.89%), SK하이닉스는 1,165,000원(-8.12%)으로 마감했고, 외국계 창구는 삼성전자 -497.7만주·SK하이닉스 -65.4만주 순매도입니다. 오늘 코스피는 간밤 미국 AI 데이터센터 자금조달 우려와 연준 추가 긴축 경계로 하락 출발해 개장 7분 뒤인 09:07 매도 사이드카가 발동(09:12 해제)됐고, 이후에도 반등하지 못한 채 5,060선에서 마감했습니다. 장중 캡처(firader)와 마감 확정(KRX)은 집계 방식이 달라 종목별 금액 차이가 날 수 있고, 시장 전체 순매수는 매도 우위 종목까지 합친 값이라 아래 종목별 매수 상위 합계와는 다릅니다.</p>
-
-    <div class="snap">
-      <span class="tag">정적 스냅샷</span>
-      <b>2026.12.11 15:30 정규장 마감 기준으로 고정된 페이지예요.</b>
-      <span class="mut">이후 시세·수급은 페이지 하단 출처에서 확인하세요.</span>
-      <a class="snap-jump" href="#traderSection">🏦 삼성·하이닉스 거래원 동향 ↓</a>
+      <span>대신 볼 곳 <strong>매크로 대시보드</strong></span>
     </div>
   </section>
-
-  <div class="controls">
-    <div class="control-inner">
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <label class="visually-hidden" for="q">종목명 또는 종목코드 검색</label>
-        <input id="q" type="search" placeholder="종목명·종목코드로 찾기 (예: SK하이닉스, 000660)" autocomplete="off">
-      </div>
-      <div class="seg" role="group" aria-label="시장 필터" id="mktFilter">
-        <button type="button" data-value="all" aria-pressed="true">전체</button>
-        <button type="button" data-value="KOSPI" aria-pressed="false">코스피</button>
-        <button type="button" data-value="KOSDAQ" aria-pressed="false">코스닥</button>
-      </div>
-      <span class="result-count" id="resultCount" aria-live="polite"></span>
-    </div>
-  </div>
-
-  <main id="list">
-    <section class="section" id="kospiSection">
-      <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>코스피 · 외국인 순매수 상위 20</h2>
-        <p>순매수 대금 큰 순 · 단위 억원(원표 코스피 억원·만주 / 코스닥 만원·주)</p>
-      </div>
-      <div class="table-card">
-        <div class="table-wrap">
-          <table class="market-table" id="kospiTable">
-            <caption class="visually-hidden">2026년 12월 11일 정규장 마감(15:30) 기준 코스피 외국인 순매수 상위 20종목</caption>
-            <colgroup><col class="c-rank"><col class="c-stock"><col class="c-rate"><col class="c-amt"></colgroup>
-            <thead>
-              <tr>
-                <th scope="col">순위</th>
-                <th scope="col">종목</th>
-                <th scope="col" class="num">등락률</th>
-                <th scope="col" class="num">순매수 <span class="th-unit">(억원)</span></th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+  <main id="main">
+    <section class="section">
+      <div class="notice">
+        <div class="notice-top">
+          <h2>비활성화됨 · 무료 실시간 API 미지원</h2>
+          <span class="badge off">무료 실시간 API 미지원</span>
         </div>
-        <div class="table-foot">
-          <span>출처 <b>연합뉴스 [표] · 한국거래소(KRX)</b> · 외국인 순매수 · 2026.12.11 15:30 기준</span>
-          <span id="kospiSum"></span>
+        <p class="notice-lead">
+          장중 외국인 수급과 거래원 동향은 <b>공개 화면에만</b> 있고, 그 화면은 다른 사이트가 불러 갈 수 있게 열려 있지 않아요.
+          서버를 두거나 유료 계정을 붙이지 않는 한 브라우저만으로는 실시간 값을 채울 수 없습니다.
+        </p>
+        <ul class="reason-list">
+          <li>
+            <span class="rk" aria-hidden="true">1</span>
+            <div class="rt">
+              <b>코스피·코스닥 외국인 순매수 Top 20</b>
+              <p>KRX는 장중 종목별 순매수 순위를 공개하지 않아요. 증권사 Open API는 계좌·API 키가 필요한 계약 경로이고, 공개 웹 표는 화면 조회만 됩니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rk" aria-hidden="true">2</span>
+            <div class="rt">
+              <b>삼성전자·SK하이닉스 거래원 동향</b>
+              <p>네이버 증권 거래원 화면은 CORS를 열어 주지 않아 브라우저 fetch가 차단돼요. 프록시 서버 없이는 가져올 수 없습니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rk" aria-hidden="true">3</span>
+            <div class="rt">
+              <b>마감 확정치(15:47경 공표)</b>
+              <p>연합뉴스·KRX 표로만 나오고 공개 API가 없어요. 장 마감 뒤 사람이 옮겨 적던 값이라 자동화 대상에서 뺐습니다.</p>
+            </div>
+          </li>
+        </ul>
+        <div class="notice-links">
+          <a class="link-btn" href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener noreferrer">네이버 증권 지수 ↗</a>
+          <a class="link-btn" href="https://stock.naver.com/domestic/stock/005930/tradingTrend" target="_blank" rel="noopener noreferrer">삼성전자 거래원 ↗</a>
+          <a class="link-btn" href="https://stock.naver.com/domestic/stock/000660/tradingTrend" target="_blank" rel="noopener noreferrer">SK하이닉스 거래원 ↗</a>
+          <a class="link-btn" href="https://data.krx.co.kr/" target="_blank" rel="noopener noreferrer">KRX 정보데이터시스템 ↗</a>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="kosdaqSection">
-      <div class="section-head">
-        <h2><span class="mark" aria-hidden="true" style="background:#3bb59a"></span>코스닥 · 외국인 순매수 상위 20</h2>
-        <p>순매수 대금 큰 순 · 단위 억원(원표 코스피 억원·만주 / 코스닥 만원·주)</p>
-      </div>
-      <div class="table-card">
-        <div class="table-wrap">
-          <table class="market-table" id="kosdaqTable">
-            <caption class="visually-hidden">2026년 12월 11일 정규장 마감(15:30) 기준 코스닥 외국인 순매수 상위 20종목</caption>
-            <colgroup><col class="c-rank"><col class="c-stock"><col class="c-rate"><col class="c-amt"></colgroup>
-            <thead>
-              <tr>
-                <th scope="col">순위</th>
-                <th scope="col">종목</th>
-                <th scope="col" class="num">등락률</th>
-                <th scope="col" class="num">순매수 <span class="th-unit">(억원)</span></th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+        <div class="aside-note">
+          <span class="ico" aria-hidden="true">📈</span>
+          <div>장중 분위기는 <a href="/">매크로 대시보드</a>의 코스피·코스닥·원/달러·VIX 위젯으로 계속 볼 수 있어요. 그쪽은 무료 실시간으로 돌아갑니다.</div>
         </div>
-        <div class="table-foot">
-          <span>출처 <b>연합뉴스 [표] · 한국거래소(KRX)</b> · 외국인 순매수 · 2026.12.11 15:30 기준</span>
-          <span id="kosdaqSum"></span>
-        </div>
+        <p class="notice-foot">
+          <b>다시 살리는 조건</b> — KRX 공개 API 승인, 증권사 Open API 키 발급, 또는 CORS를 허용한 공개 엔드포인트가 생기면 그때 표를 되살릴 수 있어요.
+          그전까지는 지난 값을 최신처럼 보여 주지 않는 쪽을 택했습니다.
+        </p>
       </div>
-    </section>
-
-    <div class="empty" id="empty">
-      <strong>조건에 맞는 종목이 없어요</strong>
-      종목명이나 종목코드를 다시 확인해 보세요.
-    </div>
-
-    <section class="section" id="traderSection">
-      <div class="section-head">
-        <h2>🏦 주요 종목 거래원 동향 <span class="h2-sub">삼성전자 · SK하이닉스</span></h2>
-        <p>2026.12.11 정규장 마감 기준 · 네이버 증권 거래원 · 단위 주</p>
-      </div>
-      <div class="trader-grid">
-
-        <article class="trader-card" aria-labelledby="tctcSam">
-          <div class="tc-head">
-            <div class="tc-id">
-              <span class="tc-name" id="tctcSam">삼성전자</span>
-              <code class="tc-code">005930</code>
-            </div>
-            <div class="tc-px">175,900원<span class="ch down">▼ -5.89%</span></div>
-          </div>
-          <span class="tc-badge">2026.12.11 정규장 마감 기준</span>
-          <dl class="fx-sum" aria-label="삼성전자 외국계 거래원 추정합">
-            <div><dt>외국계 매수</dt><dd>101,459</dd></div>
-            <div><dt>외국계 매도</dt><dd>5,078,281</dd></div>
-            <div><dt>외국계 순매수</dt><dd class="down">-4,976,822</dd></div>
-          </dl>
-          <div class="broker-cols">
-            <div class="broker-side sell">
-              <h4>매도 상위 5</h4>
-              <ol class="broker-list sell">
-                <li class="is-fx" style="--w:100.0"><span class="r">1</span><span class="nm">HSBC증권</span><span class="fx-tag">외국계</span><span class="v">1,463,955</span></li>
-                <li class="is-fx" style="--w:93.0"><span class="r">2</span><span class="nm">씨엘</span><span class="fx-tag">외국계</span><span class="v">1,360,850</span></li>
-                <li style="--w:84.0"><span class="r">3</span><span class="nm">한국증권</span><span class="v">1,229,979</span></li>
-                <li class="is-fx" style="--w:78.0"><span class="r">4</span><span class="nm">씨티그룹</span><span class="fx-tag">외국계</span><span class="v">1,141,876</span></li>
-                <li class="is-fx" style="--w:75.9"><span class="r">5</span><span class="nm">JP모간</span><span class="fx-tag">외국계</span><span class="v">1,111,600</span></li>
-              </ol>
-            </div>
-            <div class="broker-side buy">
-              <h4>매수 상위 5</h4>
-              <ol class="broker-list buy">
-                <li style="--w:100.0"><span class="r">1</span><span class="nm">KB증권</span><span class="v">2,002,514</span></li>
-                <li style="--w:64.9"><span class="r">2</span><span class="nm">키움증권</span><span class="v">1,298,804</span></li>
-                <li style="--w:64.6"><span class="r">3</span><span class="nm">삼성증권</span><span class="v">1,293,789</span></li>
-                <li style="--w:63.9"><span class="r">4</span><span class="nm">미래에셋증권</span><span class="v">1,280,488</span></li>
-                <li style="--w:54.2"><span class="r">5</span><span class="nm">NH투자증권</span><span class="v">1,084,583</span></li>
-              </ol>
-            </div>
-          </div>
-          <div class="fx-list">
-            <span class="lbl">외국계 창구별 순매수</span>
-            <span class="fx-chip">JP모간 <b class="down">-1,048,864</b></span>
-            <span class="fx-chip">씨티그룹 <b class="down">-1,103,153</b></span>
-            <span class="fx-chip">씨엘 <b class="down">-1,360,850</b></span>
-            <span class="fx-chip">HSBC증권 <b class="down">-1,463,955</b></span>
-          </div>
-          <p class="tc-note">외국계 창구 거래량은 국내 기관 주문이 포함될 수 있는 창구 기준 추정치입니다. (2026.12.11 정규장 마감 기준)</p>
-        </article>
-
-        <article class="trader-card" aria-labelledby="tctcSkh">
-          <div class="tc-head">
-            <div class="tc-id">
-              <span class="tc-name" id="tctcSkh">SK하이닉스</span>
-              <code class="tc-code">000660</code>
-            </div>
-            <div class="tc-px">1,165,000원<span class="ch down">▼ -8.12%</span></div>
-          </div>
-          <span class="tc-badge">2026.12.11 정규장 마감 기준</span>
-          <dl class="fx-sum" aria-label="SK하이닉스 외국계 거래원 추정합">
-            <div><dt>외국계 매수</dt><dd>18,543</dd></div>
-            <div><dt>외국계 매도</dt><dd>672,668</dd></div>
-            <div><dt>외국계 순매수</dt><dd class="down">-654,125</dd></div>
-          </dl>
-          <div class="broker-cols">
-            <div class="broker-side sell">
-              <h4>매도 상위 5</h4>
-              <ol class="broker-list sell">
-                <li style="--w:100.0"><span class="r">1</span><span class="nm">삼성증권</span><span class="v">347,542</span></li>
-                <li class="is-fx" style="--w:87.1"><span class="r">2</span><span class="nm">JP모간</span><span class="fx-tag">외국계</span><span class="v">302,675</span></li>
-                <li class="is-fx" style="--w:78.1"><span class="r">3</span><span class="nm">골드만</span><span class="fx-tag">외국계</span><span class="v">271,404</span></li>
-                <li style="--w:72.5"><span class="r">4</span><span class="nm">DB금투</span><span class="v">251,876</span></li>
-                <li style="--w:46.6"><span class="r">5</span><span class="nm">한국증권</span><span class="v">162,022</span></li>
-              </ol>
-            </div>
-            <div class="broker-side buy">
-              <h4>매수 상위 5</h4>
-              <ol class="broker-list buy">
-                <li style="--w:100.0"><span class="r">1</span><span class="nm">NH투자증권</span><span class="v">841,362</span></li>
-                <li style="--w:29.0"><span class="r">2</span><span class="nm">DB금투</span><span class="v">244,096</span></li>
-                <li style="--w:23.1"><span class="r">3</span><span class="nm">키움증권</span><span class="v">194,043</span></li>
-                <li style="--w:22.5"><span class="r">4</span><span class="nm">미래에셋증권</span><span class="v">189,409</span></li>
-                <li style="--w:18.5"><span class="r">5</span><span class="nm">삼성증권</span><span class="v">155,811</span></li>
-              </ol>
-            </div>
-          </div>
-          <div class="fx-list">
-            <span class="lbl">외국계 창구별 순매수</span>
-            <span class="fx-chip">씨티그룹 <b class="up">+12,598</b></span>
-            <span class="fx-chip">메릴린치 <b class="down">-22,300</b></span>
-            <span class="fx-chip">모간서울 <b class="down">-26,378</b></span>
-            <span class="fx-chip">HSBC증권 <b class="down">-49,911</b></span>
-            <span class="fx-chip">골드만 <b class="down">-271,404</b></span>
-            <span class="fx-chip">JP모간 <b class="down">-296,730</b></span>
-          </div>
-          <p class="tc-note">외국계 창구 거래량은 국내 기관 주문이 포함될 수 있는 창구 기준 추정치입니다. (2026.12.11 정규장 마감 기준)</p>
-        </article>
-
-      </div>
-    </section>
-
-<section class="tips">
-      <h2>표 읽는 법</h2>
-      <p class="sub">숫자가 어디서 왔는지 먼저 확인해 주세요.</p>
-      <ul>
-        <li>
-          <b><span>1</span>순매수 = 매수 − 매도</b>
-          <p>정규장이 끝난 뒤 매수에서 매도를 뺀 외국인 순매수 <b>금액</b>이에요. 한국거래소 집계(오후 3시 30분 기준)를 그대로 옮겼습니다.</p>
-        </li>
-        <li>
-          <b><span>2</span>단위를 통일했어요</b>
-          <p>원표는 코스피가 <b>억원·만주</b>, 코스닥이 <b>만원·주</b> 단위예요. 표에서는 순매수 금액을 모두 <b>억원</b>으로 맞춰 보여줍니다(코스닥은 만원 ÷10,000). 수량은 원표 그대로 보존하고, 종목명 아래 작은 숫자는 12.11 종가(원)입니다.</p>
-        </li>
-        <li>
-          <b><span>3</span>가격은 정규장 종가</b>
-          <p>종가·등락률은 12.11 정규장 마감 값이에요. 상승은 빨강, 하락은 파랑으로 표시해요.</p>
-        </li>
-        <li>
-          <b><span>4</span>이후 데이터는 직접 확인</b>
-          <p>이 페이지는 그날 하루의 스냅샷이에요. 실시간 순매수는 <a href="https://finance.naver.com/sise/sise_deal_rank.naver?sosok=0&amp;investor_gubun=9000" target="_blank" rel="noopener noreferrer">네이버 증권</a>이나 <a href="https://data.krx.co.kr/" target="_blank" rel="noopener noreferrer">KRX 정보데이터시스템</a>에서 볼 수 있어요.</p>
-        </li>
-        <li>
-          <b><span>5</span>거래원 = 주문이 들어온 창구</b>
-          <p>거래원 동향은 <b>증권사 창구별 매수·매도 체결량</b>이에요. 외국계 창구(골드만·JP모간·UBS·메릴린치·맥쿼리 등)의 합계는 국내 기관·개인 주문이 섞일 수 있는 <b>추정치</b>라서 외국인 순매수 금액과는 숫자가 달라요.</p>
-        </li>
-      </ul>
     </section>
   </main>
 
@@ -680,11 +604,9 @@
           </svg>
           Puffio
         </div>
-        <p class="foot-note">
-          순매수 순위·대금과 종가·등락률은 <strong>연합뉴스 [표] 거래소·코스닥 외국인 순매수도 상위종목(자료=KRX·연합인포맥스, 2026.12.11 오후 3시 30분 기준)</strong>을 옮겼고, 원표 단위를 억원으로 환산해 20위까지만 담았습니다. 시장 전체 외국인 순매수(코스피 -2조 6,910억·코스닥 -2,442억)는 연합뉴스 [표] 투자자별 매매동향(자료=KRX, 오후 3시 35분 기준)의 외국인 순매수 값이고, 지수는 네이버 증권 정규장 종가입니다. 거래원 동향은 <strong>네이버 증권 2026.12.11 정규장 마감 기준 창구별 체결량</strong>이며, 외국계 수치는 창구 주소지 기준 추정합입니다. <strong>투자 판단의 참고용</strong>으로만 봐 주세요. 시세는 지연·정정될 수 있습니다.
-        </p>
+        <p class="foot-note">이 화면은 <strong>무료 실시간 API가 없는 항목</strong>을 비활성화한 안내입니다. 값을 비워 두는 이유는 지난 숫자를 최신처럼 보여 주지 않기 위해서예요. 참고용 정보 정리이며 투자 판단의 책임은 이용자에게 있습니다.</p>
       </div>
-      <div class="updated">마지막 업데이트 <strong>2026-12-11</strong></div>
+      <div class="updated">마지막 새로고침 <strong id="footUpdated">-</strong></div>
     </div>
   </footer>
 </div>
@@ -692,177 +614,87 @@
 <script>
 (function () {
   "use strict";
-
-  /* 2026-12-11 15:30 정규장 마감 기준 데이터
-     - 순매수: 연합뉴스 [표] 거래소·코스닥 외국인 순매수도 상위종목 (자료=KRX, 연합인포맥스, 오후 3시 30분 기준)
-       · 원표 단위: 코스피 억원·만주 / 코스닥 만원·주 -> 억원으로 환산, rawAmt·rawQty에 원표 보존
-     - 종가·등락률: 네이버 증권 2026-12-11 정규장 종가 */
-  var DATA = [
-    {"rank": 1, "name": "한화에어로스페이스", "code": "012450", "market": "KOSPI", "price": 700000, "rate": -3.05, "amt": 297.70, "qty": 42000, "rawAmt": "297.7억원", "rawQty": "4.2만주"},
-    {"rank": 2, "name": "효성중공업", "code": "298040", "market": "KOSPI", "price": 2080000, "rate": -6.26, "amt": 267.80, "qty": 13000, "rawAmt": "267.8억원", "rawQty": "1.3만주"},
-    {"rank": 3, "name": "삼성화재", "code": "000810", "market": "KOSPI", "price": 548000, "rate": -3.52, "amt": 232.80, "qty": 42000, "rawAmt": "232.8억원", "rawQty": "4.2만주"},
-    {"rank": 4, "name": "현대글로비스", "code": "086280", "market": "KOSPI", "price": 213000, "rate": -3.62, "amt": 213.70, "qty": 99000, "rawAmt": "213.7억원", "rawQty": "9.9만주"},
-    {"rank": 5, "name": "LS", "code": "006260", "market": "KOSPI", "price": 214500, "rate": -7.14, "amt": 205.30, "qty": 95000, "rawAmt": "205.3억원", "rawQty": "9.5만주"},
-    {"rank": 6, "name": "SKC", "code": "011790", "market": "KOSPI", "price": 66800, "rate": -9.12, "amt": 153.00, "qty": 230000, "rawAmt": "153.0억원", "rawQty": "23.0만주"},
-    {"rank": 7, "name": "한국금융지주", "code": "071050", "market": "KOSPI", "price": 144400, "rate": -6.84, "amt": 152.00, "qty": 104000, "rawAmt": "152.0억원", "rawQty": "10.4만주"},
-    {"rank": 8, "name": "제일기획", "code": "030000", "market": "KOSPI", "price": 18970, "rate": -3.21, "amt": 140.20, "qty": 738000, "rawAmt": "140.2억원", "rawQty": "73.8만주"},
-    {"rank": 9, "name": "현대제철", "code": "004020", "market": "KOSPI", "price": 29450, "rate": -5.15, "amt": 128.00, "qty": 431000, "rawAmt": "128.0억원", "rawQty": "43.1만주"},
-    {"rank": 10, "name": "LG에너지솔루션", "code": "373220", "market": "KOSPI", "price": 330000, "rate": -2.94, "amt": 124.90, "qty": 38000, "rawAmt": "124.9억원", "rawQty": "3.8만주"},
-    {"rank": 11, "name": "두산", "code": "000150", "market": "KOSPI", "price": 600000, "rate": -7.55, "amt": 120.10, "qty": 20000, "rawAmt": "120.1억원", "rawQty": "2.0만주"},
-    {"rank": 12, "name": "대한전선", "code": "001440", "market": "KOSPI", "price": 20350, "rate": -4.91, "amt": 115.70, "qty": 569000, "rawAmt": "115.7억원", "rawQty": "56.9만주"},
-    {"rank": 13, "name": "LG씨엔에스", "code": "064400", "market": "KOSPI", "price": 91100, "rate": -4.51, "amt": 108.10, "qty": 118000, "rawAmt": "108.1억원", "rawQty": "11.8만주"},
-    {"rank": 14, "name": "대한항공", "code": "003490", "market": "KOSPI", "price": 31300, "rate": -1.57, "amt": 107.70, "qty": 342000, "rawAmt": "107.7억원", "rawQty": "34.2만주"},
-    {"rank": 15, "name": "셀트리온", "code": "068270", "market": "KOSPI", "price": 217500, "rate": -1.36, "amt": 95.80, "qty": 44000, "rawAmt": "95.8억원", "rawQty": "4.4만주"},
-    {"rank": 16, "name": "한전기술", "code": "052690", "market": "KOSPI", "price": 72900, "rate": -5.20, "amt": 87.00, "qty": 121000, "rawAmt": "87.0억원", "rawQty": "12.1만주"},
-    {"rank": 17, "name": "한국항공우주", "code": "047810", "market": "KOSPI", "price": 101500, "rate": -4.25, "amt": 78.50, "qty": 77000, "rawAmt": "78.5억원", "rawQty": "7.7만주"},
-    {"rank": 18, "name": "GS", "code": "078930", "market": "KOSPI", "price": 84500, "rate": -6.01, "amt": 77.40, "qty": 91000, "rawAmt": "77.4억원", "rawQty": "9.1만주"},
-    {"rank": 19, "name": "에스원", "code": "012750", "market": "KOSPI", "price": 103600, "rate": -2.72, "amt": 75.50, "qty": 73000, "rawAmt": "75.5억원", "rawQty": "7.3만주"},
-    {"rank": 20, "name": "산일전기", "code": "062040", "market": "KOSPI", "price": 129500, "rate": -6.02, "amt": 74.80, "qty": 57000, "rawAmt": "74.8억원", "rawQty": "5.7만주"},
-    {"rank": 1, "name": "하나마이크론", "code": "067310", "market": "KOSDAQ", "price": 21400, "rate": -8.74, "amt": 244.35, "qty": 1144083, "rawAmt": "2,443,496.3만원", "rawQty": "1,144,083주"},
-    {"rank": 2, "name": "유진테크", "code": "084370", "market": "KOSDAQ", "price": 72100, "rate": -6.61, "amt": 207.41, "qty": 290116, "rawAmt": "2,074,098.6만원", "rawQty": "290,116주"},
-    {"rank": 3, "name": "이오테크닉스", "code": "039030", "market": "KOSDAQ", "price": 279500, "rate": -8.51, "amt": 172.95, "qty": 61860, "rawAmt": "1,729,504.2만원", "rawQty": "61,860주"},
-    {"rank": 4, "name": "솔브레인", "code": "357780", "market": "KOSDAQ", "price": 230000, "rate": -7.07, "amt": 166.61, "qty": 73024, "rawAmt": "1,666,113.5만원", "rawQty": "73,024주"},
-    {"rank": 5, "name": "테크윙", "code": "089030", "market": "KOSDAQ", "price": 31100, "rate": -7.72, "amt": 156.89, "qty": 511577, "rawAmt": "1,568,943.3만원", "rawQty": "511,577주"},
-    {"rank": 6, "name": "브이엠", "code": "089970", "market": "KOSDAQ", "price": 33350, "rate": -6.71, "amt": 108.29, "qty": 322328, "rawAmt": "1,082,902.2만원", "rawQty": "322,328주"},
-    {"rank": 7, "name": "ISC", "code": "095340", "market": "KOSDAQ", "price": 106400, "rate": -7.24, "amt": 63.15, "qty": 60812, "rawAmt": "631,525.8만원", "rawQty": "60,812주"},
-    {"rank": 8, "name": "파두", "code": "440110", "market": "KOSDAQ", "price": 29550, "rate": -10.05, "amt": 59.41, "qty": 201526, "rawAmt": "594,078.9만원", "rawQty": "201,526주"},
-    {"rank": 9, "name": "서진시스템", "code": "178320", "market": "KOSDAQ", "price": 28800, "rate": -3.68, "amt": 52.54, "qty": 181404, "rawAmt": "525,412.5만원", "rawQty": "181,404주"},
-    {"rank": 10, "name": "대주전자재료", "code": "078600", "market": "KOSDAQ", "price": 101900, "rate": -0.49, "amt": 43.04, "qty": 42373, "rawAmt": "430,352.9만원", "rawQty": "42,373주"},
-    {"rank": 11, "name": "실리콘투", "code": "257720", "market": "KOSDAQ", "price": 28550, "rate": -1.04, "amt": 42.20, "qty": 148315, "rawAmt": "421,984.7만원", "rawQty": "148,315주"},
-    {"rank": 12, "name": "JYP Ent.", "code": "035900", "market": "KOSDAQ", "price": 46700, "rate": -1.37, "amt": 41.98, "qty": 89836, "rawAmt": "419,779.6만원", "rawQty": "89,836주"},
-    {"rank": 13, "name": "에스앤에스텍", "code": "101490", "market": "KOSDAQ", "price": 31900, "rate": -7.40, "amt": 40.76, "qty": 126745, "rawAmt": "407,554.7만원", "rawQty": "126,745주"},
-    {"rank": 14, "name": "아이씨티케이", "code": "456010", "market": "KOSDAQ", "price": 30300, "rate": -12.30, "amt": 34.53, "qty": 108948, "rawAmt": "345,253.1만원", "rawQty": "108,948주"},
-    {"rank": 15, "name": "스피어", "code": "347700", "market": "KOSDAQ", "price": 24750, "rate": 2.06, "amt": 29.63, "qty": 112903, "rawAmt": "296,315.2만원", "rawQty": "112,903주"},
-    {"rank": 16, "name": "두산테스나", "code": "131970", "market": "KOSDAQ", "price": 61600, "rate": -9.54, "amt": 28.71, "qty": 46297, "rawAmt": "287,102.2만원", "rawQty": "46,297주"},
-    {"rank": 17, "name": "티앤엘", "code": "340570", "market": "KOSDAQ", "price": 29100, "rate": -1.69, "amt": 27.42, "qty": 96263, "rawAmt": "274,215.9만원", "rawQty": "96,263주"},
-    {"rank": 18, "name": "레이크머티리얼즈", "code": "281740", "market": "KOSDAQ", "price": 12370, "rate": -4.18, "amt": 26.92, "qty": 218312, "rawAmt": "269,210.3만원", "rawQty": "218,312주"},
-    {"rank": 19, "name": "올릭스", "code": "226950", "market": "KOSDAQ", "price": 103100, "rate": -5.93, "amt": 25.65, "qty": 25172, "rawAmt": "256,465.4만원", "rawQty": "25,172주"},
-    {"rank": 20, "name": "인텍플러스", "code": "064290", "market": "KOSDAQ", "price": 38850, "rate": -12.20, "amt": 25.61, "qty": 66177, "rawAmt": "256,137.6만원", "rawQty": "66,177주"}
-  ];
-
-  var state = { q: "", market: "all" };
-
-  var nf = new Intl.NumberFormat("ko-KR");
-  function won(n) { return nf.format(n); }
-  function amtTxt(n) {
-    return n.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  }
-  function rateTxt(r) {
-    if (r === 0) return "0.00%";
-    return Math.abs(r).toFixed(2) + "%";
-  }
-  function rateClass(r) { return r > 0 ? "up" : (r < 0 ? "down" : "flat"); }
-  function arrow(r) { return r > 0 ? "▲" : (r < 0 ? "▼" : ""); }
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
-  function row(r, maxAmt) {
-    var cls = r.rank <= 3 ? "top3" : "";
-    var bar = Math.max(2, Math.round((r.amt / maxAmt) * 100));
-    return '<tr class="' + cls + '" data-market="' + r.market + '" data-key="' + esc((r.name + " " + r.code).toLowerCase()) + '">' +
-      '<td><span class="rank">' + r.rank + "</span></td>" +
-      '<td><div class="stock"><span class="sname">' + esc(r.name) + '</span>' +
-        '<span class="smeta"><code>' + esc(r.code) + '</code>' +
-          '<span class="px" title="종가 ' + won(r.price) + '원 (2026.12.11 정규장 마감)">' + won(r.price) + '<span class="u">원</span></span></span></div></td>' +
-      '<td class="num mono rate ' + rateClass(r.rate) + '"><span class="arr">' + arrow(r.rate) + "</span>" + rateTxt(r.rate) + "</td>" +
-      '<td class="num"><div class="amtcell" title="원표 표기: ' + esc(r.rawAmt) + '"><b>' + amtTxt(r.amt) + '</b><span class="amtbar"><i style="width:' + bar + '%"></i></span></div></td>' +
-      "</tr>";
-  }
-
-  function matches(r) {
-    if (state.market !== "all" && r.market !== state.market) return false;
-    if (!state.q) return true;
-    var hay = (r.name + " " + r.code).toLowerCase().replace(/\s+/g, "");
-    return hay.indexOf(state.q.replace(/\s+/g, "")) !== -1;
-  }
-
-  var kospiBody = document.querySelector("#kospiTable tbody");
-  var kosdaqBody = document.querySelector("#kosdaqTable tbody");
-  var kospiSection = document.getElementById("kospiSection");
-  var kosdaqSection = document.getElementById("kosdaqSection");
-  var emptyBox = document.getElementById("empty");
-  var resultCount = document.getElementById("resultCount");
-
-  var kospiMax = 0, kosdaqMax = 0;
-  DATA.forEach(function (r) {
-    if (r.market === "KOSPI") kospiMax = Math.max(kospiMax, r.amt);
-    else kosdaqMax = Math.max(kosdaqMax, r.amt);
-  });
-
-  function render() {
-    var kospi = DATA.filter(function (r) { return r.market === "KOSPI" && matches(r); });
-    var kosdaq = DATA.filter(function (r) { return r.market === "KOSDAQ" && matches(r); });
-
-    kospiBody.innerHTML = kospi.map(function (r) { return row(r, kospiMax); }).join("");
-    kosdaqBody.innerHTML = kosdaq.map(function (r) { return row(r, kosdaqMax); }).join("");
-
-    kospiSection.hidden = kospi.length === 0;
-    kosdaqSection.hidden = kosdaq.length === 0;
-    emptyBox.classList.toggle("show", kospi.length + kosdaq.length === 0);
-
-    var shown = kospi.length + kosdaq.length;
-    resultCount.textContent = shown === DATA.length
-      ? DATA.length + "종목 · 코스피 20 / 코스닥 20"
-      : shown + " / " + DATA.length + "종목";
-  }
-
-  function sumLine(market) {
-    var list = DATA.filter(function (r) { return r.market === market; });
-    var s = list.reduce(function (a, r) { return a + r.amt; }, 0);
-    return "20종목 단순 합계 <b>" + amtTxt(Math.round(s * 10) / 10) + "억원</b> (참고)";
-  }
-  document.getElementById("kospiSum").innerHTML = sumLine("KOSPI");
-  document.getElementById("kosdaqSum").innerHTML = sumLine("KOSDAQ");
-  document.getElementById("totalCount").textContent = DATA.length;
-
-  /* 필터 */
-  var mktFilter = document.getElementById("mktFilter");
-  mktFilter.addEventListener("click", function (ev) {
-    var btn = ev.target.closest("button[data-value]");
-    if (!btn) return;
-    state.market = btn.getAttribute("data-value");
-    Array.prototype.forEach.call(mktFilter.querySelectorAll("button"), function (b) {
-      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-    });
-    render();
-  });
-
-  document.getElementById("q").addEventListener("input", function (ev) {
-    state.q = ev.target.value.trim().toLowerCase();
-    render();
-  });
-
-  /* 테마 */
   var root = document.documentElement;
-  var themeBtn = document.getElementById("themeBtn");
-  var themeLabel = document.getElementById("themeLabel");
 
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function num(v, dec) {
+    if (v == null || isNaN(v)) return "-";
+    return Number(v).toLocaleString("ko-KR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  function sign(v, dec) {
+    if (v == null || isNaN(v)) return "-";
+    return (v > 0 ? "+" : (v < 0 ? "\u2212" : "")) + num(Math.abs(v), dec);
+  }
+  function cls(v) { return v > 0 ? "up" : (v < 0 ? "down" : "flat"); }
+  function themeNow() { return root.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
+
+  function kstStamp(iso) {
+    if (!iso) return "-";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace("T", " ");
+    var f = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(d);
+    var o = {};
+    f.forEach(function (p) { o[p.type] = p.value; });
+    return o.month + "." + o.day + " " + o.hour + ":" + o.minute;
+  }
+  function kstClock(d) {
+    var f = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).formatToParts(d || new Date());
+    var o = {};
+    f.forEach(function (p) { o[p.type] = p.value; });
+    return o.hour + ":" + o.minute + ":" + o.second;
+  }
+
+  function chip(key, state, text) {
+    var el = document.querySelector('[data-chip="' + key + '"]');
+    if (!el) return;
+    el.className = "live-chip " + (state || "");
+    var b = el.querySelector("b");
+    if (b) b.textContent = text;
+  }
+
+  window.PUFFIO = {
+    $: $, pad: pad, num: num, sign: sign, cls: cls,
+    themeNow: themeNow, kstStamp: kstStamp, kstClock: kstClock, chip: chip
+  };
+
+  /* ── theme toggle ─────────────────────────────────────────── */
+  var btn = $("themeBtn");
+  var label = $("themeLabel");
   function applyTheme(mode) {
     root.setAttribute("data-theme", mode);
-    themeLabel.textContent = mode === "dark" ? "다크" : "라이트";
-    themeBtn.setAttribute("aria-label", mode === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+    if (label) label.textContent = mode === "dark" ? "다크" : "라이트";
+    if (btn) btn.setAttribute("aria-label", mode === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", mode === "dark" ? "#131218" : "#fbfaf7");
   }
-
   var saved = null;
   try { saved = window.localStorage.getItem("puffio-theme"); } catch (e) { saved = null; }
-  if (!saved) {
-    saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
+  if (!saved) saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   applyTheme(saved);
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var next = themeNow() === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { window.localStorage.setItem("puffio-theme", next); } catch (e) {}
+      document.dispatchEvent(new CustomEvent("puffio:theme", { detail: next }));
+    });
+  }
+})();
+</script>
+<script>
 
-  themeBtn.addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { window.localStorage.setItem("puffio-theme", next); } catch (e) {}
-  });
-
-  render();
+(function () {
+  "use strict";
+  var P = window.PUFFIO;
+  function stamp() { P.$("footUpdated").textContent = P.kstClock(); }
+  stamp();
+  setInterval(stamp, 60000);
 })();
 </script>
 </body>

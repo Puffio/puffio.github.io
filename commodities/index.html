@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puffio · 현물·원자재</title>
-<meta name="description" content="DDR5·DDR4·DDR3 디램 현물가와 낸드 웨이퍼·모듈·GDDR 현물가, 구리·알루미늄·금·은·WTI·브렌트·천연가스 시세를 공개 데이터로 정리한 페이지. 표마다 기준 시각과 출처를 표기했습니다.">
+<title>Puffio · 현물·원자재 (무료 실시간 위젯)</title>
+<meta name="description" content="금·은·백금·구리·알루미늄·우라늄·WTI·브렌트·천연가스를 TradingView 무료 위젯으로 실시간 표시. 디램·낸드 현물가는 무료 실시간 API가 없어 비활성화.">
 <meta name="theme-color" content="#fbfaf7">
-<meta property="og:title" content="Puffio · 현물·원자재">
-<meta property="og:description" content="디램·낸드 현물가와 주요 원자재 시세를 한 장에. 평일 09:00·18:15 자동 갱신.">
+<meta property="og:title" content="Puffio · 현물·원자재 (무료 실시간 위젯)">
+<meta property="og:description" content="금·은·백금·구리·알루미늄·우라늄·WTI·브렌트·천연가스를 TradingView 무료 위젯으로 실시간 표시. 디램·낸드 현물가는 무료 실시간 API가 없어 비활성화.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.5 24a5.5 5.5 0 0 1-.6-10.97A7.2 7.2 0 0 1 22.4 12.4 5.8 5.8 0 0 1 22 24H9.5Z' fill='%238b7cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://s3.tradingview.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
   (function () {
@@ -24,7 +25,7 @@
   })();
 </script>
 <style>
-  :root{
+:root{
     --bg:#fbfaf7;
     --surface:#ffffff;
     --surface-2:#f4f2ec;
@@ -172,6 +173,8 @@
   .stat dd small.down{color:var(--down)}
   .stat dd small.flat{color:var(--muted)}
 
+  .stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
   /* summary */
   .summary{
     margin:20px 0 0;background:var(--surface);border:1px solid var(--line);
@@ -198,8 +201,6 @@
   .section-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
   .section-head h2 .mark{width:8px;height:8px;border-radius:3px;background:var(--accent);flex:0 0 auto}
   .section-head p{margin:0;font-size:12.5px;color:var(--muted);text-align:right;word-break:keep-all}
-  .subhead{margin:16px 0 8px;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--muted)}
-  .subhead:first-child{margin-top:0}
 
   /* quote cards */
   .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
@@ -252,21 +253,6 @@
   .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .two .panel{margin-top:0}
 
-  /* trend charts */
-  .trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-  .trend{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 13px 10px;box-shadow:var(--shadow);min-width:0}
-  .trend .t-top{display:flex;align-items:baseline;gap:6px;min-width:0}
-  .trend .t-name{font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .trend .t-last{margin-left:auto;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .trend .t-delta{font-size:11px;font-weight:700;margin-top:1px;font-variant-numeric:tabular-nums}
-  .trend svg{display:block;width:100%;height:64px;margin-top:6px}
-
-  /* reading guide */
-  .guide dl{margin:0;display:grid;gap:12px}
-  .guide dt{font-size:13px;font-weight:800;letter-spacing:-.02em;margin-bottom:3px}
-  .guide dd{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
-  .guide dd b{color:var(--text);font-weight:700}
-
   /* unavailable */
   .na{background:var(--warn-bg);border:1px solid transparent;border-radius:14px;padding:14px 15px}
   .na h4{margin:0 0 6px;font-size:13.5px;font-weight:800;color:var(--warn)}
@@ -287,9 +273,9 @@
   .foot-note strong{color:var(--text);font-weight:700}
   .updated{font-size:11.5px;color:var(--muted);white-space:nowrap}
 
-  @media (max-width:900px){
-    .trends{grid-template-columns:1fr}
-    .trend svg{height:56px}
+  @media (min-width:901px){
+    #quotesA{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #quotesB{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
   @media (max-width:860px){
     .two{grid-template-columns:1fr}
@@ -313,11 +299,12 @@
     .summary{padding:16px 15px}
   }
   @media (max-width:560px){
+    .stats.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats.three .stat:last-child{grid-column:1 / -1}
     table.tbl{font-size:11px}
     table.tbl th{padding:5px 3px;font-size:10px}
     table.tbl td{padding:6px 3px}
     table.tbl .hide-sm{display:none}
-    table.tbl th:first-child,table.tbl td:first-child{white-space:normal;word-break:break-word;min-width:88px}
     .sources table.tbl td, .sources table.tbl th{padding:5px 3px;font-size:10.5px}
   }
   @media (max-width:420px){
@@ -326,6 +313,173 @@
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
+  }
+
+  /* ── live status ───────────────────────────────────────────── */
+  .live-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .live-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11.5px;font-weight:600;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;box-shadow:var(--shadow);white-space:nowrap;
+  }
+  .live-chip i{display:block;width:7px;height:7px;border-radius:50%;background:var(--line-strong);flex:0 0 auto}
+  .live-chip b{color:var(--text);font-weight:800}
+  .live-chip.ok i{background:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+  .live-chip.err i{background:var(--up);box-shadow:0 0 0 3px var(--up-bg)}
+  .live-chip.wait i{background:var(--warn);box-shadow:0 0 0 3px var(--warn-bg);animation:livePulse 1.3s ease-in-out infinite}
+  @keyframes livePulse{50%{opacity:.3}}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10px;font-weight:800;letter-spacing:.02em;
+    border-radius:999px;padding:3px 9px;white-space:nowrap;
+  }
+  .badge.live{background:var(--ok-bg);color:var(--ok)}
+  .badge.daily{background:var(--accent-soft);color:var(--accent)}
+  .badge.off{background:var(--warn-bg);color:var(--warn)}
+
+  /* ── tradingview frames ────────────────────────────────────── */
+  .tv-frame{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:8px;overflow:hidden;
+  }
+  .tv-host{width:100%;overflow:hidden;min-height:40px}
+  .tv-host iframe{max-width:100%!important}
+  .tv-loading{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:inherit;padding:26px 0;color:var(--muted);
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+  }
+  .tv-loading::before{
+    content:"";width:13px;height:13px;border-radius:50%;
+    border:2px solid var(--line-strong);border-top-color:var(--accent);
+    animation:tvSpin .9s linear infinite;
+  }
+  @keyframes tvSpin{to{transform:rotate(360deg)}}
+  #tvTape{min-height:64px}
+  #tvOverview{min-height:430px}
+  .tv-state{
+    margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;word-break:keep-all;
+  }
+  .tv-state b{color:var(--text);font-weight:700}
+
+  /* ── direct-fetch live cards ───────────────────────────────── */
+  .live-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .live-card{padding:18px 18px 16px}
+  .live-card h3{margin:0 0 12px}
+  .big{
+    display:block;font-size:34px;font-weight:800;letter-spacing:-.045em;
+    line-height:1.1;font-variant-numeric:tabular-nums;
+  }
+  .big .unit{font-size:14px;font-weight:700;color:var(--muted);margin-left:3px;letter-spacing:0}
+  .big.loading{color:var(--line-strong)}
+  .sub{margin-top:7px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  .sub.wait{color:var(--muted);font-weight:600}
+  .kv{display:grid;gap:7px;margin:14px 0 0;padding:13px 0 0;border-top:1px solid var(--line);font-size:12px}
+  .kv>div{display:flex;justify-content:space-between;gap:14px;min-width:0}
+  .kv dt{color:var(--muted);font-weight:600;flex:0 0 auto}
+  .kv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
+  .kv dd a{text-decoration:underline;text-underline-offset:2px}
+  .card-note{margin:12px 0 0;font-size:11px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  .card-note b{color:var(--text);font-weight:700}
+  .card-note a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .mini-tbl{margin-top:13px}
+  .card-actions{display:flex;gap:8px;margin-top:14px}
+  .mini-btn{
+    font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;cursor:pointer;transition:color .16s,border-color .16s;
+  }
+  .mini-btn:hover{color:var(--text);border-color:var(--line-strong)}
+
+  tr.dim td{color:var(--muted)}
+  tr.dim td:first-child{font-weight:600}
+  .sources table.tbl td .badge{font-size:9.5px;padding:2px 7px}
+  .sources table.tbl th:last-child,.sources table.tbl td:last-child{text-align:right}
+
+  /* ── disabled items ────────────────────────────────────────── */
+  .off-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .off-card{
+    background:var(--surface-2);border:1px dashed var(--line-strong);
+    border-radius:18px;padding:16px 16px 14px;color:var(--muted);
+  }
+  .off-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .off-head h3{margin:0;font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.025em;word-break:keep-all}
+  .off-reason{margin:9px 0 0;font-size:12px;line-height:1.68;word-break:keep-all}
+  .off-reason b{color:var(--text);font-weight:700}
+  .off-rows{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+    background:var(--line);border-radius:10px;overflow:hidden;margin:13px 0 0;
+  }
+  .off-rows span{
+    background:var(--surface);padding:9px 8px;text-align:center;
+    font-size:12px;font-variant-numeric:tabular-nums;color:var(--line-strong);
+  }
+  .off-rows span b{
+    display:block;font-size:10px;font-weight:700;letter-spacing:.01em;
+    color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .off-foot{margin:13px 0 0;font-size:11px;line-height:1.7;word-break:keep-all}
+  .off-foot a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .off-single{grid-template-columns:1fr}
+
+  /* ── full-page notice ─────────────────────────────────────── */
+  .notice{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:28px 26px 24px;box-shadow:var(--shadow);
+  }
+  .notice-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .notice-top h2{margin:0;font-size:clamp(20px,3.4vw,26px);font-weight:800;letter-spacing:-.035em}
+  .notice-lead{margin:12px 0 0;font-size:13.5px;color:var(--muted);line-height:1.75;word-break:keep-all}
+  .notice-lead b{color:var(--text);font-weight:700}
+  .reason-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:2px;border-top:1px solid var(--line)}
+  .reason-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .reason-list .rk{
+    flex:0 0 auto;min-width:26px;height:26px;border-radius:9px;background:var(--surface-2);
+    color:var(--muted);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .reason-list .rt{min-width:0}
+  .reason-list .rt b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+  .reason-list .rt p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .notice-links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .link-btn{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    font-size:12px;font-weight:700;color:var(--text);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;transition:border-color .16s,transform .16s;
+  }
+  .link-btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .notice-foot{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .notice-foot b{color:var(--text);font-weight:700}
+
+  .aside-note{
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--accent-soft);border-radius:14px;padding:13px 15px;margin-top:14px;
+    font-size:12px;color:var(--text);line-height:1.7;word-break:keep-all;
+  }
+  .aside-note .ico{flex:0 0 auto;font-size:14px;line-height:1.4}
+  .aside-note a{color:var(--text);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+  @media (min-width:861px){
+    .off-grid > .off-card:last-child:nth-child(odd){grid-column:1 / -1}
+  }
+  @media (max-width:860px){
+    .live-grid{grid-template-columns:1fr}
+    .off-grid{grid-template-columns:1fr}
+    #tvOverview{min-height:470px}
+  }
+  @media (max-width:560px){
+    .big{font-size:29px}
+    .off-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .off-rows span:nth-child(3){grid-column:1 / -1}
+    .notice{padding:22px 17px 20px;border-radius:20px}
+    .live-card{padding:16px 15px 14px}
+    .tv-frame{padding:6px;border-radius:16px}
+    .live-chip{font-size:11px;padding:5px 10px}
   }
 </style>
 </head>
@@ -347,7 +501,7 @@
       </svg>
       <span>
         <span class="brand-name">Puffio</span>
-        <span class="brand-sub">Spot &amp; Materials</span>
+        <span class="brand-sub">Commodities</span>
       </span>
     </a>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">
@@ -375,257 +529,101 @@
 
 <div class="wrap">
   <section class="hero">
-    <span class="eyebrow">SPOT &amp; MATERIALS</span>
-    <h1>디램·낸드 현물가와,<br><span class="soft">주요 원자재 시세.</span></h1>
+    <span class="eyebrow">LIVE · FREE WIDGET</span>
+    <h1>원자재·금속 시세,<br><span class="soft">무료 위젯으로 실시간.</span></h1>
     <p class="lead">
-      AI 서버가 끌어올린 <strong>메모리 현물가</strong>와 구리·금·유가를 한 장에 모았어요.
-      숫자는 모두 공개 데이터의 실제 값이고, 표마다 <strong>기준 시각과 출처</strong>를 붙였습니다.
+      금·은·백금·알루미늄·구리와 우라늄 ETF, WTI·브렌트·천연가스를 <strong>TradingView 무료 위젯</strong>이
+      브라우저에서 바로 그려 줍니다. 서버도, 유료 API 키도, 손으로 옮겨 적는 표도 없어요.
+      디램·낸드 현물가는 무료 실시간 경로가 없어 <strong>비활성화</strong>로 남겨 뒀습니다.
     </p>
     <div class="hero-meta">
-      <span>데이터 기준 <strong id="metaGenerated">-</strong></span>
+      <span>자동 새로고침 <strong>위젯 자체 갱신</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>현물 세션 <strong id="metaDram">-</strong></span>
+      <span>페이지 열 때마다 <strong>즉시 로드</strong></span>
       <span class="dot" aria-hidden="true"></span>
-      <span>출처 <strong id="metaSources">-</strong></span>
+      <span>유료·로그인 필요 <strong>0개</strong></span>
     </div>
-
-    <div class="stats" id="stats"></div>
-
-    <div class="summary">
-      <div class="summary-head">
-        <span class="chip" id="sumTone">한 줄 요약</span>
-        <b id="sumHeadline">-</b>
-      </div>
-      <ul id="sumLines"></ul>
-      <p class="summary-foot" id="sumFoot"></p>
+    <div class="live-strip">
+      <span class="live-chip wait" data-chip="tv"><i></i>TradingView 위젯 <b>연결 중</b></span>
     </div>
-  </section>
-
   <main id="main">
-    <section class="section" id="dramSection">
+    <section class="section">
       <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>DRAM 현물가 &amp; 최근 추이</h2>
-        <p>DRAMeXchange 세션 평균 · 최근 11거래일 일별 흐름</p>
+        <h2><span class="mark" aria-hidden="true"></span>원자재 시세 테이프</h2>
+        <p>TradingView 공식 임베드 · 테마 연동</p>
       </div>
-
-      <div class="panel">
-        <h3>디램 현물가 <span class="hint" id="dramAsOf"></span></h3>
-        <div class="tbl-wrap">
-          <table class="tbl" id="tblDram">
-            <caption>단위: USD. Daily High/Low는 그날 거래된 폭, Session High/Low는 마지막 세션의 폭, Session Average가 세션 평균가. 좁은 화면에서는 고가·저가 열이 접힙니다</caption>
-            <thead>
-              <tr>
-                <th scope="col">품목</th>
-                <th scope="col" class="hide-sm">일일 고가</th>
-                <th scope="col" class="hide-sm">일일 저가</th>
-                <th scope="col" class="hide-sm">세션 고가</th>
-                <th scope="col" class="hide-sm">세션 저가</th>
-                <th scope="col">세션 평균</th>
-                <th scope="col">전일비</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="tbl-note" id="dramNote"></p>
+      <div class="tv-frame">
+        <div class="tv-host" id="tvTape"></div>
       </div>
-
-      <div class="panel">
-        <h3>최근 11거래일 일별 현물가 <span class="hint" id="trendAsOf"></span></h3>
-        <div class="trends" id="trendCharts"></div>
-        <div class="tbl-wrap" style="margin-top:12px">
-          <table class="tbl" id="tblTrend">
-            <caption>단위: USD. 각 시리즈는 DDRWatcher가 DRAMeXchange 현물 세션 평균으로 집계한 값</caption>
-            <thead>
-              <tr>
-                <th scope="col">날짜</th>
-                <th scope="col">DDR5</th>
-                <th scope="col">DDR4</th>
-                <th scope="col">GDDR6</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="tbl-note" id="trendNote"></p>
-      </div>
+      <p class="tv-state">심볼: 금 <b>TVC:GOLD</b> · 은 <b>TVC:SILVER</b> · 백금 <b>TVC:PLATINUM</b> · 구리 <b>CAPITALCOM:COPPER</b> ·
+        알루미늄 <b>CAPITALCOM:ALUMINUM</b> · 우라늄 ETF <b>AMEX:URA</b> · WTI <b>TVC:USOIL</b> · 브렌트 <b>TVC:UKOIL</b> · 천연가스 <b>PEPPERSTONE:NATGAS</b> —
+        이 브라우저에서 실제로 값이 뜨는 심볼만 남겼어요.</p>
     </section>
 
-    <section class="section" id="nandSection">
+    <section class="section">
       <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>NAND · 웨이퍼 · 모듈 · GDDR</h2>
-        <p>항목마다 실제 마지막 업데이트 날짜 표기</p>
+        <h2><span class="mark" aria-hidden="true"></span>금속 · 에너지</h2>
+        <p>탭을 눌러 묶음별로 · 무료 위젯</p>
       </div>
-
-      <div class="two">
-        <div class="panel">
-          <h3>낸드 웨이퍼 (TLC) <span class="hint" id="waferAsOf"></span></h3>
-          <div class="tbl-wrap">
-            <table class="tbl" id="tblWafer">
-              <caption>단위: USD. Weekly High/Low는 직전 1주 거래 폭</caption>
-              <thead><tr><th scope="col">품목</th><th scope="col" class="hide-sm">주간 고가</th><th scope="col" class="hide-sm">주간 저가</th><th scope="col">세션 평균</th><th scope="col">전일비</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>낸드 플래시 (SLC·MLC) <span class="hint" id="flashAsOf"></span></h3>
-          <div class="tbl-wrap">
-            <table class="tbl" id="tblFlash">
-              <caption>단위: USD. 개당 현물가</caption>
-              <thead><tr><th scope="col">품목</th><th scope="col" class="hide-sm">일일 고가</th><th scope="col" class="hide-sm">일일 저가</th><th scope="col">세션 평균</th><th scope="col">전일비</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
+      <div class="tv-frame">
+        <div class="tv-host" id="tvOverview"></div>
       </div>
-
-      <div class="two" style="margin-top:12px">
-        <div class="panel">
-          <h3>DDR 모듈 현물 <span class="hint" id="moduleAsOf"></span></h3>
-          <div class="tbl-wrap">
-            <table class="tbl" id="tblModule">
-              <caption>단위: USD. 모듈 1개 기준</caption>
-              <thead><tr><th scope="col">품목</th><th scope="col" class="hide-sm">세션 고가</th><th scope="col" class="hide-sm">세션 저가</th><th scope="col">세션 평균</th><th scope="col">전일비</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>GDDR 현물 <span class="hint" id="gddrAsOf"></span></h3>
-          <div class="tbl-wrap">
-            <table class="tbl" id="tblGddr">
-              <caption>단위: USD. 그래픽 메모리 8Gb 칩</caption>
-              <thead><tr><th scope="col">품목</th><th scope="col" class="hide-sm">주간 고가</th><th scope="col" class="hide-sm">주간 저가</th><th scope="col">세션 평균</th><th scope="col">전일비</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="two" style="margin-top:12px">
-        <div class="panel">
-          <h3>메모리카드 (MicroSD) <span class="hint" id="cardAsOf"></span></h3>
-          <div class="tbl-wrap">
-            <table class="tbl" id="tblCard">
-              <caption>단위: USD. 카드 1개 기준</caption>
-              <thead><tr><th scope="col">품목</th><th scope="col" class="hide-sm">일일 고가</th><th scope="col" class="hide-sm">일일 저가</th><th scope="col">세션 평균</th><th scope="col">전일비</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>특수 DRAM (월간 갱신) <span class="hint" id="specialtyAsOf"></span></h3>
-          <div class="tbl-wrap">
-            <table class="tbl" id="tblSpecialty">
-              <caption>단위: USD. 월 단위로 갱신되는 특수 DRAM 표</caption>
-              <thead><tr><th scope="col">품목</th><th scope="col" class="hide-sm">고가</th><th scope="col" class="hide-sm">저가</th><th scope="col">평균</th><th scope="col">평균 변동</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-      <p class="tbl-note" id="nandNote"></p>
-    </section>
-
-    <section class="section" id="materialsSection">
-      <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>주요 원자재 시세</h2>
-        <p>Yahoo Finance · 최근 10거래일 흐름</p>
-      </div>
-
-      <p class="subhead">산업금속 · AI·전력 인프라</p>
-      <div class="quotes" id="quotesMetal"></div>
-
-      <p class="subhead" style="margin-top:16px">귀금속</p>
-      <div class="quotes" id="quotesPrecious"></div>
-
-      <p class="subhead" style="margin-top:16px">에너지</p>
-      <div class="quotes" id="quotesEnergy"></div>
-
-      <div class="panel" style="margin-top:14px">
-        <h3>1주 · 1개월 변동 <span class="hint">전일비는 직전 거래일 종가 대비</span></h3>
-        <div class="tbl-wrap">
-          <table class="tbl" id="tblMaterials">
-            <caption>단위는 카드와 같아요. 1주·1개월은 거래일 종가 기준</caption>
-            <thead>
-              <tr>
-                <th scope="col">품목</th>
-                <th scope="col">현재가</th>
-                <th scope="col">전일비</th>
-                <th scope="col">1주</th>
-                <th scope="col">1개월</th>
-                <th scope="col" class="hide-sm">기준</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="tbl-note" id="materialsNote"></p>
+      <p class="tv-state">구리·알루미늄·천연가스는 거래소 선물이 아니라 <b>TradingView가 중계하는 CFD</b> 값이에요(최근월물과 소수점·단위가 갈릴 수 있음).
+        위젯이 비어 있으면 광고 차단이 <b>s3.tradingview.com</b>을 막았는지 확인해 주세요.</p>
+      <div class="aside-note">
+        <span class="ico" aria-hidden="true">💡</span>
+        <div>원자재는 거래소·계약월에 따라 값이 달라요. 여기 위젯은 <b>TradingView가 중계하는 최근월물</b>이고,
+          같은 날짜의 현물·선물 결산과 소수점에서 갈릴 수 있습니다.</div>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2><span class="mark" aria-hidden="true"></span>읽는 법</h2>
-        <p>현물가를 계약가보다 먼저 보는 이유</p>
+        <h2><span class="mark" aria-hidden="true"></span>비활성화한 항목</h2>
+        <p>무료 실시간 API 경로가 없는 것들</p>
       </div>
-      <div class="panel guide">
-        <dl>
-          <dt>현물가(Spot)는 계약가(Contract)보다 먼저 움직여요</dt>
-          <dd>
-            계약가는 분기·월 단위로 협상해 고정되지만, 현물가는 그날그날 수급에 따라 바뀝니다.
-            그래서 <b>현물가가 먼저 방향을 틀고, 계약가가 몇 주~한 분기 늦게 따라오는</b> 흐름이 반복됩니다.
-            디램·낸드 모두 월 1회 안팎으로 계약가가 발표되고, 그 사이 공백을 현물가가 메웁니다.
-          </dd>
+      <div class="off-grid">
+        <article class="off-card">
+          <div class="off-head"><h3>디램 현물가 (DDR5 · DDR4)</h3><span class="badge off">비활성화 · 무료 실시간 API 미지원</span></div>
+          <p class="off-reason"><b>TrendForce / DRAMeXchange</b> 현물 표는 구독·로그인 기반이고, 브라우저에서 직접 부르면 CORS로 막혀요. 게다가 하루 몇 번 갱신되는 <b>정적 표</b>라 실시간 API가 아닙니다.</p>
+          <div class="off-rows" aria-hidden="true"><span><b>DDR5 16Gb</b>—</span><span><b>DDR4 16Gb</b>—</span><span><b>DDR4 8Gb</b>—</span></div>
+          <p class="off-foot">원문 <a href="https://www.trendforce.com/price/DRAM/DRAM_spot_price" target="_blank" rel="noopener noreferrer">TrendForce DRAM 현물가 ↗</a> · 표를 보려면 로그인 필요</p>
+        </article>
 
-          <dt>세션 평균가와 일일 고저가</dt>
-          <dd>
-            DRAMeXchange는 하루 두 차례 세션을 열어 체결된 가격의 평균을 공표합니다.
-            <b>Session Average</b>가 대표 값이고, 고가·저가는 그 안에서 거래된 폭입니다.
-            폭이 넓다는 건 같은 품목에도 조건(물량·납기·업체)에 따라 값이 크게 갈린다는 뜻이에요.
-          </dd>
-
-          <dt>표마다 갱신 주기가 달라요</dt>
-          <dd>
-            디램 현물은 매일(평일) 갱신되지만, 웨이퍼·모듈·GDDR 현물과 특수 DRAM은 주 1회 또는 월 1회 갱신입니다.
-            그래서 각 표 제목 옆에 <b>실제 마지막 업데이트 날짜</b>를 따로 적었습니다. 날짜가 다르면 값이 다른 건 오류가 아닙니다.
-          </dd>
-
-          <dt>품목별 단위가 다릅니다</dt>
-          <dd>
-            디램·낸드 칩은 개당, 모듈은 모듈 한 장, 메모리카드는 카드 한 개 기준입니다.
-            같은 표 안의 숫자라도 <b>서로 곱하거나 비교하면 안 되고</b>, 추세 방향만 보는 게 안전해요.
-          </dd>
-
-          <dt>원자재는 '선물' 가격이에요</dt>
-          <dd>
-            구리·금·WTI·브렌트는 각 거래소의 <b>가까운 만기 선물</b> 가격입니다. 만기가 바뀌면 이전 값과 갭이 생길 수 있어요.
-            우라늄은 선물 대신 <b>URA ETF 주가</b>로 대신했고, 미국 정규장이 닫혀 있으면 마지막 종가가 그대로 남습니다.
-          </dd>
-        </dl>
+        <article class="off-card">
+          <div class="off-head"><h3>낸드 · 웨이퍼</h3><span class="badge off">비활성화 · 무료 실시간 API 미지원</span></div>
+          <p class="off-reason">낸드 플래시·웨이퍼 현물가는 <b>주 1회</b> 표로만 공표되고, 마찬가지로 구독 기반이라 공개 API가 없어요. 값이 없는 주에는 직전 주 값을 그대로 두던 표라 자동화에 맞지 않았습니다.</p>
+          <div class="off-rows" aria-hidden="true"><span><b>512Gb TLC</b>—</span><span><b>256Gb TLC</b>—</span><span><b>웨이퍼</b>—</span></div>
+          <p class="off-foot">원문 <a href="https://www.trendforce.com/price/Flash/NAND_Flash_spot_price" target="_blank" rel="noopener noreferrer">TrendForce NAND 현물가 ↗</a> · 주간 정적 표</p>
+        </article>
+      </div>
+      <div class="aside-note">
+        <span class="ico" aria-hidden="true">📌</span>
+        <div>디램·낸드 숫자가 다시 필요해지면 <b>표를 직접 옮겨 적는 방식</b>으로만 채울 수 있어요. 무료 실시간 연동이 열리면 그때 되살리면 됩니다.</div>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
         <h2><span class="mark" aria-hidden="true"></span>데이터 출처</h2>
-        <p>항목별 출처와 기준일시</p>
+        <p>항목별 경로와 방식</p>
       </div>
       <div class="sources">
         <div class="tbl-wrap">
           <table class="tbl" id="tblSources">
-            <thead><tr><th scope="col">항목</th><th scope="col">출처</th><th scope="col">기준일시</th></tr></thead>
-            <tbody></tbody>
+            <caption>무료 · 키 없음 · 브라우저 직접 로드</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">출처</th><th scope="col">방식</th><th scope="col">상태</th></tr></thead>
+            <tbody>
+              <tr><td>금 · 은 · 백금</td><td>TradingView (TVC)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
+              <tr><td>구리 · 알루미늄</td><td>TradingView (Capital.com CFD)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
+              <tr><td>우라늄 (ETF)</td><td>TradingView (AMEX:URA)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
+              <tr><td>WTI · 브렌트</td><td>TradingView (TVC)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
+              <tr><td>천연가스</td><td>TradingView (Pepperstone CFD)</td><td>공식 임베드 위젯</td><td><span class="badge live">실시간</span></td></tr>
+              <tr class="dim"><td>디램 현물가 (DDR5 · DDR4)</td><td>TrendForce / DRAMeXchange</td><td>—</td><td><span class="badge off">비활성화</span></td></tr>
+              <tr class="dim"><td>낸드 · 웨이퍼</td><td>TrendForce</td><td>—</td><td><span class="badge off">비활성화</span></td></tr>
+            </tbody>
           </table>
         </div>
-        <p class="tbl-note">
-          수집 스크립트는 <b>commodities-work/collect.py</b>, 페이지 빌드는 <b>commodities-work/build.py</b>가 맡습니다.
-          값이 비어 있는 항목은 그날 데이터가 아직 공표되지 않았거나 수집에 실패한 경우이고, <b>추정치로 채우지 않았습니다</b>.
-        </p>
       </div>
     </section>
   </main>
@@ -639,382 +637,230 @@
           </svg>
           Puffio
         </div>
-        <p class="foot-note">
-          디램·낸드 현물가는 <strong>TrendForce / DRAMeXchange</strong> 공개 가격표와 <strong>DDRWatcher</strong> 일별 집계,
-          원자재 시세는 <strong>Yahoo Finance</strong>에서 받았습니다. 현물 시장은 세션 단위로 갱신되고
-          계약가·현물가의 집계 기준이 서로 달라 값이 어긋날 수 있습니다.
-          이 페이지는 <strong>참고용 정보 정리</strong>이며 투자 판단의 책임은 이용자에게 있습니다.
-        </p>
+        <p class="foot-note">금속·에너지 시세는 <strong>TradingView</strong> 무료 임베드 위젯이 중계하는 최근월물 값이고, 디램·낸드 현물가는 무료 실시간 경로가 없어 비활성화했습니다. 값은 거래소 사정에 따라 지연될 수 있고, 이 페이지는 <strong>참고용 정보 정리</strong>이며 투자 판단의 책임은 이용자에게 있습니다.</p>
       </div>
-      <div class="updated">마지막 업데이트 <strong id="footUpdated">-</strong></div>
+      <div class="updated">마지막 새로고침 <strong id="footUpdated">-</strong></div>
     </div>
   </footer>
 </div>
 
 <script>
-window.PUFFIO_COMMODITIES = {"generated_at":"2026-12-11T18:21:13+09:00","sources":{"trendforce_dram":"https://www.trendforce.com/price/dram/dram_spot","trendforce_flash":"https://www.trendforce.com/price/flash/flash_spot","ddrwatcher":"https://ddrwatcher.com/","yahoo":"https://finance.yahoo.com/quote/"},"trendforce":{"next_session":"17:50","early_notice":"14:20","dram":{"as_of":"2026-12-11T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"DDR5 16Gb (2Gx8) 4800/5600","daily_high":68.0,"daily_low":38.0,"session_high":68.0,"session_low":38.0,"avg":54.833,"change":-1.79},{"name":"DDR5 16Gb (2Gx8) eTT","daily_high":32.0,"daily_low":30.3,"session_high":32.0,"session_low":30.3,"avg":30.7,"change":-0.16},{"name":"DDR4 16Gb (2Gx8) 3200","daily_high":100.0,"daily_low":40.0,"session_high":100.0,"session_low":40.0,"avg":70.625,"change":-1.4},{"name":"DDR4 16Gb (2Gx8) eTT","daily_high":11.5,"daily_low":10.0,"session_high":11.5,"session_low":10.0,"avg":11.15,"change":-1.0},{"name":"DDR4 8Gb (1Gx8) 3200","daily_high":70.0,"daily_low":24.0,"session_high":70.0,"session_low":24.0,"avg":40.321,"change":-0.7},{"name":"DDR4 8Gb (1Gx8) eTT","daily_high":5.0,"daily_low":4.5,"session_high":5.0,"session_low":4.5,"avg":4.82,"change":-1.27},{"name":"DDR3 4Gb 512Mx8 1600/1866","daily_high":22.5,"daily_low":9.1,"session_high":22.5,"session_low":9.1,"avg":13.765,"change":0.0}]},"specialty":{"as_of":"2026-10-30T15:00:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"DDR5 8GB SO-DIMM","session_high":175.0,"session_low":160.0,"avg":165.0,"change":24.06},{"name":"DDR4 16GB SO-DIMM","session_high":335.0,"session_low":275.0,"avg":310.0,"change":12.73},{"name":"DDR4 8GB SO-DIMM","session_high":175.0,"session_low":160.0,"avg":170.0,"change":14.87},{"name":"DDR4 16Gb 2Gx8","session_high":62.0,"session_low":51.0,"avg":54.0,"change":3.85},{"name":"DDR4 8Gb 1Gx8","session_high":36.0,"session_low":25.0,"avg":27.5,"change":5.77},{"name":"DDR4 4Gb 256Mx16","session_high":17.0,"session_low":14.0,"avg":16.0,"change":3.23},{"name":"DDR3 4Gb 256Mx16","session_high":16.5,"session_low":14.0,"avg":15.5,"change":1.97}]},"module":{"as_of":"2026-11-30T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"DDR5 UDIMM 16GB 4800/5600","weekly_high":280.0,"weekly_low":227.0,"session_high":280.0,"session_low":227.0,"avg":244.0,"change":-0.14},{"name":"DDR5 RDIMM 32GB 4800/5600","weekly_high":1650.0,"weekly_low":1480.0,"session_high":1650.0,"session_low":1480.0,"avg":1565.0,"change":-4.86},{"name":"DDR4 UDIMM 16GB 3200","weekly_high":182.0,"weekly_low":153.0,"session_high":182.0,"session_low":153.0,"avg":162.663,"change":-0.24}]},"gddr":{"as_of":"2026-11-30T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"GDDR5 8Gb","weekly_high":17.5,"weekly_low":10.3,"session_high":17.5,"session_low":10.3,"avg":12.336,"change":0.0},{"name":"GDDR6 8Gb","weekly_high":18.0,"weekly_low":10.5,"session_high":18.0,"session_low":10.5,"avg":12.562,"change":0.0}]},"flash":{"as_of":"2026-11-30T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"SLC 2Gb 256MBx8","daily_high":4.75,"daily_low":4.45,"session_high":4.75,"session_low":4.45,"avg":4.595,"change":0.59},{"name":"SLC 1Gb 128MBx8","daily_high":3.65,"daily_low":2.9,"session_high":3.65,"session_low":2.9,"avg":3.338,"change":0.6},{"name":"MLC 64Gb 8GBx8","daily_high":55.0,"daily_low":42.0,"session_high":55.0,"session_low":42.0,"avg":44.902,"change":0.42},{"name":"MLC 32Gb 4GBx8","daily_high":24.0,"daily_low":20.5,"session_high":24.0,"session_low":20.5,"avg":21.067,"change":0.8}]},"nand_mlc":{"as_of":"2026-10-30T10:00:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"NAND 128Gb 16Gx8 MLC","high":30.8,"low":30.3,"avg":30.608,"change":0.0},{"name":"NAND 64Gb 8Gx8 MLC","high":23.7,"low":23.3,"avg":23.528,"change":0.0},{"name":"NAND 32Gb 4Gx8 MLC","high":18.4,"low":18.0,"avg":18.208,"change":0.0}]},"wafer":{"as_of":"2026-11-30T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"512Gb TLC","weekly_high":16.0,"weekly_low":10.5,"session_high":16.0,"session_low":10.5,"avg":12.659,"change":-8.18},{"name":"256Gb TLC","weekly_high":18.0,"weekly_low":14.5,"session_high":18.0,"session_low":14.5,"avg":16.646,"change":-8.25},{"name":"128Gb TLC","weekly_high":15.0,"weekly_low":8.0,"session_high":15.0,"session_low":8.0,"avg":9.967,"change":0.0}]},"memcard":{"as_of":"2026-11-30T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"MicroSD 16GB","daily_high":2.5,"daily_low":1.95,"session_high":2.5,"session_low":1.95,"avg":2.2,"change":-4.35},{"name":"MicroSD 32GB","daily_high":4.2,"daily_low":2.5,"session_high":4.2,"session_low":2.5,"avg":3.1,"change":-4.62},{"name":"MicroSD 64GB","daily_high":5.9,"daily_low":3.9,"session_high":5.9,"session_low":3.9,"avg":4.55,"change":-4.21},{"name":"MicroSD 128GB","daily_high":10.5,"daily_low":7.8,"session_high":10.5,"session_low":7.8,"avg":9.1,"change":-4.21}]}},"trend":{"ok":true,"source":"DDRWatcher","source_url":"https://ddrwatcher.com/","updated_utc":"2026-12-11T15:42:00+09:00","dates":["2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11"],"series":[{"id":"ddr5_chip_spot","label":"DDR5","prices":[60.556,60.0,59.678,59.111,58.367,57.944,57.122,56.722,56.167,55.833,54.916]},{"id":"ddr4_chip_spot","label":"DDR4","prices":[44.583,44.125,43.929,43.496,42.908,42.612,42.438,42.263,41.883,41.444,40.888]},{"id":"gddr6_spot","label":"GDDR6","prices":[12.538,12.554,12.562,12.562,12.562,12.562,12.562,12.562,12.562,12.562,12.562]}]},"commodities":[{"id":"copper","name":"구리","symbol":"HG=F","group":"metal","unit":"$/lb","dec":3,"note":"COMEX 구리 선물(3월물) 1파운드당 · 계약월 롤 보정(야후 전일비 기준)","tz":"ET","as_of":"2026-12-11T04:11-05:00","trade_date":"2026-12-11","value":5.489,"prev_close":5.552015,"change_pct":-1.14,"w1_pct":-2.96,"m1_pct":-13.73,"series":[{"d":"2026-11-30","c":5.462},{"d":"2026-12-01","c":5.504},{"d":"2026-12-02","c":5.589},{"d":"2026-12-03","c":5.618},{"d":"2026-12-04","c":5.578},{"d":"2026-12-07","c":5.469},{"d":"2026-12-08","c":5.5025},{"d":"2026-12-09","c":5.5785},{"d":"2026-12-10","c":5.475},{"d":"2026-12-11","c":5.489}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/HG%3DF"},{"id":"aluminum","name":"알루미늄","symbol":"ALI=F","group":"metal","unit":"$/t","dec":1,"note":"COMEX 알루미늄 선물(2월물) 1톤당 · 계약월 롤 보정(야후 전일비 기준)","tz":"ET","as_of":"2026-12-11T04:00-05:00","trade_date":"2026-12-11","value":2741.25,"prev_close":2775.752605,"change_pct":-1.24,"w1_pct":-3.05,"m1_pct":-12.02,"series":[{"d":"2026-11-30","c":2826.75},{"d":"2026-12-01","c":2856.0},{"d":"2026-12-02","c":2871.25},{"d":"2026-12-03","c":2933.5},{"d":"2026-12-04","c":2929.25},{"d":"2026-12-07","c":2847.0},{"d":"2026-12-08","c":2857.25},{"d":"2026-12-09","c":2887.0},{"d":"2026-12-10","c":2875.75},{"d":"2026-12-11","c":2741.25}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/ALI%3DF"},{"id":"uranium","name":"우라늄 ETF","symbol":"URA","group":"metal","unit":"USD","dec":2,"note":"Global X Uranium ETF(주가, 미국 정규장 종가)","tz":"ET","as_of":"2026-12-10T16:00-05:00","trade_date":"2026-12-10","value":28.47,"prev_close":30.07,"change_pct":-5.32,"w1_pct":-9.01,"m1_pct":-14.12,"series":[{"d":"2026-11-27","c":29.17},{"d":"2026-11-30","c":29.84},{"d":"2026-12-01","c":30.49},{"d":"2026-12-02","c":30.66},{"d":"2026-12-03","c":31.29},{"d":"2026-12-04","c":30.13},{"d":"2026-12-07","c":29.58},{"d":"2026-12-08","c":29.71},{"d":"2026-12-09","c":30.07},{"d":"2026-12-10","c":28.47}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/URA"},{"id":"gold","name":"금","symbol":"GC=F","group":"precious","unit":"$/oz","dec":1,"note":"COMEX 금 선물(2월물) 트로이온스당","tz":"ET","as_of":"2026-12-11T04:11-05:00","trade_date":"2026-12-11","value":3746.7,"prev_close":3745.8,"change_pct":0.02,"w1_pct":-0.97,"m1_pct":-6.34,"series":[{"d":"2026-11-30","c":3665.8},{"d":"2026-12-01","c":3627.7},{"d":"2026-12-02","c":3679.5},{"d":"2026-12-03","c":3770.8999},{"d":"2026-12-04","c":3783.3},{"d":"2026-12-07","c":3784.8},{"d":"2026-12-08","c":3797.1001},{"d":"2026-12-09","c":3801.8},{"d":"2026-12-10","c":3745.8},{"d":"2026-12-11","c":3746.7}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/GC%3DF"},{"id":"silver","name":"은","symbol":"SI=F","group":"precious","unit":"$/oz","dec":3,"note":"COMEX 은 선물(3월물) 트로이온스당 · 계약월 롤 보정(야후 전일비 기준)","tz":"ET","as_of":"2026-12-11T04:11-05:00","trade_date":"2026-12-11","value":43.755,"prev_close":44.323224,"change_pct":-1.28,"w1_pct":-5.13,"m1_pct":-16.46,"series":[{"d":"2026-11-30","c":42.918},{"d":"2026-12-01","c":42.798},{"d":"2026-12-02","c":44.237},{"d":"2026-12-03","c":45.926},{"d":"2026-12-04","c":45.683},{"d":"2026-12-07","c":44.634},{"d":"2026-12-08","c":44.924},{"d":"2026-12-09","c":45.467},{"d":"2026-12-10","c":43.903},{"d":"2026-12-11","c":43.755}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/SI%3DF"},{"id":"platinum","name":"백금","symbol":"PL=F","group":"precious","unit":"$/oz","dec":1,"note":"NYMEX 백금 선물(1월물) 트로이온스당","tz":"ET","as_of":"2026-12-11T04:10-05:00","trade_date":"2026-12-11","value":1288.5,"prev_close":1303.2,"change_pct":-1.13,"w1_pct":-4.63,"m1_pct":-16.28,"series":[{"d":"2026-11-30","c":1300.1},{"d":"2026-12-01","c":1294.8},{"d":"2026-12-02","c":1322.5},{"d":"2026-12-03","c":1354.8},{"d":"2026-12-04","c":1351.1},{"d":"2026-12-07","c":1345.0},{"d":"2026-12-08","c":1329.4},{"d":"2026-12-09","c":1355.6},{"d":"2026-12-10","c":1303.2},{"d":"2026-12-11","c":1288.5}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/PL%3DF"},{"id":"wti","name":"WTI 원유","symbol":"CL=F","group":"energy","unit":"$/bbl","dec":2,"note":"NYMEX WTI 선물(1월물) 배럴당","tz":"ET","as_of":"2026-12-11T04:11-05:00","trade_date":"2026-12-11","value":77.79,"prev_close":81.91,"change_pct":-5.03,"w1_pct":-6.45,"m1_pct":-10.1,"series":[{"d":"2026-11-30","c":82.4},{"d":"2026-12-01","c":86.41},{"d":"2026-12-02","c":86.99},{"d":"2026-12-03","c":84.36},{"d":"2026-12-04","c":83.15},{"d":"2026-12-07","c":81.59},{"d":"2026-12-08","c":82.29},{"d":"2026-12-09","c":82.01},{"d":"2026-12-10","c":81.91},{"d":"2026-12-11","c":77.79}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/CL%3DF"},{"id":"brent","name":"브렌트유","symbol":"BZ=F","group":"energy","unit":"$/bbl","dec":2,"note":"ICE 브렌트 선물 배럴당 · 계약월 롤 보정(야후 전일비 기준)","tz":"ET","as_of":"2026-12-11T04:11-05:00","trade_date":"2026-12-11","value":84.05,"prev_close":88.170193,"change_pct":-4.67,"w1_pct":-6.18,"m1_pct":-7.32,"series":[{"d":"2026-11-30","c":95.66},{"d":"2026-12-01","c":94.79},{"d":"2026-12-02","c":95.33},{"d":"2026-12-03","c":92.94},{"d":"2026-12-04","c":91.63},{"d":"2026-12-07","c":89.89},{"d":"2026-12-08","c":90.75},{"d":"2026-12-09","c":89.7},{"d":"2026-12-10","c":90.18},{"d":"2026-12-11","c":84.05}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/BZ%3DF"},{"id":"natgas","name":"천연가스","symbol":"NG=F","group":"energy","unit":"$/MMBtu","dec":3,"note":"NYMEX 헨리허브 천연가스 선물(1월물)","tz":"ET","as_of":"2026-12-11T04:10-05:00","trade_date":"2026-12-11","value":4.02,"prev_close":3.974,"change_pct":1.16,"w1_pct":12.17,"m1_pct":25.04,"series":[{"d":"2026-11-30","c":3.383},{"d":"2026-12-01","c":3.485},{"d":"2026-12-02","c":3.552},{"d":"2026-12-03","c":3.659},{"d":"2026-12-04","c":3.584},{"d":"2026-12-07","c":3.477},{"d":"2026-12-08","c":3.607},{"d":"2026-12-09","c":3.648},{"d":"2026-12-10","c":3.974},{"d":"2026-12-11","c":4.02}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/NG%3DF"}],"errors":[]};
-</script>
-<script>
 (function () {
   "use strict";
-  var D = window.PUFFIO_COMMODITIES || {};
-  var TF = D.trendforce || {};
-  var TREND = D.trend || {};
-  var ITEMS = D.commodities || [];
+  var root = document.documentElement;
 
   function $(id) { return document.getElementById(id); }
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
   function num(v, dec) {
     if (v == null || isNaN(v)) return "-";
     return Number(v).toLocaleString("ko-KR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
   }
-  function pctTxt(v, dec) {
+  function sign(v, dec) {
     if (v == null || isNaN(v)) return "-";
-    var s = num(Math.abs(v), dec == null ? 2 : dec);
-    return (v > 0 ? "+" : (v < 0 ? "−" : "")) + s + "%";
+    return (v > 0 ? "+" : (v < 0 ? "\u2212" : "")) + num(Math.abs(v), dec);
   }
   function cls(v) { return v > 0 ? "up" : (v < 0 ? "down" : "flat"); }
-  function arrow(v) { return v > 0 ? "▲" : (v < 0 ? "▼" : "■"); }
-  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function themeNow() { return root.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
 
-  /* ISO8601(오프셋 포함) -> "MM.DD HH:MM" + 라벨 */
-  function stamp(iso, tz) {
+  function kstStamp(iso) {
     if (!iso) return "-";
     var d = new Date(iso);
-    if (isNaN(d.getTime())) return String(iso).replace("T", " ").slice(0, 16);
-    var m = /([+-])(\d{2}):(\d{2})$/.exec(iso);
-    var label = tz || "KST";
-    if (!m) {
-      var parts = new Intl.DateTimeFormat("ko-KR", {
-        timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit", hour12: false
-      }).formatToParts(d);
-      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
-      return o.month + "." + o.day + " " + o.hour + ":" + o.minute + " " + label;
-    }
-    var sign = m[1] === "-" ? -1 : 1;
-    var shift = sign * (Number(m[2]) * 60 + Number(m[3])) * 60000;
-    var t = new Date(d.getTime() + shift);
-    return p2(t.getUTCMonth() + 1) + "." + p2(t.getUTCDate()) + " " +
-      p2(t.getUTCHours()) + ":" + p2(t.getUTCMinutes()) + " " + label;
+    if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace("T", " ");
+    var f = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(d);
+    var o = {};
+    f.forEach(function (p) { o[p.type] = p.value; });
+    return o.month + "." + o.day + " " + o.hour + ":" + o.minute;
   }
-  function dateOnly(iso) {
-    if (!iso) return "-";
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return String(iso).slice(0, 10);
-    var parts = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
-    var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
-    return o.year + "-" + o.month + "-" + o.day;
-  }
-  function md(iso) {
-    if (!iso) return "-";
-    var s = dateOnly(iso);
-    return s.slice(5).replace("-", ".");
+  function kstClock(d) {
+    var f = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).formatToParts(d || new Date());
+    var o = {};
+    f.forEach(function (p) { o[p.type] = p.value; });
+    return o.hour + ":" + o.minute + ":" + o.second;
   }
 
-  /* --- sparkline (값 배열, 자체 스케일) ---------------------------------- */
-  function sparkSvg(vals, up, w, h, pad) {
-    if (!vals || vals.length < 2) return "";
-    W = w || 300; H = h || 42; pad = pad == null ? 3 : pad;
-    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-    var span = (max - min) || Math.abs(max) * 0.01 || 1;
-    var pts = vals.map(function (v, i) {
-      var x = pad + (W - pad * 2) * (i / (vals.length - 1));
-      var y = H - pad - (H - pad * 2) * ((v - min) / span);
-      return [x, y];
-    });
-    var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
-    var area = line + " L" + pts[pts.length - 1][0].toFixed(1) + " " + H + " L" + pts[0][0].toFixed(1) + " " + H + " Z";
-    var color = up === null ? "var(--muted)" : (up ? "var(--up)" : "var(--down)");
-    var gid = "sg" + Math.random().toString(36).slice(2, 8);
-    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="' + color + '" stop-opacity=".22"/>' +
-      '<stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
-      '<path d="' + area + '" fill="url(#' + gid + ')"/>' +
-      '<path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="' + pts[pts.length - 1][0].toFixed(1) + '" cy="' + pts[pts.length - 1][1].toFixed(1) + '" r="2.6" fill="' + color + '"/>' +
-      '</svg>';
-  }
-  var W, H, pad;
-
-  /* --- 현물 표 ---------------------------------------------------------- */
-  function setAsOf(id, box, extra) {
-    var el = $(id);
+  function chip(key, state, text) {
+    var el = document.querySelector('[data-chip="' + key + '"]');
     if (!el) return;
-    el.textContent = box && box.as_of ? stamp(box.as_of, "GMT+8") + (extra || "") : "기준 시각 없음";
+    el.className = "live-chip " + (state || "");
+    var b = el.querySelector("b");
+    if (b) b.textContent = text;
   }
 
-  function hideCls(hide) { return hide ? " hide-sm" : ""; }
+  window.PUFFIO = {
+    $: $, pad: pad, num: num, sign: sign, cls: cls,
+    themeNow: themeNow, kstStamp: kstStamp, kstClock: kstClock, chip: chip
+  };
 
-  function moneyCell(v, hide) {
-    if (v == null) return '<td class="mut' + hideCls(hide) + '">-</td>';
-    var dec = Math.abs(v) < 10 ? 3 : 2;
-    var s = Number(v).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: dec });
-    return '<td class="' + hideCls(hide).trim() + '">' + s + "</td>";
-  }
-
-  function pctCell(v, hide) {
-    if (v == null) return '<td class="mut' + hideCls(hide) + '">-</td>';
-    var c = v > 0 ? "pos" : (v < 0 ? "neg" : "mut");
-    return '<td class="' + c + hideCls(hide) + '">' + (v === 0 ? "0.00%" : pctTxt(v)) + "</td>";
-  }
-
-  function renderSpotTable(tableId, box, cols) {
-    var tb = $(tableId);
-    if (!tb) return;
-    var items = (box && box.items) || [];
-    if (!items.length) {
-      tb.querySelector("tbody").innerHTML = '<tr><td colspan="' + (cols.length + 1) + '" class="mut">데이터를 받지 못했습니다.</td></tr>';
-      return;
-    }
-    tb.querySelector("tbody").innerHTML = items.map(function (it, i) {
-      var cells = cols.map(function (c) {
-        var v = it[c.key];
-        if (c.pct) return pctCell(v, c.hide);
-        return moneyCell(v, c.hide);
-      }).join("");
-      return '<tr' + (i === 0 ? ' class="now"' : "") + "><td class=\"k\">" + esc(it.name) + "</td>" + cells + "</tr>";
-    }).join("");
-  }
-
-  function renderDram() {
-    var cols = [
-      { key: "daily_high", hide: true }, { key: "daily_low", hide: true },
-      { key: "session_high", hide: true }, { key: "session_low", hide: true },
-      { key: "avg" }, { key: "change", pct: true }
-    ];
-    // hide-sm 열은 th 에만 클래스가 있고 td 는 순서로만 맞으므로, 열 수를 유지한 채 렌더한다.
-    renderSpotTable("tblDram", TF.dram, cols);
-    setAsOf("dramAsOf", TF.dram);
-    var it0 = (TF.dram && TF.dram.items || [])[0];
-    var next = TF.next_session ? " 다음 세션은 " + TF.next_session + "(GMT+8)에 열립니다." : "";
-    $("dramNote").innerHTML = "출처 <b>TrendForce · DRAMeXchange</b> DRAM Spot Price 표를 그대로 옮겼습니다." + esc(next) +
-      (it0 ? " 표 첫 줄(DDR5 16Gb 4800/5600) 세션 평균은 <b>" + num(it0.avg, 2) + " USD</b>, 전일비 <b>" + pctTxt(it0.change) + "</b>입니다." : "");
-  }
-
-  /* --- 추이 ------------------------------------------------------------- */
-  function renderTrend() {
-    var series = TREND.series || [];
-    var dates = TREND.dates || [];
-    if (!series.length || !dates.length) {
-      $("trendCharts").innerHTML = '<div class="na"><h4>추이 데이터를 받지 못했습니다</h4><p>DDRWatcher 대시보드 응답을 확인하지 못해 표를 비웠습니다. 숫자를 추정해 넣지 않았습니다.</p></div>';
-      $("trendAsOf").textContent = "";
-      return;
-    }
-    $("trendAsOf").textContent = dates[dates.length - 1] + "까지 · " + dates.length + "거래일";
-    $("trendCharts").innerHTML = series.map(function (s) {
-      var prices = s.prices || [];
-      var last = prices[prices.length - 1];
-      var prev = prices[prices.length - 2];
-      var d = (prev != null && last != null && prev !== 0) ? (last / prev - 1) * 100 : null;
-      return '<div class="trend">' +
-        '<div class="t-top"><span class="t-name">' + esc(s.label) + '</span>' +
-        '<span class="t-last">$' + num(last, 2) + '</span></div>' +
-        '<div class="t-delta ' + cls(d) + '">' + arrow(d) + " " + pctTxt(d) + " <span class=\"flat\">(전일)</span></div>" +
-        sparkSvg(prices, d === 0 ? null : (d || 0) > 0, 240, 64, 4) +
-        '</div>';
-    }).join("");
-
-    var rows = [];
-    for (var i = dates.length - 1; i >= 0; i--) {
-      var cells = series.map(function (s) {
-        var v = (s.prices || [])[i];
-        return "<td>" + (v == null ? '-' : num(v, 2)) + "</td>";
-      }).join("");
-      rows.push('<tr' + (i === dates.length - 1 ? ' class="now"' : "") + '><td>' + esc(dates[i].slice(5).replace("-", ".")) + "</td>" + cells + "</tr>");
-    }
-    $("tblTrend").querySelector("tbody").innerHTML = rows.join("");
-    $("trendNote").innerHTML = "출처 <b>DDRWatcher</b> 일별 시리즈(DRAMeXchange 현물 세션 평균을 자체 집계). " +
-      "DDR5·DDR4는 <b>칩 현물</b> 기준이라 위 디램 표의 품목별 값과 집계 방식이 달라 숫자가 정확히 일치하지 않습니다. 방향과 변동 폭을 보는 용도예요.";
-  }
-
-  /* --- 원자재 ----------------------------------------------------------- */
-  function quoteCard(it) {
-    var d = it.change_pct;
-    var c = cls(d);
-    var unit = it.unit === "$" ? "" : '<span class="unit" style="font-size:11px;font-weight:700;color:var(--muted)">' + esc(it.unit) + "</span>";
-    return '<article class="quote">' +
-      '<div class="q-top"><h3 class="q-name">' + esc(it.name) + '</h3>' +
-      '<span class="q-mkt">' + esc(it.symbol) + '</span></div>' +
-      '<div class="q-val"><b class="' + c + '">' + num(it.value, it.dec) + unit + '</b>' +
-      '<span class="' + c + '">' + arrow(d) + " " + pctTxt(d) + '</span></div>' +
-      sparkSvg((it.series || []).map(function (p) { return p.c; }), d === 0 ? null : (d || 0) > 0, 300, 42, 3) +
-      '<p class="q-foot"><b>' + esc(it.as_of_txt || "") + '</b> · ' + esc(it.note || "") + '</p>' +
-      '</article>';
-  }
-
-  function renderMaterials() {
-    if (!ITEMS.length) {
-      $("quotesMetal").innerHTML = '<div class="na"><h4>원자재 시세를 받지 못했습니다</h4><p>Yahoo Finance 응답을 확인하지 못해 카드를 비웠습니다.</p></div>';
-      return;
-    }
-    ITEMS.forEach(function (it) {
-      it.as_of_txt = stamp(it.as_of, it.tz) + (it.trade_date && it.as_of && it.trade_date !== dateOnly(it.as_of) ? " (" + it.trade_date + " 종가)" : "");
-    });
-    function group(g) { return ITEMS.filter(function (it) { return it.group === g; }); }
-    $("quotesMetal").innerHTML = group("metal").map(quoteCard).join("");
-    $("quotesPrecious").innerHTML = group("precious").map(quoteCard).join("");
-    $("quotesEnergy").innerHTML = group("energy").map(quoteCard).join("");
-
-    var body = ITEMS.map(function (it) {
-      return "<tr>" +
-        '<td class="k">' + esc(it.name) + "</td>" +
-        "<td>" + num(it.value, it.dec) + "</td>" +
-        '<td class="' + (it.change_pct > 0 ? "pos" : (it.change_pct < 0 ? "neg" : "mut")) + '">' + pctTxt(it.change_pct) + "</td>" +
-        '<td class="' + (it.w1_pct > 0 ? "pos" : (it.w1_pct < 0 ? "neg" : "mut")) + '">' + pctTxt(it.w1_pct) + "</td>" +
-        '<td class="' + (it.m1_pct > 0 ? "pos" : (it.m1_pct < 0 ? "neg" : "mut")) + '">' + pctTxt(it.m1_pct) + "</td>" +
-        '<td class="mut hide-sm">' + esc(it.trade_date || "-") + "</td>" +
-        "</tr>";
-    }).join("");
-    $("tblMaterials").querySelector("tbody").innerHTML = body;
-    $("materialsNote").innerHTML = "전일비는 <b>직전 거래일 종가</b> 대비입니다(선물은 결제가와 종가가 달라 야후 화면의 등락률과 소수점이 갈릴 수 있어요). " +
-      "구리·금·WTI 등은 가까운 만기 선물, 우라늄은 URA ETF 주가입니다. 좁은 화면에서는 기준 열이 접힙니다.";
-  }
-
-  /* --- 요약 카드 -------------------------------------------------------- */
-  function findItem(box, name) {
-    var items = (box && box.items) || [];
-    for (var i = 0; i < items.length; i++) { if (items[i].name === name) return items[i]; }
-    return null;
-  }
-  function findComm(id) {
-    for (var i = 0; i < ITEMS.length; i++) { if (ITEMS[i].id === id) return ITEMS[i]; }
-    return null;
-  }
-  function statTile(label, value, sub, subCls) {
-    return '<div class="stat"><dt>' + esc(label) + '</dt><dd>' + value +
-      (sub ? '<small class="' + (subCls || "flat") + '">' + sub + '</small>' : "") + "</dd></div>";
-  }
-
-  function renderStats() {
-    var tiles = [];
-    var d5 = findItem(TF.dram, "DDR5 16Gb (2Gx8) 4800/5600");
-    var wf = findItem(TF.wafer, "512Gb TLC");
-    var cu = findComm("copper");
-    var au = findComm("gold");
-    if (d5) tiles.push(statTile("DDR5 16Gb 현물", num(d5.avg, 2) + '<span class="unit">USD</span>', arrow(d5.change) + " " + pctTxt(d5.change), cls(d5.change)));
-    if (wf) tiles.push(statTile("512Gb TLC 웨이퍼", num(wf.avg, 3) + '<span class="unit">USD</span>', arrow(wf.change) + " " + pctTxt(wf.change), cls(wf.change)));
-    if (cu) tiles.push(statTile("구리 (COMEX)", num(cu.value, 2) + '<span class="unit">$/lb</span>', arrow(cu.change_pct) + " " + pctTxt(cu.change_pct), cls(cu.change_pct)));
-    if (au) tiles.push(statTile("금 (COMEX)", num(au.value, 1) + '<span class="unit">$/oz</span>', arrow(au.change_pct) + " " + pctTxt(au.change_pct), cls(au.change_pct)));
-    $("stats").innerHTML = tiles.join("");
-  }
-
-  function renderSummary() {
-    var lines = [];
-    var d5 = findItem(TF.dram, "DDR5 16Gb (2Gx8) 4800/5600");
-    var d416 = findItem(TF.dram, "DDR4 16Gb (2Gx8) 3200");
-    var wf = findItem(TF.wafer, "512Gb TLC");
-    var cu = findComm("copper");
-    var au = findComm("gold");
-    var wti = findComm("wti");
-    var headline = "디램·낸드 현물가 정리";
-
-    if (d5 && d416) {
-      headline = "DDR5 " + pctTxt(d5.change) + " · DDR4 " + pctTxt(d416.change);
-      lines.push("DDR5 16Gb 4800/5600 세션 평균 <b>" + num(d5.avg, 2) + "달러</b> (" + pctTxt(d5.change) + "), DDR4 16Gb 3200 <b>" + num(d416.avg, 2) + "달러</b> (" + pctTxt(d416.change) + ").");
-    }
-    if (wf) {
-      lines.push("낸드 512Gb TLC 웨이퍼 <b>" + num(wf.avg, 3) + "달러</b> (" + pctTxt(wf.change) + ") · 256Gb TLC " +
-        (function () { var x = findItem(TF.wafer, "256Gb TLC"); return x ? num(x.avg, 3) + "달러 (" + pctTxt(x.change) + ")" : "-"; })() + ".");
-    }
-    if (cu) {
-      lines.push("구리 <b>" + num(cu.value, 2) + "달러</b>(lb당, " + pctTxt(cu.change_pct) + "), 1개월 " + pctTxt(cu.m1_pct) + ".");
-    }
-    if (au) {
-      lines.push("금 <b>" + num(au.value, 1) + "달러</b>(oz당, " + pctTxt(au.change_pct) + "), 1개월 " + pctTxt(au.m1_pct) + ".");
-    }
-    if (wti) {
-      lines.push("WTI <b>" + num(wti.value, 2) + "달러</b> (" + pctTxt(wti.change_pct) + "), 브렌트 " +
-        (function () { var b = findComm("brent"); return b ? num(b.value, 2) + "달러 (" + pctTxt(b.change_pct) + ")" : "-"; })() + ".");
-    }
-    $("sumHeadline").textContent = headline;
-    var mixed = (d5 && d5.change < 0) ? "down" : "up";
-    $("sumTone").className = "chip " + mixed;
-    $("sumLines").innerHTML = lines.map(function (l) { return "<li>" + l + "</li>"; }).join("");
-    $("sumFoot").textContent = "위 문장은 아래 표·카드의 숫자를 그대로 옮겨 자동 생성했습니다. 생성 " + stamp(D.generated_at, "KST") + ".";
-  }
-
-  /* --- 출처 ------------------------------------------------------------- */
-  function renderSources() {
-    var rows = [];
-    function push(k, s, u, t) { rows.push({ k: k, s: s, u: u, t: t }); }
-    var S = D.sources || {};
-    if (TF.dram && TF.dram.items && TF.dram.items.length) push("디램 현물가", "TrendForce · DRAMeXchange", S.trendforce_dram, stamp(TF.dram.as_of, "GMT+8"));
-    if (TF.wafer && TF.wafer.items && TF.wafer.items.length) push("낸드 웨이퍼 현물", "TrendForce · DRAMeXchange", S.trendforce_flash, stamp(TF.wafer.as_of, "GMT+8"));
-    if (TF.flash && TF.flash.items && TF.flash.items.length) push("낸드 플래시 현물", "TrendForce · DRAMeXchange", S.trendforce_flash, stamp(TF.flash.as_of, "GMT+8"));
-    if (TF.module && TF.module.items && TF.module.items.length) push("DDR 모듈 현물", "TrendForce · DRAMeXchange", S.trendforce_dram, stamp(TF.module.as_of, "GMT+8"));
-    if (TF.gddr && TF.gddr.items && TF.gddr.items.length) push("GDDR 현물", "TrendForce · DRAMeXchange", S.trendforce_dram, stamp(TF.gddr.as_of, "GMT+8"));
-    if (TF.memcard && TF.memcard.items && TF.memcard.items.length) push("메모리카드 현물", "TrendForce · DRAMeXchange", S.trendforce_flash, stamp(TF.memcard.as_of, "GMT+8"));
-    if (TF.specialty && TF.specialty.items && TF.specialty.items.length) push("특수 DRAM", "TrendForce · DRAMeXchange", S.trendforce_dram, stamp(TF.specialty.as_of, "GMT+8"));
-    if (TREND.series && TREND.series.length) push("일별 현물 추이", "DDRWatcher", S.ddrwatcher, (TREND.dates || []).slice(-1)[0] || "-");
-    if (ITEMS.length) push("원자재 시세", "Yahoo Finance", "https://finance.yahoo.com/commodities", ITEMS[0].as_of ? stamp(ITEMS[0].as_of, ITEMS[0].tz) : "-");
-    $("tblSources").querySelector("tbody").innerHTML = rows.map(function (r) {
-      var src = r.u ? '<a href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.s) + " ↗</a>" : esc(r.s);
-      return "<tr><td>" + esc(r.k) + "</td><td>" + src + "</td><td>" + esc(r.t) + "</td></tr>";
-    }).join("");
-  }
-
-  function renderMeta() {
-    $("metaGenerated").textContent = stamp(D.generated_at, "KST");
-    var d = TF.dram;
-    $("metaDram").textContent = d && d.as_of ? stamp(d.as_of, "GMT+8") : "-";
-    var set = {};
-    if (d && d.items) set["DRAMeXchange"] = 1;
-    if (TREND.series && TREND.series.length) set["DDRWatcher"] = 1;
-    if (ITEMS.length) set["Yahoo Finance"] = 1;
-    $("metaSources").textContent = Object.keys(set).join(" · ");
-    $("footUpdated").textContent = dateOnly(D.generated_at) + " " + (stamp(D.generated_at, "KST").split(" ")[1] || "");
-  }
-
-  /* --- theme ------------------------------------------------------------ */
-  var root = document.documentElement;
-  var themeBtn = $("themeBtn");
-  var themeLabel = $("themeLabel");
+  /* ── theme toggle ─────────────────────────────────────────── */
+  var btn = $("themeBtn");
+  var label = $("themeLabel");
   function applyTheme(mode) {
     root.setAttribute("data-theme", mode);
-    themeLabel.textContent = mode === "dark" ? "다크" : "라이트";
-    themeBtn.setAttribute("aria-label", mode === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+    if (label) label.textContent = mode === "dark" ? "다크" : "라이트";
+    if (btn) btn.setAttribute("aria-label", mode === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", mode === "dark" ? "#131218" : "#fbfaf7");
   }
   var saved = null;
   try { saved = window.localStorage.getItem("puffio-theme"); } catch (e) { saved = null; }
-  if (!saved) saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  if (!saved) saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   applyTheme(saved);
-  themeBtn.addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { window.localStorage.setItem("puffio-theme", next); } catch (e) {}
-  });
-
-  /* --- render ----------------------------------------------------------- */
-  renderMeta();
-  renderDram();
-  renderStats();
-  renderSummary();
-  renderTrend();
-  renderSpotTable("tblWafer", TF.wafer, [{ key: "weekly_high", hide: true }, { key: "weekly_low", hide: true }, { key: "avg" }, { key: "change", pct: true }]);
-  renderSpotTable("tblFlash", TF.flash, [{ key: "daily_high", hide: true }, { key: "daily_low", hide: true }, { key: "avg" }, { key: "change", pct: true }]);
-  renderSpotTable("tblModule", TF.module, [{ key: "session_high", hide: true }, { key: "session_low", hide: true }, { key: "avg" }, { key: "change", pct: true }]);
-  renderSpotTable("tblGddr", TF.gddr, [{ key: "weekly_high", hide: true }, { key: "weekly_low", hide: true }, { key: "avg" }, { key: "change", pct: true }]);
-  renderSpotTable("tblCard", TF.memcard, [{ key: "daily_high", hide: true }, { key: "daily_low", hide: true }, { key: "avg" }, { key: "change", pct: true }]);
-  renderSpotTable("tblSpecialty", TF.specialty, [{ key: "session_high", hide: true }, { key: "session_low", hide: true }, { key: "avg" }, { key: "change", pct: true }]);
-  setAsOf("waferAsOf", TF.wafer);
-  setAsOf("flashAsOf", TF.flash);
-  setAsOf("moduleAsOf", TF.module);
-  setAsOf("gddrAsOf", TF.gddr);
-  setAsOf("cardAsOf", TF.memcard);
-  setAsOf("specialtyAsOf", TF.specialty);
-  $("nandNote").innerHTML = "출처 <b>TrendForce · DRAMeXchange</b>. 웨이퍼·모듈·GDDR·메모리카드 표는 주 1회(보통 월요일) 갱신되고, 특수 DRAM은 월 1회 갱신입니다. " +
-    "세션 평균은 USD 표기 단위 그대로이며, 품목마다 기준(칩·모듈·카드)이 달라 서로 직접 비교할 수 없습니다.";
-
-  renderMaterials();
-  renderSources();
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var next = themeNow() === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { window.localStorage.setItem("puffio-theme", next); } catch (e) {}
+      document.dispatchEvent(new CustomEvent("puffio:theme", { detail: next }));
+    });
+  }
 })();
+</script>
+<script>
+(function () {
+  "use strict";
+  var P = window.PUFFIO;
+  var hosts = [];
+
+  /* TradingView 공식 임베드 로더 — 위젯 컨테이너를 비우고 스크립트를 다시 넣는다.
+     테마를 바꾸면 호출한 쪽에서 다시 mount 해 색을 맞춘다. */
+  function mount(id, file, cfgFn) {
+    var host = P.$(id);
+    if (!host) return;
+    if (hosts.indexOf(id) === -1) hosts.push(id);
+    host.innerHTML = "";
+    var ph = document.createElement("div");
+    ph.className = "tv-loading";
+    ph.textContent = "TradingView 위젯 불러오는 중…";
+    host.appendChild(ph);
+    var box = document.createElement("div");
+    box.className = "tradingview-widget-container";
+    var inner = document.createElement("div");
+    inner.className = "tradingview-widget-container__widget";
+    box.appendChild(inner);
+    var s = document.createElement("script");
+    s.type = "text/javascript";
+    s.async = true;
+    s.src = "https://s3.tradingview.com/external-embedding/" + file;
+    s.textContent = JSON.stringify(cfgFn(P.themeNow()));
+    box.appendChild(s);
+    host.appendChild(box);
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (host.querySelector("iframe")) {
+        clearInterval(timer);
+        if (ph.parentNode) ph.parentNode.removeChild(ph);
+      } else if (tries > 60) {
+        clearInterval(timer);
+      }
+    }, 500);
+  }
+
+  function loaded(id) {
+    var host = P.$(id);
+    return !!(host && host.querySelector("iframe"));
+  }
+
+  window.PUFFIO_TV = { mount: mount, loaded: loaded, hosts: hosts };
+})();
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+  var P = window.PUFFIO, TV = window.PUFFIO_TV;
+
+  var TAPE = [
+    { proName: "TVC:GOLD", title: "금" },
+    { proName: "TVC:SILVER", title: "은" },
+    { proName: "TVC:PLATINUM", title: "백금" },
+    { proName: "CAPITALCOM:COPPER", title: "구리" },
+    { proName: "CAPITALCOM:ALUMINUM", title: "알루미늄" },
+    { proName: "AMEX:URA", title: "우라늄 ETF" },
+    { proName: "TVC:USOIL", title: "WTI" },
+    { proName: "TVC:UKOIL", title: "브렌트" },
+    { proName: "PEPPERSTONE:NATGAS", title: "천연가스" }
+  ];
+
+  function tapeCfg(theme) {
+    return {
+      symbols: TAPE,
+      showSymbolLogo: true,
+      isTransparent: true,
+      displayMode: "adaptive",
+      colorTheme: theme,
+      locale: "ko"
+    };
+  }
+
+  function overviewCfg(theme) {
+    return {
+      width: "100%",
+      height: window.innerWidth < 720 ? 500 : 430,
+      tabs: [
+        { title: "금속", originalTitle: "금속", symbols: [
+          { s: "TVC:GOLD", d: "금" },
+          { s: "TVC:SILVER", d: "은" },
+          { s: "TVC:PLATINUM", d: "백금" },
+          { s: "CAPITALCOM:COPPER", d: "구리" },
+          { s: "CAPITALCOM:ALUMINUM", d: "알루미늄" }
+        ] },
+        { title: "에너지·우라늄", originalTitle: "에너지·우라늄", symbols: [
+          { s: "TVC:USOIL", d: "WTI" },
+          { s: "TVC:UKOIL", d: "브렌트" },
+          { s: "PEPPERSTONE:NATGAS", d: "천연가스" },
+          { s: "AMEX:URA", d: "우라늄 ETF" }
+        ] }
+      ],
+      showSymbolLogo: true,
+      isTransparent: true,
+      colorTheme: theme,
+      locale: "ko",
+      dateRange: "1D",
+      fontSize: "12",
+      showChart: true,
+      showFloatingTooltip: true,
+      chartOnly: false
+    };
+  }
+
+  var tvStart = Date.now();
+  function checkWidgets() {
+    if (TV.loaded("tvTape") && TV.loaded("tvOverview")) {
+      P.chip("tv", "ok", "연결됨");
+      return;
+    }
+    if (Date.now() - tvStart > 25000) {
+      P.chip("tv", "err", "일부 로딩 실패");
+      return;
+    }
+    setTimeout(checkWidgets, 1200);
+  }
+  function drawWidgets() {
+    TV.mount("tvTape", "embed-widget-ticker-tape.js", tapeCfg);
+    TV.mount("tvOverview", "embed-widget-market-overview.js", overviewCfg);
+    checkWidgets();
+  }
+
+  drawWidgets();
+  document.addEventListener("puffio:theme", drawWidgets);
+
+  function stamp() {
+    var t = P.kstClock();
+    P.$("footUpdated").textContent = t;
+  }
+  stamp();
+  setInterval(stamp, 60000);
+})();
+</script>
+<script>
+window.PUFFIO_COMMODITIES = {"generated_at":"2026-12-11T18:21:13+09:00","sources":{"trendforce_dram":"https://www.trendforce.com/price/dram/dram_spot","trendforce_flash":"https://www.trendforce.com/price/flash/flash_spot","ddrwatcher":"https://ddrwatcher.com/","yahoo":"https://finance.yahoo.com/quote/"},"trendforce":{"next_session":"17:50","early_notice":"14:20","dram":{"as_of":"2026-12-11T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"DDR5 16Gb (2Gx8) 4800/5600","daily_high":68.0,"daily_low":38.0,"session_high":68.0,"session_low":38.0,"avg":54.833,"change":-1.79},{"name":"DDR5 16Gb (2Gx8) eTT","daily_high":32.0,"daily_low":30.3,"session_high":32.0,"session_low":30.3,"avg":30.7,"change":-0.16},{"name":"DDR4 16Gb (2Gx8) 3200","daily_high":100.0,"daily_low":40.0,"session_high":100.0,"session_low":40.0,"avg":70.625,"change":-1.4},{"name":"DDR4 16Gb (2Gx8) eTT","daily_high":11.5,"daily_low":10.0,"session_high":11.5,"session_low":10.0,"avg":11.15,"change":-1.0},{"name":"DDR4 8Gb (1Gx8) 3200","daily_high":70.0,"daily_low":24.0,"session_high":70.0,"session_low":24.0,"avg":40.321,"change":-0.7},{"name":"DDR4 8Gb (1Gx8) eTT","daily_high":5.0,"daily_low":4.5,"session_high":5.0,"session_low":4.5,"avg":4.82,"change":-1.27},{"name":"DDR3 4Gb 512Mx8 1600/1866","daily_high":22.5,"daily_low":9.1,"session_high":22.5,"session_low":9.1,"avg":13.765,"change":0.0}]},"specialty":{"as_of":"2026-10-30T15:00:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"DDR5 8GB SO-DIMM","session_high":175.0,"session_low":160.0,"avg":165.0,"change":24.06},{"name":"DDR4 16GB SO-DIMM","session_high":335.0,"session_low":275.0,"avg":310.0,"change":12.73},{"name":"DDR4 8GB SO-DIMM","session_high":175.0,"session_low":160.0,"avg":170.0,"change":14.87},{"name":"DDR4 16Gb 2Gx8","session_high":62.0,"session_low":51.0,"avg":54.0,"change":3.85},{"name":"DDR4 8Gb 1Gx8","session_high":36.0,"session_low":25.0,"avg":27.5,"change":5.77},{"name":"DDR4 4Gb 256Mx16","session_high":17.0,"session_low":14.0,"avg":16.0,"change":3.23},{"name":"DDR3 4Gb 256Mx16","session_high":16.5,"session_low":14.0,"avg":15.5,"change":1.97}]},"module":{"as_of":"2026-11-30T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"DDR5 UDIMM 16GB 4800/5600","weekly_high":280.0,"weekly_low":227.0,"session_high":280.0,"session_low":227.0,"avg":244.0,"change":-0.14},{"name":"DDR5 RDIMM 32GB 4800/5600","weekly_high":1650.0,"weekly_low":1480.0,"session_high":1650.0,"session_low":1480.0,"avg":1565.0,"change":-4.86},{"name":"DDR4 UDIMM 16GB 3200","weekly_high":182.0,"weekly_low":153.0,"session_high":182.0,"session_low":153.0,"avg":162.663,"change":-0.24}]},"gddr":{"as_of":"2026-11-30T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"GDDR5 8Gb","weekly_high":17.5,"weekly_low":10.3,"session_high":17.5,"session_low":10.3,"avg":12.336,"change":0.0},{"name":"GDDR6 8Gb","weekly_high":18.0,"weekly_low":10.5,"session_high":18.0,"session_low":10.5,"avg":12.562,"change":0.0}]},"flash":{"as_of":"2026-11-30T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"SLC 2Gb 256MBx8","daily_high":4.75,"daily_low":4.45,"session_high":4.75,"session_low":4.45,"avg":4.595,"change":0.59},{"name":"SLC 1Gb 128MBx8","daily_high":3.65,"daily_low":2.9,"session_high":3.65,"session_low":2.9,"avg":3.338,"change":0.6},{"name":"MLC 64Gb 8GBx8","daily_high":55.0,"daily_low":42.0,"session_high":55.0,"session_low":42.0,"avg":44.902,"change":0.42},{"name":"MLC 32Gb 4GBx8","daily_high":24.0,"daily_low":20.5,"session_high":24.0,"session_low":20.5,"avg":21.067,"change":0.8}]},"nand_mlc":{"as_of":"2026-10-30T10:00:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"NAND 128Gb 16Gx8 MLC","high":30.8,"low":30.3,"avg":30.608,"change":0.0},{"name":"NAND 64Gb 8Gx8 MLC","high":23.7,"low":23.3,"avg":23.528,"change":0.0},{"name":"NAND 32Gb 4Gx8 MLC","high":18.4,"low":18.0,"avg":18.208,"change":0.0}]},"wafer":{"as_of":"2026-11-30T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"512Gb TLC","weekly_high":16.0,"weekly_low":10.5,"session_high":16.0,"session_low":10.5,"avg":12.659,"change":-8.18},{"name":"256Gb TLC","weekly_high":18.0,"weekly_low":14.5,"session_high":18.0,"session_low":14.5,"avg":16.646,"change":-8.25},{"name":"128Gb TLC","weekly_high":15.0,"weekly_low":8.0,"session_high":15.0,"session_low":8.0,"avg":9.967,"change":0.0}]},"memcard":{"as_of":"2026-11-30T14:40:00+08:00","source":"TrendForce · DRAMeXchange","items":[{"name":"MicroSD 16GB","daily_high":2.5,"daily_low":1.95,"session_high":2.5,"session_low":1.95,"avg":2.2,"change":-4.35},{"name":"MicroSD 32GB","daily_high":4.2,"daily_low":2.5,"session_high":4.2,"session_low":2.5,"avg":3.1,"change":-4.62},{"name":"MicroSD 64GB","daily_high":5.9,"daily_low":3.9,"session_high":5.9,"session_low":3.9,"avg":4.55,"change":-4.21},{"name":"MicroSD 128GB","daily_high":10.5,"daily_low":7.8,"session_high":10.5,"session_low":7.8,"avg":9.1,"change":-4.21}]}},"trend":{"ok":true,"source":"DDRWatcher","source_url":"https://ddrwatcher.com/","updated_utc":"2026-12-11T15:42:00+09:00","dates":["2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11"],"series":[{"id":"ddr5_chip_spot","label":"DDR5","prices":[60.556,60.0,59.678,59.111,58.367,57.944,57.122,56.722,56.167,55.833,54.916]},{"id":"ddr4_chip_spot","label":"DDR4","prices":[44.583,44.125,43.929,43.496,42.908,42.612,42.438,42.263,41.883,41.444,40.888]},{"id":"gddr6_spot","label":"GDDR6","prices":[12.538,12.554,12.562,12.562,12.562,12.562,12.562,12.562,12.562,12.562,12.562]}]},"commodities":[{"id":"copper","name":"구리","symbol":"HG=F","group":"metal","unit":"$/lb","dec":3,"note":"COMEX 구리 선물(3월물) 1파운드당 · 계약월 롤 보정(야후 전일비 기준)","tz":"ET","as_of":"2026-12-11T04:11-05:00","trade_date":"2026-12-11","value":5.489,"prev_close":5.552015,"change_pct":-1.14,"w1_pct":-2.96,"m1_pct":-13.73,"series":[{"d":"2026-11-30","c":5.462},{"d":"2026-12-01","c":5.504},{"d":"2026-12-02","c":5.589},{"d":"2026-12-03","c":5.618},{"d":"2026-12-04","c":5.578},{"d":"2026-12-07","c":5.469},{"d":"2026-12-08","c":5.5025},{"d":"2026-12-09","c":5.5785},{"d":"2026-12-10","c":5.475},{"d":"2026-12-11","c":5.489}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/HG%3DF"},{"id":"aluminum","name":"알루미늄","symbol":"ALI=F","group":"metal","unit":"$/t","dec":1,"note":"COMEX 알루미늄 선물(2월물) 1톤당 · 계약월 롤 보정(야후 전일비 기준)","tz":"ET","as_of":"2026-12-11T04:00-05:00","trade_date":"2026-12-11","value":2741.25,"prev_close":2775.752605,"change_pct":-1.24,"w1_pct":-3.05,"m1_pct":-12.02,"series":[{"d":"2026-11-30","c":2826.75},{"d":"2026-12-01","c":2856.0},{"d":"2026-12-02","c":2871.25},{"d":"2026-12-03","c":2933.5},{"d":"2026-12-04","c":2929.25},{"d":"2026-12-07","c":2847.0},{"d":"2026-12-08","c":2857.25},{"d":"2026-12-09","c":2887.0},{"d":"2026-12-10","c":2875.75},{"d":"2026-12-11","c":2741.25}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/ALI%3DF"},{"id":"uranium","name":"우라늄 ETF","symbol":"URA","group":"metal","unit":"USD","dec":2,"note":"Global X Uranium ETF(주가, 미국 정규장 종가)","tz":"ET","as_of":"2026-12-10T16:00-05:00","trade_date":"2026-12-10","value":28.47,"prev_close":30.07,"change_pct":-5.32,"w1_pct":-9.01,"m1_pct":-14.12,"series":[{"d":"2026-11-27","c":29.17},{"d":"2026-11-30","c":29.84},{"d":"2026-12-01","c":30.49},{"d":"2026-12-02","c":30.66},{"d":"2026-12-03","c":31.29},{"d":"2026-12-04","c":30.13},{"d":"2026-12-07","c":29.58},{"d":"2026-12-08","c":29.71},{"d":"2026-12-09","c":30.07},{"d":"2026-12-10","c":28.47}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/URA"},{"id":"gold","name":"금","symbol":"GC=F","group":"precious","unit":"$/oz","dec":1,"note":"COMEX 금 선물(2월물) 트로이온스당","tz":"ET","as_of":"2026-12-11T04:11-05:00","trade_date":"2026-12-11","value":3746.7,"prev_close":3745.8,"change_pct":0.02,"w1_pct":-0.97,"m1_pct":-6.34,"series":[{"d":"2026-11-30","c":3665.8},{"d":"2026-12-01","c":3627.7},{"d":"2026-12-02","c":3679.5},{"d":"2026-12-03","c":3770.8999},{"d":"2026-12-04","c":3783.3},{"d":"2026-12-07","c":3784.8},{"d":"2026-12-08","c":3797.1001},{"d":"2026-12-09","c":3801.8},{"d":"2026-12-10","c":3745.8},{"d":"2026-12-11","c":3746.7}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/GC%3DF"},{"id":"silver","name":"은","symbol":"SI=F","group":"precious","unit":"$/oz","dec":3,"note":"COMEX 은 선물(3월물) 트로이온스당 · 계약월 롤 보정(야후 전일비 기준)","tz":"ET","as_of":"2026-12-11T04:11-05:00","trade_date":"2026-12-11","value":43.755,"prev_close":44.323224,"change_pct":-1.28,"w1_pct":-5.13,"m1_pct":-16.46,"series":[{"d":"2026-11-30","c":42.918},{"d":"2026-12-01","c":42.798},{"d":"2026-12-02","c":44.237},{"d":"2026-12-03","c":45.926},{"d":"2026-12-04","c":45.683},{"d":"2026-12-07","c":44.634},{"d":"2026-12-08","c":44.924},{"d":"2026-12-09","c":45.467},{"d":"2026-12-10","c":43.903},{"d":"2026-12-11","c":43.755}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/SI%3DF"},{"id":"platinum","name":"백금","symbol":"PL=F","group":"precious","unit":"$/oz","dec":1,"note":"NYMEX 백금 선물(1월물) 트로이온스당","tz":"ET","as_of":"2026-12-11T04:10-05:00","trade_date":"2026-12-11","value":1288.5,"prev_close":1303.2,"change_pct":-1.13,"w1_pct":-4.63,"m1_pct":-16.28,"series":[{"d":"2026-11-30","c":1300.1},{"d":"2026-12-01","c":1294.8},{"d":"2026-12-02","c":1322.5},{"d":"2026-12-03","c":1354.8},{"d":"2026-12-04","c":1351.1},{"d":"2026-12-07","c":1345.0},{"d":"2026-12-08","c":1329.4},{"d":"2026-12-09","c":1355.6},{"d":"2026-12-10","c":1303.2},{"d":"2026-12-11","c":1288.5}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/PL%3DF"},{"id":"wti","name":"WTI 원유","symbol":"CL=F","group":"energy","unit":"$/bbl","dec":2,"note":"NYMEX WTI 선물(1월물) 배럴당","tz":"ET","as_of":"2026-12-11T04:11-05:00","trade_date":"2026-12-11","value":77.79,"prev_close":81.91,"change_pct":-5.03,"w1_pct":-6.45,"m1_pct":-10.1,"series":[{"d":"2026-11-30","c":82.4},{"d":"2026-12-01","c":86.41},{"d":"2026-12-02","c":86.99},{"d":"2026-12-03","c":84.36},{"d":"2026-12-04","c":83.15},{"d":"2026-12-07","c":81.59},{"d":"2026-12-08","c":82.29},{"d":"2026-12-09","c":82.01},{"d":"2026-12-10","c":81.91},{"d":"2026-12-11","c":77.79}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/CL%3DF"},{"id":"brent","name":"브렌트유","symbol":"BZ=F","group":"energy","unit":"$/bbl","dec":2,"note":"ICE 브렌트 선물 배럴당 · 계약월 롤 보정(야후 전일비 기준)","tz":"ET","as_of":"2026-12-11T04:11-05:00","trade_date":"2026-12-11","value":84.05,"prev_close":88.170193,"change_pct":-4.67,"w1_pct":-6.18,"m1_pct":-7.32,"series":[{"d":"2026-11-30","c":95.66},{"d":"2026-12-01","c":94.79},{"d":"2026-12-02","c":95.33},{"d":"2026-12-03","c":92.94},{"d":"2026-12-04","c":91.63},{"d":"2026-12-07","c":89.89},{"d":"2026-12-08","c":90.75},{"d":"2026-12-09","c":89.7},{"d":"2026-12-10","c":90.18},{"d":"2026-12-11","c":84.05}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/BZ%3DF"},{"id":"natgas","name":"천연가스","symbol":"NG=F","group":"energy","unit":"$/MMBtu","dec":3,"note":"NYMEX 헨리허브 천연가스 선물(1월물)","tz":"ET","as_of":"2026-12-11T04:10-05:00","trade_date":"2026-12-11","value":4.02,"prev_close":3.974,"change_pct":1.16,"w1_pct":12.17,"m1_pct":25.04,"series":[{"d":"2026-11-30","c":3.383},{"d":"2026-12-01","c":3.485},{"d":"2026-12-02","c":3.552},{"d":"2026-12-03","c":3.659},{"d":"2026-12-04","c":3.584},{"d":"2026-12-07","c":3.477},{"d":"2026-12-08","c":3.607},{"d":"2026-12-09","c":3.648},{"d":"2026-12-10","c":3.974},{"d":"2026-12-11","c":4.02}],"source":"Yahoo Finance","source_url":"https://finance.yahoo.com/quote/NG%3DF"}],"errors":[]};
 </script>
 </body>
 </html>
