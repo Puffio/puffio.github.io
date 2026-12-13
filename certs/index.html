@@ -1388,7 +1388,7 @@
         ["출제 범위", "Overview · Compute/Storage/Database · Network/Media"]
       ],
       notes: [
-        "국내 인프라 공고에서 NCP 우대가 늘면서 같이 찾는 입문 등급",
+        "국내 인프라 공고에서 네이버 클라우드(NCP) 우대가 늘면서 같이 찾는 입문 등급",
         "응시료는 2025.6.19부터 50,000원에서 55,000원으로 인상",
         "접수·시험 일정은 NAVER Cloud 교육포털에서 확인해요"
       ],
@@ -1415,7 +1415,7 @@
       notes: [
         "200·202·207 세 과목을 모두 통과해야 Professional",
         "207 트러블슈팅이 붙어 NCA보다 구성·장애 대응을 깊게 봐요",
-        "국내 공고의 NCP 우대에 바로 맞는 등급"
+        "국내 공고의 네이버 클라우드 NCP 우대에 바로 맞는 등급"
       ],
       link: "https://edu.ncloud.com/certi",
       linkLabel: "NAVER Cloud 교육포털",
@@ -1546,7 +1546,7 @@
     var sourceHtml = item.sources.map(function (s) {
       return '<a href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">' + esc(s.t) + "</a>";
     }).join(" · ");
-    var searchKey = [item.cert, item.org, item.round, item.fee, item.id].join(" ").toLowerCase();
+    var searchKey = [item.cert, item.org, item.round, item.fee, item.id].concat(item.notes || []).join(" ").toLowerCase();
 
     return '<article class="' + cls + '" data-status="' + st + '" data-kind="' + item.kind + '" data-search="' + esc(searchKey) + '">' +
       '<div class="card-top">' +
@@ -1607,7 +1607,7 @@
     if (state.kind !== "all" && item.kind !== state.kind) return false;
     if (state.status !== "all" && st !== state.status) return false;
     if (state.q) {
-      var hay = [item.cert, item.org, item.round, item.fee].join(" ").toLowerCase();
+      var hay = [item.cert, item.org, item.round, item.fee].concat(item.notes || []).join(" ").toLowerCase();
       if (hay.indexOf(state.q) === -1) return false;
     }
     return true;
