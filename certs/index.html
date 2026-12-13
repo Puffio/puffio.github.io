@@ -427,7 +427,7 @@
   <section class="hero">
     <span class="eyebrow">CERT CALENDAR</span>
     <h1>자격증 일정,<br><span class="soft">접수 놓치지 않게 모았어요.</span></h1>
-    <p class="lead">국내 자격증은 <strong>원서접수 기간</strong>이 승부고, 클라우드 자격증은 <strong>원하는 날짜에 상시 응시</strong>예요. 성격이 달라서 두 묶음으로 나눠 담았어요. 날짜는 시행기관 공식 공고에서 확인한 것만 넣었고, 아직 공고되지 않은 2027년 일정은 <strong>미공지</strong>로 표시했어요.</p>
+    <p class="lead">국내 자격증은 <strong>원서접수 기간</strong>이 승부고, 클라우드 자격증은 <strong>원하는 날짜에 상시 응시</strong>예요. 성격이 달라서 두 묶음으로 나눠 담았어요. 날짜는 시행기관 공식 공고에서 확인한 것만 넣었고, 아직 공고되지 않은 2027년 일정은 <strong>미공지</strong>로 표시했어요. 요즘 인프라·AI 공고에서 자주 보이는 <strong>NVIDIA GPU 클러스터</strong>·<strong>CNCF 신생 트랙</strong>·<strong>Terraform</strong>도 함께 담았어요.</p>
     <div class="hero-meta">
       <span>데이터 기준 <strong>2026.12.13 (일)</strong></span>
       <span class="dot" aria-hidden="true"></span>
@@ -530,6 +530,10 @@
           <b><span>4</span>2027년은 접수 시기가 앞당겨졌어요</b>
           <p>리눅스마스터 2급 1차 접수는 2026.12.28에 열리고, 정보처리기사 1회 접수는 1.18, ADsP는 1.25에 시작해요. 연말에 미리 달력에 넣어두면 놓치지 않아요.</p>
         </li>
+        <li>
+          <b><span>5</span>AI 인프라·플랫폼 자격은 실습이 붙어요</b>
+          <p>NVIDIA NCP-AIO·AIN과 CNCF CNPE는 120분 안에 객관식과 실습을 함께 봐요. 응시 전에 Slurm·Kubernetes 클러스터를 직접 세워보는 게 준비의 절반이에요.</p>
+        </li>
       </ul>
     </section>
   </main>
@@ -544,7 +548,7 @@
           Puffio
         </div>
         <p class="foot-note">
-          일정과 응시료는 <strong>시행기관 공식 공고</strong>(Q-Net, 데이터자격검정, KAIT, ICQA, AWS, Linux Foundation, Microsoft, Google Cloud)에서 확인한 내용만 담았어요. 2027년 일정 중 <strong>ICQA(네트워크관리사)</strong>처럼 아직 공고되지 않은 곳은 추측하지 않고 &lsquo;일정 미공지&rsquo;로 표시했습니다. D-day는 접속한 날짜(한국 시간) 기준으로 자동 계산되고, 표시 시각은 모두 KST예요. 접수 전에 카드의 공식 링크에서 한 번 더 확인해 주세요.
+          일정과 응시료는 <strong>시행기관 공식 공고</strong>(Q-Net, 데이터자격검정, KAIT, ICQA, AWS, Linux Foundation, Microsoft, Google Cloud, NVIDIA, HashiCorp, NAVER Cloud)에서 확인한 내용만 담았어요. 2027년 일정 중 <strong>ICQA(네트워크관리사)</strong>처럼 아직 공고되지 않은 곳은 추측하지 않고 &lsquo;일정 미공지&rsquo;로 표시했습니다. D-day는 접속한 날짜(한국 시간) 기준으로 자동 계산되고, 표시 시각은 모두 KST예요. 접수 전에 카드의 공식 링크에서 한 번 더 확인해 주세요.
         </p>
       </div>
       <div class="updated">마지막 업데이트 <strong>2026-12-13</strong></div>
@@ -1045,6 +1049,131 @@
       ]
     },
     {
+      id: "kcna",
+      kind: "cloud",
+      cert: "KCNA · Kubernetes and Cloud Native Associate",
+      org: "Linux Foundation · CNCF",
+      round: "입문 · 객관식",
+      fee: "$250",
+      meta: [
+        ["응시 방식", "온라인 감독 · 객관식"],
+        ["시험 시간", "90분"],
+        ["응시료", "$250 · 12개월 내 응시 · 재응시 1회 포함"],
+        ["유효기간", "2년"],
+        ["Kubestronaut", "CKA·CKAD·CKS·KCNA·KCSA 5종 동시 유지"]
+      ],
+      notes: [
+        "Kubernetes 기초 44% · 오케스트레이션 28% · 앱 전달 16% · 아키텍처 12%",
+        "선수 조건 없음 — CKA로 이어지는 쿠버네티스 입문 시험",
+        "2027.2.15부터 Kubestronaut 요건에 CKNE가 더해져 6종이 돼요"
+      ],
+      link: "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/",
+      linkLabel: "KCNA 공식 페이지",
+      sources: [
+        { t: "Linux Foundation", u: "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/" }
+      ]
+    },
+    {
+      id: "kcsa",
+      kind: "cloud",
+      cert: "KCSA · Kubernetes and Cloud Native Security Associate",
+      org: "Linux Foundation · CNCF",
+      round: "보안 입문 · 객관식",
+      fee: "$250",
+      meta: [
+        ["응시 방식", "온라인 감독 · 객관식"],
+        ["시험 시간", "90분"],
+        ["응시료", "$250 · 12개월 내 응시 · 재응시 1회 포함"],
+        ["유효기간", "2년"],
+        ["Kubestronaut", "CKA·CKAD·CKS·KCNA·KCSA 5종 동시 유지"]
+      ],
+      notes: [
+        "클러스터 기본 보안 설정과 컴플라이언스 이해를 확인하는 시험",
+        "선수 조건 없음 — 실습형 CKS 전에 개념을 잡기 좋아요",
+        "Kubestronaut 5종 중 하나 · 2027.2.15부터 CKNE가 추가돼요"
+      ],
+      link: "https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/",
+      linkLabel: "KCSA 공식 페이지",
+      sources: [
+        { t: "Linux Foundation", u: "https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/" }
+      ]
+    },
+    {
+      id: "cnpa",
+      kind: "cloud",
+      cert: "CNPA · Certified Cloud Native Platform Engineering Associate",
+      org: "Linux Foundation · CNCF",
+      round: "플랫폼 엔지니어링 입문",
+      fee: "$250",
+      meta: [
+        ["응시 방식", "온라인 감독 · 객관식"],
+        ["시험 시간", "120분"],
+        ["응시료", "$250 · 12개월 내 응시 · 재응시 1회 포함"],
+        ["유효기간", "2년"]
+      ],
+      notes: [
+        "내부 개발자 플랫폼(IDP)·셀프서비스·GitOps·관측성이 범위",
+        "플랫폼 코어 36% · 관측성·보안·정합성 20% · CD 16%",
+        "선수 조건 없음 — 플랫폼 엔지니어링 트랙의 입구"
+      ],
+      link: "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/",
+      linkLabel: "CNPA 공식 페이지",
+      sources: [
+        { t: "Linux Foundation", u: "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/" }
+      ]
+    },
+    {
+      id: "cnpe",
+      kind: "cloud",
+      cert: "CNPE · Certified Cloud Native Platform Engineer",
+      org: "Linux Foundation · CNCF",
+      round: "플랫폼 엔지니어링 실기",
+      fee: "$445",
+      meta: [
+        ["응시 방식", "온라인 감독 · 실습형(터미널·웹 콘솔)"],
+        ["시험 시간", "120분 · 실습 과제"],
+        ["응시료", "$445 · 12개월 내 응시 · 재응시 1회 포함"],
+        ["유효기간", "2년"],
+        ["포함", "Killer.sh 모의시험 2회(회당 36시간)"]
+      ],
+      notes: [
+        "아키텍처 15% · GitOps/CD 25% · 플랫폼 API 25% · 운영 20% · 보안 15%",
+        "합격선 64% · 손으로 클러스터를 세워보지 않으면 어려운 실습형",
+        "CNPA 다음 단계 — Associate로 개념을 잡고 오는 편이 좋아요"
+      ],
+      link: "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/",
+      linkLabel: "CNPE 공식 페이지",
+      sources: [
+        { t: "Linux Foundation", u: "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/" }
+      ]
+    },
+    {
+      id: "terraform-associate",
+      kind: "cloud",
+      cert: "HashiCorp Terraform Associate (004)",
+      org: "HashiCorp · Associate",
+      round: "IaC 표준",
+      fee: "$70.50 + 세금",
+      meta: [
+        ["시험 코드", "Terraform Associate (004)"],
+        ["응시 방식", "온라인 감독 · 객관식"],
+        ["시험 시간", "1시간"],
+        ["응시료", "$70.50 + 세금 · 무료 재응시 없음"],
+        ["유효기간", "2년"],
+        ["출제 버전", "Terraform 1.12"]
+      ],
+      notes: [
+        "IaC 기본기 — state·모듈·워크플로·HCP Terraform까지",
+        "영어 시험 · 갱신은 004 재응시 또는 Professional·Advanced 응시",
+        "인프라 공고에서 Terraform 우대로 자주 등장하는 표준 자격"
+      ],
+      link: "https://developer.hashicorp.com/certifications/terraform-associate",
+      linkLabel: "HashiCorp 공식 페이지",
+      sources: [
+        { t: "HashiCorp 인증 안내", u: "https://developer.hashicorp.com/certifications/infrastructure-automation" }
+      ]
+    },
+    {
       id: "az-900",
       kind: "cloud",
       cert: "Azure Fundamentals",
@@ -1142,6 +1271,156 @@
       linkLabel: "Google Cloud 공식 페이지",
       sources: [
         { t: "Google Cloud", u: "https://cloud.google.com/learn/certification" }
+      ]
+    },
+    {
+      id: "nvidia-nca-aiio",
+      kind: "cloud",
+      cert: "NVIDIA NCA-AIIO · AI Infrastructure and Operations Associate",
+      org: "NVIDIA · Associate",
+      round: "AI 인프라 입문",
+      fee: "$125",
+      meta: [
+        ["시험 코드", "NCA-AIIO"],
+        ["응시 방식", "Certiverse 온라인 감독(원격)"],
+        ["시험 시간", "60분 · 50문항"],
+        ["응시료", "$125"],
+        ["유효기간", "2년 (재응시로 갱신)"]
+      ],
+      notes: [
+        "AI 데이터센터 인프라·운영 입문 — GPU·스토리지·네트워크 기본 개념",
+        "선수 조건: 데이터센터 인프라 기초 이해",
+        "영어 시험 · Certiverse 계정을 만들어 예약해요"
+      ],
+      link: "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/",
+      linkLabel: "NVIDIA 공식 페이지",
+      sources: [
+        { t: "NVIDIA 인증 안내", u: "https://www.nvidia.com/en-us/learn/certification/" }
+      ]
+    },
+    {
+      id: "nvidia-ncp-aii",
+      kind: "cloud",
+      cert: "NVIDIA NCP-AII · AI Infrastructure Professional",
+      org: "NVIDIA · Professional",
+      round: "GPU 클러스터 구축",
+      fee: "$400",
+      meta: [
+        ["시험 코드", "NCP-AII"],
+        ["응시 방식", "Certiverse 온라인 감독(원격)"],
+        ["시험 시간", "120분 · 70~75문항"],
+        ["응시료", "$400"],
+        ["유효기간", "2년 (재응시로 갱신)"]
+      ],
+      notes: [
+        "GPU 서버 클러스터 구축 — OS·드라이버·Base Command Manager·Slurm 설치",
+        "HPL(High-Performance Linpack)·NCCL 테스트로 클러스터 검증",
+        "BlueField DPU·NVLink Switch·스위치 펌웨어 확인까지 범위"
+      ],
+      link: "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-professional/",
+      linkLabel: "NVIDIA 공식 페이지",
+      sources: [
+        { t: "NVIDIA 인증 안내", u: "https://www.nvidia.com/en-us/learn/certification/" }
+      ]
+    },
+    {
+      id: "nvidia-ncp-aio",
+      kind: "cloud",
+      cert: "NVIDIA NCP-AIO · AI Operations Professional",
+      org: "NVIDIA · Professional",
+      round: "GPU 클러스터 운영",
+      fee: "$500",
+      meta: [
+        ["시험 코드", "NCP-AIO"],
+        ["응시 방식", "Certiverse 온라인 감독 · 실습 포함"],
+        ["시험 시간", "120분 · 30문항 + 실습 3문제"],
+        ["응시료", "$500"],
+        ["유효기간", "2년 (재응시로 갱신)"]
+      ],
+      notes: [
+        "모니터링·트러블슈팅·최적화 — Slurm·Kubernetes·Base Command Manager",
+        "객관식 30문항과 실습 3문제를 120분 안에 함께 풀어요",
+        "권장: NVIDIA 하드웨어 데이터센터 운영 2~3년"
+      ],
+      link: "https://www.nvidia.com/en-us/learn/certification/ai-operations-professional/",
+      linkLabel: "NVIDIA 공식 페이지",
+      sources: [
+        { t: "NVIDIA 인증 안내", u: "https://www.nvidia.com/en-us/learn/certification/" }
+      ]
+    },
+    {
+      id: "nvidia-ncp-ain",
+      kind: "cloud",
+      cert: "NVIDIA NCP-AIN · AI Networking Professional",
+      org: "NVIDIA · Professional",
+      round: "AI 네트워크",
+      fee: "$500",
+      meta: [
+        ["시험 코드", "NCP-AIN"],
+        ["응시 방식", "Certiverse 온라인 감독 · 실습 포함"],
+        ["시험 시간", "120분 · 20문항 + 실습"],
+        ["응시료", "$500"],
+        ["유효기간", "2년 (재응시로 갱신)"]
+      ],
+      notes: [
+        "AI 팩토리 네트워크 — InfiniBand·Spectrum-X Ethernet 구성·관리",
+        "NVUE·Ansible·Kubernetes로 네트워크 프로비저닝 자동화",
+        "로드밸런싱·혼잡 제어·지연 최적화와 multi-tenant 보안까지"
+      ],
+      link: "https://www.nvidia.com/en-us/learn/certification/ai-networking-professional/",
+      linkLabel: "NVIDIA 공식 페이지",
+      sources: [
+        { t: "NVIDIA 인증 안내", u: "https://www.nvidia.com/en-us/learn/certification/" }
+      ]
+    },
+    {
+      id: "ncp-nca",
+      kind: "cloud",
+      cert: "NCA · NAVER Cloud Platform Certified Associate",
+      org: "NAVER Cloud · Associate",
+      round: "시험 코드 100",
+      fee: "55,000원",
+      meta: [
+        ["시험 코드", "100 (1과목)"],
+        ["응시 방식", "비대면 화상 감독"],
+        ["시험 시간", "60분 · 60문항"],
+        ["응시료", "55,000원 (부가세 포함)"],
+        ["출제 범위", "Overview · Compute/Storage/Database · Network/Media"]
+      ],
+      notes: [
+        "국내 인프라 공고에서 NCP 우대가 늘면서 같이 찾는 입문 등급",
+        "응시료는 2025.6.19부터 50,000원에서 55,000원으로 인상",
+        "접수·시험 일정은 NAVER Cloud 교육포털에서 확인해요"
+      ],
+      link: "https://edu.ncloud.com/certi",
+      linkLabel: "NAVER Cloud 교육포털",
+      sources: [
+        { t: "응시료 변경 공지", u: "https://www.ncloud.com/support/notice/all/1960" }
+      ]
+    },
+    {
+      id: "ncp-professional",
+      kind: "cloud",
+      cert: "NCP · NAVER Cloud Platform Certified Professional",
+      org: "NAVER Cloud · Professional",
+      round: "시험 코드 200 · 202 · 207",
+      fee: "165,000원 (3과목)",
+      meta: [
+        ["시험 코드", "200 · 202 · 207 (3과목)"],
+        ["응시 방식", "비대면 화상 감독"],
+        ["시험 시간", "과목당 60분 · 60문항 (총 3시간)"],
+        ["응시료", "과목당 55,000원 · 합계 165,000원"],
+        ["출제 범위", "개요·컴퓨트/스토리지 · 네트워크/미디어·DB/관리/분석 · 트러블슈팅"]
+      ],
+      notes: [
+        "200·202·207 세 과목을 모두 통과해야 Professional",
+        "207 트러블슈팅이 붙어 NCA보다 구성·장애 대응을 깊게 봐요",
+        "국내 공고의 NCP 우대에 바로 맞는 등급"
+      ],
+      link: "https://edu.ncloud.com/certi",
+      linkLabel: "NAVER Cloud 교육포털",
+      sources: [
+        { t: "기술자격증 안내", u: "https://edu.ncloud.com/certi/rating" }
       ]
     }
   ];
