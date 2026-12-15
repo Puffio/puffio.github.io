@@ -429,7 +429,7 @@
     <h1>자격증 일정,<br><span class="soft">접수 놓치지 않게 모았어요.</span></h1>
     <p class="lead">국내 자격증은 <strong>원서접수 기간</strong>이 승부고, 클라우드 자격증은 <strong>원하는 날짜에 상시 응시</strong>예요. 성격이 달라서 두 묶음으로 나눠 담았어요. 날짜는 시행기관 공식 공고에서 확인한 것만 넣었고, 아직 공고되지 않은 2027년 일정은 <strong>미공지</strong>로 표시했어요. 요즘 인프라·AI 공고에서 자주 보이는 <strong>NVIDIA GPU 클러스터</strong>·<strong>CNCF 신생 트랙</strong>·<strong>Terraform</strong>도 함께 담았어요.</p>
     <div class="hero-meta">
-      <span>데이터 기준 <strong>2026.12.14 (월)</strong></span>
+      <span>데이터 기준 <strong>2026.12.15 (화)</strong></span>
       <span class="dot" aria-hidden="true"></span>
       <span>총 <strong id="totalCount">0</strong>건</span>
       <span class="dot" aria-hidden="true"></span>
@@ -452,6 +452,13 @@
         <b><span class="dotmark" aria-hidden="true"></span>클라우드 · 글로벌</b>
         <p>시험 코드별로 <strong>원하는 날짜에 예약</strong>해요(온라인 감독 또는 센터). 접수 기간 대신 <strong>응시료·시험 코드·프로모션</strong>을 확인하세요.</p>
       </div>
+    </div>
+
+    <div class="promo">
+      <span class="tag">프로모션</span>
+      <strong>Linux Foundation 40% 할인 — 코드 GLIDE26</strong>
+      <span>12.15 ~ 12.18 23:59 UTC (12.19 08:59 KST) · CKA $445→$267, CKAD·CKS·KCNA·KCSA·CNPA·CNPE도 결제 화면에서 같이 할인</span>
+      <a href="https://training.linuxfoundation.org/december-2026-promo/" target="_blank" rel="noopener noreferrer">공식 안내</a>
     </div>
 
   </section>
@@ -551,7 +558,7 @@
           일정과 응시료는 <strong>시행기관 공식 공고</strong>(Q-Net, 데이터자격검정, KAIT, ICQA, AWS, Linux Foundation, Microsoft, Google Cloud, NVIDIA, HashiCorp, NAVER Cloud)에서 확인한 내용만 담았어요. 2027년 일정 중 <strong>ICQA(네트워크관리사)</strong>처럼 아직 공고되지 않은 곳은 추측하지 않고 &lsquo;일정 미공지&rsquo;로 표시했습니다. D-day는 접속한 날짜(한국 시간) 기준으로 자동 계산되고, 표시 시각은 모두 KST예요. 접수 전에 카드의 공식 링크에서 한 번 더 확인해 주세요.
         </p>
       </div>
-      <div class="updated">마지막 업데이트 <strong>2026-12-14</strong></div>
+      <div class="updated">마지막 업데이트 <strong>2026-12-15</strong></div>
     </div>
   </footer>
 </div>
@@ -560,7 +567,7 @@
 (function () {
   "use strict";
 
-  /* D-day·상태는 방문한 날짜(한국 시간) 기준으로 계산합니다. 데이터 기준일: 2026-12-14 */
+  /* D-day·상태는 방문한 날짜(한국 시간) 기준으로 계산합니다. 데이터 기준일: 2026-12-15 */
   var TODAY = new Date();
 
   var DATA = [
@@ -805,13 +812,17 @@
       resultAt: "2026-12-15T09:00:00+09:00",
       applyLabel: "11.3(화) 09:00 ~ 11.6(금) 23:59 · 마감",
       examLabel: "12.6(일) 09:20 입실",
-      resultLabel: "합격자 발표 12.15(화) 09:00",
+      resultLabel: "합격자 발표 12.15(화) 09:00 완료",
       fee: "78,000원 (실기)",
       notes: [
+        "12.15(화) 09:00 합격자 발표 완료 — ICQA 공지 '합격발표 안내-12월 6일 일요일 시험'(12.15 09:00)으로 공개, 홈페이지 로그인 → 합격안내 → 합격자 조회",
+        "자격번호 확인·자격증 발급 신청은 12.15(화) 10:00부터 — 자격증은 따로 신청해야 발급되고 12.29(화)부터 등기우편 순차 발송(우편료·발급비 협회 부담)",
+        "이의신청은 12.16(수) 09:00 ~ 12.18(금) 23:59 — 고객지원 → 이의신청",
         "필기 합격자만 응시 — 필기 합격일로부터 2년 이내",
         "실기 80분, 작업형·서술형·선택형 1세트",
         "2027년 일정은 아직 공고되지 않았어요 (미공지)"
       ],
+      resultOnly: true,
       link: "https://www.icqa.or.kr/cn/page/network",
       linkLabel: "ICQA 시험일정",
       sources: [
@@ -856,15 +867,19 @@
       resultAt: "2026-12-15T09:00:00+09:00",
       applyLabel: "11.3(화) 09:00 ~ 11.6(금) 23:59 · 마감",
       examLabel: "12.6(일) 실기 종료",
-      resultLabel: "합격자 발표 12.15(화) 09:00",
+      resultLabel: "합격자 발표 12.15(화) 09:00 완료",
       fee: "필기 43,000원 · 실기 78,000원",
       notes: [
+        "12.15(화) 09:00 합격자 발표 완료 — ICQA 공지 '합격발표 안내-12월 6일 일요일 시험'(12.15 09:00)으로 공개, 홈페이지 로그인 → 합격안내 → 합격자 조회",
+        "자격번호 확인·자격증 발급 신청은 12.15(화) 10:00부터 — 자격증은 따로 신청해야 발급되고 12.29(화)부터 등기우편 순차 발송(우편료·발급비 협회 부담)",
+        "이의신청은 12.16(수) 09:00 ~ 12.18(금) 23:59 — 고객지원 → 이의신청",
         "2급은 응시자격 제한 없음 — 필기 4과목 50문항 50분, 60점 이상",
         "실기 1 SET(1~20문항) 80분 — PC 분해·조립, 고장진단, H/W 업그레이드, PC 네트워크 구축",
         "실기는 해당 등급 필기 합격일로부터 2년 이내에만 응시할 수 있어요",
         "2026년은 1~4회 연 4회 — 1회 필기 접수가 1.6~1.9였어요 (2027년도 1월 초 접수 예상)",
         "2027년 일정은 아직 공고되지 않았어요 (미공지)"
       ],
+      resultOnly: true,
       link: "https://exam.icqa.or.kr/cn/page/pc",
       linkLabel: "ICQA PC정비사 일정",
       sources: [
@@ -1034,17 +1049,20 @@
       org: "Linux Foundation · CNCF",
       round: "Kubernetes v1.37 기준",
       fee: "$445",
+      promo: "GLIDE26 코드로 40% 할인 — 결제 시 $267 (정가 $445)",
+      promoEnd: "2026-12-19T08:59:00+09:00",
       meta: [
         ["응시 방식", "온라인 감독 · 실습형(커맨드라인)"],
         ["시험 시간", "2시간 · 실습 과제"],
-        ["응시료", "$445 · 12개월 내 응시 · 재응시 1회 포함"],
+        ["응시료", "$445 (12월 프로모션 40% 할인 시 $267) · 12개월 내 응시 · 재응시 1회 포함"],
         ["유효기간", "2년"],
         ["포함", "12개월 내 응시 · 재응시 1회 · Killer.sh 2회"]
       ],
       notes: [
         "선수 조건 없음 · CKS 응시의 전제 조건이에요",
         "합격하면 CKS·CKAD로 이어지는 Kubernetes 트랙의 시작",
-        "사이버 위크 50% 할인($223)은 12.9까지 커뮤니티 코드로 연장된 뒤 종료 — 12.14 공식 페이지에서 정가 $445 확인, 새 프로모션 없음"
+        "12월 프로모션 'Glide Into a Season of Learning' — 12.15~12.18 23:59 UTC(12.19 08:59 KST)까지 사이트 전체 40% 할인, 결제 화면에 GLIDE26 코드 입력. CKA $445→$267, CKAD·CKS·KCNA·KCSA·CNPA·CNPE도 같은 할인",
+        "사이버 위크 50% 할인($223)은 12.9까지 커뮤니티 코드로 연장된 뒤 종료 — 12.14 공식 페이지에서 정가 $445 확인"
       ],
       link: "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
       linkLabel: "CKA 공식 페이지",
